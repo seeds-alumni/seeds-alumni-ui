@@ -13,7 +13,7 @@ export type CollectionView = {
 export type CollectionLayoutProps = {
     /** 表示の切り替え（すべて・利用中・停止中）。左に .segmented で並べる */
     views?: CollectionView[];
-    /** 表示の切り替えの名前（読み上げ用。既定は「状態で分ける」） */
+    /** 表示の切り替えの名前（読み上げ用。既定は「状態の切り替え」） */
     viewsLabel?: string;
     /** 絞り込み（details.dropdown の「期 ▾」「区分 ▾」など）。検索欄の左に並ぶ */
     filters?: ReactNode;
