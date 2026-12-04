@@ -2,7 +2,7 @@ import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-run
 import { useEffect, useId, useRef, useState } from 'react';
 import { EnvBadge } from './EnvBadge';
 import { ThemeToggle } from './ThemeToggle';
-/** 画面上部に固定するヘッダー（.app-header）。素の HTML で同じものを作るときは docs/usage.md のマークアップを使う */
+/** 画面上部に固定するヘッダー（.app-header）。素の HTML で同じものを作成するときは docs/usage.md のマークアップを使う */
 export function AppHeader({ title, href, wide, envLabel, mark = 'S', logoSrc, nav, navFooter, children }) {
     const [open, setOpen] = useState(false);
     const screenId = useId();
@@ -22,7 +22,7 @@ function HeaderNav({ items }) {
                 return (_jsxs("li", { className: cls, children: [_jsx("a", { ...linkProps(i), children: i.label }), !!i.children?.length && (_jsx("ul", { className: "header-nav-sub", children: i.children.map((c, m) => _jsx("li", { children: _jsx("a", { ...linkProps(c), children: c.label }) }, m)) }))] }, n));
             }) }) }));
 }
-/** 980px 以下のハンバーガーメニュー（.nav-screen）。js/nav.js と同じ動き（Esc・リンクで閉じる、後ろをスクロールさせない、ほかを inert に） */
+/** 980px 以下のハンバーガーメニュー（.nav-screen）。js/nav.js と同じ動き（Esc・リンクで閉じる、後ろをスクロールさせない、他の要素を inert にする） */
 function NavScreen({ id, items, footer, open, onClose }) {
     const ref = useRef(null);
     const close = useRef(onClose);
@@ -33,7 +33,7 @@ function NavScreen({ id, items, footer, open, onClose }) {
             return;
         const header = screen.previousElementSibling;
         document.documentElement.classList.add('nav-open');
-        // ヘッダーとメニュー以外（本文・フッター）を読み上げ・フォーカスの対象から外す。
+        // ヘッダーとメニュー以外（本文・フッター）を読み上げ・フォーカスの対象から除外する。
         // React ではヘッダーとメニューがアプリの要素の中にあるので、メニューから body までの各段で、ヘッダーを含まない兄弟を inert にする
         const saved = [];
         for (let el = screen; el.parentElement && el !== document.body; el = el.parentElement) {

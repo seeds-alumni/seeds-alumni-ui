@@ -4,10 +4,10 @@ SEEDS同窓会のサービスで共通に使う UI です。マイポータル�
 
 - **トークンと CSS**（`css/`）：色・余白・角丸などの値と、素の HTML でも使えるクラス
 - **React の骨組みの部品**（`src/` → `dist/`）：画面の枠（会員向け・管理コンソール）・カード・一覧・詳細・ダッシュボード・フォームの1項目・ダイアログ・短い知らせ
-- **素の HTML 向けのスクリプト**（`js/theme.js`・`js/nav.js`・`js/console.js`）：ライト・ダークの切り替え、ハンバーガーメニューの開け閉め、管理コンソールの左のメニューとドロップダウン
-- **ルールの確認**（`bin/seeds-ui-check.mjs`）：インライン style・色の直書き・存在しないクラスなどを CI で検出する
+- **素の HTML 向けのスクリプト**（`js/theme.js`・`js/nav.js`・`js/console.js`）：ライト・ダークの切り替え、ハンバーガーメニューの開閉、管理コンソールの左のメニューとドロップダウン
+- **ルールの確認**（`bin/seeds-ui-check.mjs`）：インライン style・色の値の直接記述・存在しないクラスなどを CI で検出する
 
-細かい部品をたくさん持つデザインシステムにはせず、**画面の骨組みに絞って**います（保守を続けられる範囲にするため）。ブランド色は深緑です。
+保守を続けられる範囲にするため、細かい部品を多数持つデザインシステムにはせず、**画面の骨組みに絞って**います。ブランド色は深緑です。
 
 ## 見本
 
@@ -19,7 +19,7 @@ SEEDS同窓会のサービスで共通に使う UI です。マイポータル�
 | 文書 | 内容 |
 |---|---|
 | [docs/usage.md](docs/usage.md) | 導入のしかた（React のアプリ・素の HTML・CDN） |
-| [docs/catalog.md](docs/catalog.md) | 原則・トークン・クラス・React の部品と画面の型・ルール・画面の組み方の決めごと（一覧・検索・フォーム・空の状態・知らせ）（**画面を作るときはまずここ**） |
+| [docs/catalog.md](docs/catalog.md) | 原則・トークン・クラス・React の部品と画面の型・ルール、画面の組み方の決めごと（一覧・検索・フォーム・空の状態・知らせ）。**画面を作成するときは最初に読む** |
 | [docs/deploy.md](docs/deploy.md) | 公開（Cloudflare Pages）と版の出し方 |
 | [docs/dependencies.md](docs/dependencies.md) | 依存ライブラリの更新（Dependabot）の対応 |
 
@@ -27,18 +27,18 @@ SEEDS同窓会のサービスで共通に使う UI です。マイポータル�
 
 ```bash
 npm install
-npm run storybook   # 見本を見ながら直す
+npm run storybook   # 見本を表示しながら修正する
 npm run check       # ルールの確認（カタログとの食い違いも）
 npm run typecheck
 npm run build       # dist/ を書き出す（Git に入れる）
-npm run build:site  # 公開するサイトを site/ に作る
+npm run build:site  # 公開するサイトを site/ に作成する
 ```
 
-ロゴ（`seeds-logo.svg` など）は提供元の決まりがあるので、このリポジトリには入れていません。各アプリの側に置いてください。
+ロゴ（`seeds-logo.svg` など）は提供元の決まりがあるため、このリポジトリには含めていません。各アプリの側に置いてください。
 
 ## ライセンス
 
 [MIT License](LICENSE)（© 2026 大阪大学SEEDSプログラム同窓会）。
 
-- ロゴなど同窓会の商標・ブランドの素材は、このライセンスの対象外です（このリポジトリにも入れていません）
-- デモ（`demo/`）のアイコンは [Lucide](https://lucide.dev/) を写したもので、ISC（一部は Feather 由来で MIT）です。全文は [demo/LICENSE-lucide.txt](demo/LICENSE-lucide.txt)。共通 UI の CSS・JS・React の部品はアイコンを含みません
+- ロゴなど同窓会の商標・ブランドの素材は、このライセンスの対象外です（このリポジトリにも含めていません）
+- デモ（`demo/`）のアイコンは [Lucide](https://lucide.dev/) から複製したもので、ライセンスは ISC（一部は Feather 由来で MIT）です。全文は [demo/LICENSE-lucide.txt](demo/LICENSE-lucide.txt)。共通 UI の CSS・JS・React の部品はアイコンを含みません

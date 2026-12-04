@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 /**
- * 画面の下に一時的に出す短い知らせ（docs/catalog.md §8.5）。保存・送信などの結果を伝える。
+ * 画面の下に一時的に表示する短い知らせ（docs/catalog.md §8.5）。保存・送信などの結果を伝える。
  * 画面の枠が <ToastHost /> を1つ置き（<AppShell>・<ConsoleShell> は自動で置く）、各画面は toast() を呼ぶ。
  *   toast('保存しました。');
  *   toast('保存できませんでした。時間をおいてもう一度お試しください。', { kind: 'ng' });
@@ -55,7 +55,7 @@ export function ToastHost() {
     </div>
   ));
 
-  // 読み上げ：失敗はすぐ（assertive）、ほかは区切りのよいところで（polite）。領域は先に置いておく（後から足した要素は読まれないことがある）
+  // 読み上げ：失敗はすぐ（assertive）、ほかは区切りのよいところで（polite）。領域は先に置く（後から追加した要素は読み上げられないことがある）
   return (
     <div className="toast-region">
       <div className="toast-list" aria-live="assertive">{render(items.filter((i) => i.kind === 'ng'))}</div>

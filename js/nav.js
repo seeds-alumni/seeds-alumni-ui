@@ -1,9 +1,9 @@
 /*
- * ハンバーガーメニューの開け閉め（素の HTML 向け）。@seeds-alumni/ui
+ * ハンバーガーメニューの開閉（素の HTML 向け）。@seeds-alumni/ui
  *
  * 使い方：<script src="https://ui.seeds-alumni.jp/v1/nav.js" defer></script>
- *   - <button class="nav-toggle" aria-controls="（.nav-screen の id）" aria-expanded="false"> を押すと、.nav-screen の hidden を外す
- *   - <button class="nav-screen-expand" aria-controls="（下のページの ul の id）" aria-expanded="…"> を押すと、下のページを開け閉めする
+ *   - <button class="nav-toggle" aria-controls="（.nav-screen の id）" aria-expanded="false"> を押すと、.nav-screen の hidden を解除する
+ *   - <button class="nav-screen-expand" aria-controls="（下のページの ul の id）" aria-expanded="…"> を押すと、下のページを開閉する
  * 開いているあいだは：html に .nav-open（後ろのページをスクロールさせない）、ヘッダーとメニュー以外を inert にする。
  * 閉じるとき：もう一度押す、Esc、メニューの中のリンクを押す、画面が広くなって .nav-toggle が隠れる
  * マークアップは docs/usage.md
@@ -11,7 +11,7 @@
 (() => {
   const setup = () => {
     for (const button of document.querySelectorAll('button.nav-toggle[aria-controls]')) {
-      if (button.closest('.console-header')) continue; // 管理コンソールの左のメニューは js/console.js が開け閉めする
+      if (button.closest('.console-header')) continue; // 管理コンソールの左のメニューは js/console.js が開閉する
       const screen = document.getElementById(button.getAttribute('aria-controls'));
       if (!screen) continue;
       const header = button.closest('header');
@@ -23,7 +23,7 @@
         screen.hidden = !open;
         document.documentElement.classList.toggle('nav-open', open);
         if (open) {
-          // ヘッダーとメニュー以外（本文・フッター）を読み上げ・フォーカスの対象から外す
+          // ヘッダーとメニュー以外（本文・フッター）を読み上げ・フォーカスの対象から除外する
           saved = [...document.body.children].filter((el) => el !== screen && el !== header && !el.contains(header) && !el.inert);
           saved.forEach((el) => { el.inert = true; });
         } else {

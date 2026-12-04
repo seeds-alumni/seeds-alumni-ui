@@ -1,7 +1,7 @@
 /**
- * 見本で使うアイコン。Lucide（https://lucide.dev/ ・ lucide-static v1.61.0）の SVG を写したもの。
+ * 見本で使うアイコン。Lucide（https://lucide.dev/ ・ lucide-static v1.61.0）の SVG を複製したもの。
  * ライセンス：ISC（© Lucide Icons and Contributors）。download・plus は Feather 由来で MIT（© Cole Bemis）。全文は demo/LICENSE-lucide.txt
- * 写し方は docs/catalog.md §3.12（形は変えない。width・height・class は外し、大きさは CSS が決める）
+ * 複製のしかたは docs/catalog.md §3.12（形は変更しない。width・height・class は除外し、大きさは CSS が決める）
  */
 import type { ReactNode } from 'react';
 

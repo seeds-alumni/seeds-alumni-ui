@@ -1,6 +1,6 @@
 /*
  * 部品（クラス）。docs/catalog.md の「部品カタログ」と1対1で対応させる。
- * クラスを足す・消すときはカタログも直す（npm run check が食い違いを検出する）。
+ * クラスを追加・削除するときはカタログも修正する（npm run check が食い違いを検出する）。
  */
 
 /* ── アプリの枠：ヘッダー ── */
@@ -40,7 +40,7 @@ img.brand-mark { width: auto; height: 32px; padding: 3px 4px; background: var(--
   .brand { font-size: var(--font-size-sm); }
   .brand-name { white-space: normal; word-break: keep-all; }  /* 狭い画面では「SEEDS-ID」と「会員管理システム」の間で折り返す */
   .header-user { display: none; }
-  .app-header .account .person-text { display: none; }  /* 狭い画面ではアイコンだけ（名前はメニューの一番上に出す） */
+  .app-header .account .person-text { display: none; }  /* 狭い画面ではアイコンだけ（名前はメニューの一番上に表示する） */
 }
 
 /* ── ログイン中の人（ヘッダーの右。React は <AccountMenu>） ──
@@ -60,11 +60,11 @@ img.brand-mark { width: auto; height: 32px; padding: 3px 4px; background: var(--
 
 /* ── レイアウト ── */
 main.wide { max-width: var(--layout-wide); }
-/* 1つのことだけをするページ（ログイン・申請のフォーム）。広い画面でも 640px にとどめる（ヘッダーの幅は変えない） */
+/* 1つのことだけをするページ（ログイン・申請のフォーム）。広い画面でも 640px にとどめる（ヘッダーの幅は変更しない） */
 main.narrow { max-width: var(--layout-narrow); }
 /* 会員向けの画面（main）は広い画面で 1040px まで広がるので、フォームは読みやすい幅（640px）にとどめる。2列にするときは .grid2 */
 main:not(.wide):not(.full) .form:not(.aligned) { max-width: var(--layout-narrow); }
-/* 幅を決めない main（ホームページなど、ページの帯ごとに幅を変えるサイト）。幅は中の .container で決める */
+/* 幅を決めない main（ホームページなど、ページの帯ごとに幅を変更するサイト）。幅は中の .container で決める */
 main.full { max-width: none; padding: 0 0 var(--space-4xl); }
 .container { width: 100%; max-width: var(--layout-narrow); margin: 0 auto; padding: 0 var(--space-lg); }
 .container.wide { max-width: var(--layout-wide); }
@@ -133,7 +133,7 @@ main > .grid2 { margin-bottom: var(--space-lg); }
 .button.primary:disabled:hover { background: var(--color-brand-solid); border-color: var(--color-brand-solid); color: var(--color-on-solid); }
 .button.danger:disabled:hover { background: var(--color-danger-solid); border-color: var(--color-danger-solid); color: var(--color-on-solid); }
 .button.small-btn { min-height: var(--control-height-sm); padding: 0 var(--space-md); font-size: var(--font-size-sm); border-radius: var(--radius-sm); }
-/* 枠のないボタン（一覧の上の絞り込み「部署 ▾」・ヘッダーの中の操作）。.applied は条件を選んでいる状態 */
+/* 枠のないボタン（一覧の上の絞り込み「部署 ▾」・ヘッダーの中の操作）。.applied は条件を選択している状態 */
 .button.ghost { display: inline-flex; border-color: transparent; background: none; color: var(--color-text-strong); }
 .button.ghost:hover { border-color: transparent; }
 .button.ghost.applied { background: var(--color-brand-tint); color: var(--color-brand); }
@@ -190,14 +190,14 @@ label.check > input, label.radio > input { margin-top: calc((var(--line-height) 
   .form.aligned > :is(label.check, label.radio, .form-actions, .message-box) { margin-left: calc(var(--label-width) + var(--space-2xl)); }
 }
 
-/* ファイルを選ぶボタン（label.button の中に .visually-hidden の input type=file。キーボードで選んだときは枠を出す）。1.8.0 */
+/* ファイルを選択するボタン（label.button の中に .visually-hidden の input type=file。キーボードで選択したときは枠を表示する）。1.8.0 */
 .file-button { cursor: pointer; }
 .file-button:focus-within { box-shadow: var(--focus-ring); }
 .file-button:has(input:disabled) { cursor: not-allowed; opacity: 0.6; }
 
-/* ファイルのドロップ領域（React は <FileDrop>。1.8.0）：点線の枠・コラムの地・丸いアイコン・「〇〇をここにドラッグ＆ドロップ」と「ファイルを選ぶ」。
+/* ファイルのドロップ領域（React は <FileDrop>。1.8.0）：点線の枠・コラムの地・丸いアイコン・「〇〇をここにドラッグ＆ドロップ」と「ファイルを選択」。
    .is-over：受け付けるファイルを重ねている（ブランド色の枠と淡い地）、.is-invalid：種類が合わない・いまは受け付けない（注意の色）、
-   .is-selected：1つ選んだあと（実線の枠と淡い緑）、.compact：低い形。指で操作する端末では点線とアイコンをやめる */
+   .is-selected：1つ選択した後（実線の枠と淡い緑）、.compact：低い形。指で操作する端末では点線とアイコンをやめる */
 .file-drop-wrap { font-weight: normal; color: var(--color-text); }
 .file-drop {
   display: flex; gap: var(--space-md); align-items: center; min-height: var(--file-drop-min-height);
@@ -311,7 +311,7 @@ label.check > input, label.radio > input { margin-top: calc((var(--line-height) 
 
 /*
  * ハンバーガーメニュー（狭い画面のサイトのメニュー）。ヘッダーの .nav-toggle を押すと、ヘッダーの下に .nav-screen が画面いっぱいに開く。
- * 素の HTML は js/nav.js が開け閉めする（aria-expanded・hidden を切り替える）。.nav-toggle を出す画面の幅は、使う側の CSS で決める
+ * 素の HTML は js/nav.js が開閉する（aria-expanded・hidden を切り替える）。.nav-toggle を表示する画面の幅は、使う側の CSS で決める
  */
 .nav-toggle {
   display: inline-grid; place-items: center; width: var(--control-height); height: var(--control-height); flex: none; padding: 0;
@@ -380,7 +380,7 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 }
 /*
  * ヘッダーのメニュー（.header-nav）があるときの切り替え（ブレークポイントは 980px）：
- * 広い画面は横に並べ、ハンバーガーメニューは出さない。980px 以下はハンバーガーメニューにし、表示の切り替えはメニューの中（.nav-screen-theme）に移す
+ * 広い画面は横に並べ、ハンバーガーメニューは表示しない。980px 以下はハンバーガーメニューにし、表示の切り替えはメニューの中（.nav-screen-theme）に移す
  */
 @media (min-width: 981px) {
   .app-header:has(.header-nav) .nav-toggle, .app-header:has(.header-nav) + .nav-screen { display: none; }
@@ -418,11 +418,11 @@ table.compare td:first-child { color: var(--color-text-muted); white-space: nowr
   min-height: calc(var(--control-height) + 2 * var(--space-sm)); padding: var(--space-sm) var(--space-xl);
   border-bottom: var(--divider); font-size: var(--font-size-sm); color: var(--color-text-muted);
 }
-/* 行を選んでいるあいだの一括操作の帯（淡いブランド色。左に「n 件を選択中」、続けて操作） */
+/* 行を選択しているあいだの一括操作の帯（淡いブランド色。左に「n 件を選択中」、続けて操作） */
 .table-card-bar.bulk { justify-content: flex-start; background: var(--color-brand-tint); color: var(--color-text-strong); font-weight: var(--font-weight-bold); }
 .table-card-foot { display: flex; justify-content: center; padding: var(--space-sm) var(--space-xl); border-top: var(--divider); }
 .table-card-foot .pager { margin: 0; }
-/* チェックボックスの列（一括操作。見出しの行は「表示中の行をすべて選ぶ」） */
+/* チェックボックスの列（一括操作。見出しの行は「表示中の行をすべて選択」） */
 :is(th, td).check-cell { width: 1%; padding-right: 0; }
 :is(th, td).check-cell > input { display: block; }
 /* 数値の列（金額・件数）は右にそろえる。行の操作の列は右に寄せて折り返さない */
@@ -468,7 +468,7 @@ th[aria-sort='descending'] button.sort::after { opacity: 1; color: var(--color-b
   display: inline-flex; align-items: center; padding: 0 var(--space-xs); border: var(--border-width) solid var(--color-border-soft); border-radius: var(--radius-sm);
   background: var(--color-field); color: var(--color-text-muted); font: inherit; font-size: var(--font-size-xs); line-height: var(--line-height-tight); white-space: nowrap;
 }
-/* 表示の切り替え（同じ一覧を状態で分ける：すべて・利用中・停止中）。選んでいるものは白い地と枠。画面の切り替えは .tabs */
+/* 表示の切り替え（同じ一覧を状態で分ける：すべて・利用中・停止中）。選択しているものは白い地と枠。画面の切り替えは .tabs */
 .segmented { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: 0; padding: 0; }
 .segmented > :is(a, button) {
   display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--control-height); padding: 0 var(--space-lg);
@@ -501,7 +501,7 @@ th[aria-sort='descending'] button.sort::after { opacity: 1; color: var(--color-b
 .dropdown-menu > button.danger { color: var(--color-danger); }
 .dropdown-menu > hr { width: 100%; margin: var(--space-2xs) 0; border: none; border-top: var(--divider); }
 .dropdown-label { padding: var(--space-xs) var(--space-md) var(--space-2xs); color: var(--color-text-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
-/* 適用中の絞り込みの条件（押すとその条件を外す ×）。条件が1つ以上あるときだけ出し、最後に「すべて外す」 */
+/* 適用中の絞り込みの条件（押すとその条件を解除する ×）。条件が1つ以上あるときだけ表示し、最後に「すべて解除」 */
 .filter-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin: calc(-1 * var(--space-sm)) 0 var(--space-lg); font-size: var(--font-size-sm); }
 .filter-tag {
   display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--control-height-sm); padding: 0 var(--space-sm) 0 var(--space-md);
@@ -594,7 +594,7 @@ tr.selected .avatar { background: var(--color-surface); }
 .message-box.warn { border-color: var(--color-warning-line); background: var(--color-warning-soft); }
 .message-box.ng { border-color: var(--color-danger-line); background: var(--color-danger-soft); }
 .message-title { color: var(--color-text-strong); font-weight: var(--font-weight-bold); }
-/* 画面の下に一時的に出す短い知らせ（保存しました・失敗しました）。React は toast()（<AppShell>・<ConsoleShell> が置く .toast-region） */
+/* 画面の下に一時的に表示する短い知らせ（保存しました・失敗しました）。React は toast()（<AppShell>・<ConsoleShell> が置く .toast-region） */
 .toast-region {
   position: fixed; z-index: var(--z-toast); left: 50%; bottom: var(--space-2xl); transform: translateX(-50%);
   display: grid; gap: var(--space-sm); width: min(var(--layout-toast), calc(100vw - 2 * var(--space-lg))); pointer-events: none;

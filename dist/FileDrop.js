@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from 'react';
 const isFileDrag = (e) => [...(e.dataTransfer?.types ?? [])].includes('Files');
 /**
  * ファイルのドラッグ＆ドロップ（表の行・カードなど、領域の形を問わない。<FileDrop> の中でも使う）。
- * - over：ファイルを上に重ねているあいだ true（行の色を変えるのに使う）
+ * - over：ファイルを上に重ねているあいだ true（行の色を変更するのに使う）
  * - invalid：重ねているファイルの種類が受け付けられないと分かるとき true（ドロップしても onFiles は呼ばない）
  * - props：ドロップを受け付ける要素に付ける
  */
 export function useFileDrop({ accept, onFiles, disabled = false }) {
     const [over, setOver] = useState(false);
     const [invalid, setInvalid] = useState(false);
-    // 子の要素に入るたびに dragenter・dragleave が来るので、数えて外に出たときだけ消す
+    // 子の要素に入るたびに dragenter・dragleave が発生するので、回数を数え、領域の外に出たときだけ解除する
     const depth = useRef(0);
     function enter(e) {
         if (!isFileDrag(e))
@@ -55,7 +55,7 @@ export function useFileDrop({ accept, onFiles, disabled = false }) {
     return { over, invalid, props: { onDragEnter: enter, onDragOver: overHandler, onDragLeave: leave, onDrop: drop } };
 }
 /**
- * 領域の外にファイルを落としたときに、ブラウザがファイルを開いて入力中の内容が消えないようにする。
+ * 領域の外にファイルをドロップしたときに、ブラウザがファイルを開いて入力中の内容が消えないようにする。
  * ドロップを受け付ける画面で呼ぶ（<FileDrop> は呼ばないので、画面で1回呼ぶ）
  */
 export function usePreventFileNavigation() {
@@ -86,11 +86,11 @@ export function splitFiles(files, accept) {
     return { ok, ng };
 }
 /**
- * ファイルのドロップ領域（freee のデザインシステム vibes の FileUploader を参考にした形。コードは写していない）。
- * 点線の枠の中に「〇〇をここにドラッグ＆ドロップ」と「ファイルを選ぶ」のボタン。指で操作する端末ではドラッグの案内を出さず、
- * 「写真を撮影」（camera のとき）と「ファイルを選ぶ」を出す。
+ * ファイルのドロップ領域（freee のデザインシステム vibes の FileUploader を参考にした形。コードは複製していない）。
+ * 点線の枠の中に「〇〇をここにドラッグ＆ドロップ」と「ファイルを選択」のボタン。指で操作する端末ではドラッグの案内を表示せず、
+ * 「写真を撮影」（camera のとき）と「ファイルを選択」を表示する。
  * ファイルを重ねると枠と地の色が変わり「ドロップして〇〇」に、種類が合わなければ「このファイルの種類は受け付けられません」に変わる。
- * 受け付けないファイルを落としたときは、枠の下に理由を出す（onFiles には受け付けるファイルだけを渡す）
+ * 受け付けないファイルをドロップしたときは、枠の下に理由を表示する（onFiles には受け付けるファイルだけを渡す）
  */
 export function FileDrop({ label, dropLabel, accept, inputAccept, multiple = false, camera = false, disabled = false, disabledMessage, busy, selected, hint, rejectHint, compact = false, icons = {}, onFiles, }) {
     const [rejected, setRejected] = useState('');
@@ -112,7 +112,7 @@ export function FileDrop({ label, dropLabel, accept, inputAccept, multiple = fal
     const { over, invalid, props } = useFileDrop({ accept, onFiles: take, disabled: off });
     function onInput(e) {
         const files = [...(e.target.files ?? [])];
-        // 同じファイルをもう一度選んでも change が来るように空にする
+        // 同じファイルをもう一度選択しても change が発生するように空にする
         e.target.value = '';
         if (files.length)
             take(files);

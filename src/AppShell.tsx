@@ -8,9 +8,9 @@ import { ToastHost } from './Toast';
 export type AppShellProps = Omit<AppHeaderProps, 'children'> & {
   /** ヘッダーの右側の操作 */
   actions?: ReactNode;
-  /** 1つのことだけをするページ（ログイン・申請のフォーム）。本文を 640px にとどめる（main.narrow）。ヘッダーの幅は変えない */
+  /** 1つのことだけをするページ（ログイン・申請のフォーム）。本文を 640px にとどめる（main.narrow）。ヘッダーの幅は変更しない */
   narrow?: boolean;
-  /** 管理画面の上のタブ（あれば main の先頭に出す） */
+  /** 管理画面の上のタブ（あれば main の先頭に表示する） */
   tabs?: TabItem[];
   children: ReactNode;
 };

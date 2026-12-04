@@ -117,7 +117,7 @@ type SortKey = 'name' | 'number' | 'lastLogin';
 type Sort = { key: SortKey; dir: 'ascending' | 'descending' };
 const PAGE_SIZE = 20;
 
-/** 絞り込みのドロップダウン（チェックボックスの一覧）。選んだ数を「期 2」のように出し、選んでいれば .applied */
+/** 絞り込みのドロップダウン（チェックボックスの一覧）。選択した数を「期 2」のように表示し、選択していれば .applied */
 function FilterMenu<T extends string | number>({ label, options, value, onChange, format = String }: {
   label: string; options: T[]; value: T[]; onChange: (v: T[]) => void; format?: (v: T) => string;
 }) {
@@ -170,7 +170,7 @@ export function ConsoleMembersPage({ initialQuery = '' }: { initialQuery?: strin
   const shown = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
   const sel = useSelection(shown.map((r) => r.id));
 
-  // 条件を変えたら1ページ目に戻す
+  // 条件を変更したら1ページ目に戻す
   const change = <T,>(set: (v: T) => void) => (v: T) => { set(v); setPage(1); };
   const count = (s: Status) => base.filter((r) => r.status === s).length;
   const sortBy = (key: SortKey) => () => setSort((s) => ({ key, dir: s.key === key && s.dir === 'ascending' ? 'descending' : 'ascending' }));

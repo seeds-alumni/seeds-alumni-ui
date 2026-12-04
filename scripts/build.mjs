@@ -1,6 +1,6 @@
 // React の部品を dist/ に書き出す（tsc。JS と型定義）。dist/ は Git に入れる：
 // ほかのリポジトリが Git の依存（github:seeds-alumni/seeds-alumni-ui#v1.0.0）として入れたとき、ビルドせずに使えるようにするため。
-// CI で「ビルドし直しても dist/ が変わらない」ことを確かめる
+// CI で「再ビルドしても dist/ が変わらない」ことを確認する
 import { execFileSync } from 'node:child_process';
 import { rmSync } from 'node:fs';
 

@@ -49,7 +49,7 @@ const preview: Preview = {
 };
 export default preview;
 
-/** 画面の枠（<AppShell>・<ConsoleShell>）を使わない見本でも、ドロップダウンが外を押すと閉じるように */
+/** 画面の枠（<AppShell>・<ConsoleShell>）を使わない見本でも、ドロップダウンの外側を押すと閉じるようにする */
 function DropdownDismiss() {
   useDropdownDismiss();
   return null;

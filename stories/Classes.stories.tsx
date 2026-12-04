@@ -128,7 +128,7 @@ export const 候補リスト: Story = {
   ),
 };
 
-/** ハンバーガーメニュー（.nav-toggle / .nav-screen）。素の HTML では js/nav.js が開け閉めする（ここでは同じ動きを React の状態で見せる） */
+/** ハンバーガーメニュー（.nav-toggle / .nav-screen）。素の HTML では js/nav.js が開閉する（ここでは同じ動作を React の状態で再現する） */
 function HamburgerMenu() {
   const [open, setOpen] = useState(true);
   const [about, setAbout] = useState(true);
@@ -185,7 +185,7 @@ function HamburgerMenu() {
       <main>
         <section>
           <h2>本文</h2>
-          <p className="muted">右上の3本線でメニューを開け閉めします。</p>
+          <p className="muted">右上の3本線でメニューを開閉します。</p>
         </section>
       </main>
     </>

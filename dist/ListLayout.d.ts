@@ -12,9 +12,9 @@ export type ListLayoutProps = {
     summary?: ReactNode;
     /** 表の右上の小さい操作（「CSV で保存」など） */
     tools?: ReactNode;
-    /** エラーなど、表の上に出すもの */
+    /** エラーなど、表の上に表示するもの */
     notice?: ReactNode;
-    /** ページ送り（なければ出さない） */
+    /** ページ送り（なければ表示しない） */
     pager?: PagerProps;
     /** 表の中身（<table>）。.table-wrap は自動で付く */
     children: ReactNode;

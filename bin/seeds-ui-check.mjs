@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @seeds-alumni/ui のデザインのルールを確かめる（CI で実行する）。仕様は docs/catalog.md の「ルール」
+// @seeds-alumni/ui のデザインのルールを確認する（CI で実行する）。仕様は docs/catalog.md の「ルール」
 //
 //   seeds-ui-check --src web/src --css web/src/design --tokens web/src/design/tokens.css --doc docs/design-system.md
 //
@@ -7,9 +7,9 @@
 //   --css <dir>     アプリ固有の CSS を置くフォルダ（CSS はここにだけ置ける）。省略するとアプリ固有の CSS なし
 //   --tokens <file> アプリ固有のトークンのファイル（色の値を書けるのは、ライブラリの tokens.css とこのファイルだけ）
 //   --doc <file>    アプリ固有のクラス・トークンの一覧（カタログ）。アプリの CSS のクラスとトークンはすべてここに載せる
-//   --writing-src <dir>  文言（8.）を確かめるフォルダ。複数指定できる。省略すると --src と同じ
+//   --writing-src <dir>  文言（8.）を確認するフォルダ。複数指定できる。省略すると --src と同じ
 //
-// 確かめること
+// 確認すること
 //   1. インライン style（style={{…}} / style="…"）を書いていない
 //   2. 色の値（#hex / rgb() / hsl()）はトークンのファイルにだけある
 //   3. var(--…) で参照しているトークンは定義されている（ライブラリ＋アプリ）
@@ -62,7 +62,7 @@ const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
 
 const appCssDir = args.css ? resolve(args.css) : null;
-const isSelf = appCssDir === LIB_CSS; // ライブラリ自身を確かめるとき（ライブラリの CSS もカタログと照らす）
+const isSelf = appCssDir === LIB_CSS; // ライブラリ自身を確認するとき（ライブラリの CSS もカタログと照らす）
 const libCss = walk(LIB_CSS).filter((f) => f.endsWith('.css'));
 const appCss = appCssDir && !isSelf ? walk(appCssDir).filter((f) => f.endsWith('.css')) : [];
 const tokenFiles = new Set([join(LIB_CSS, 'tokens.css'), ...(args.tokens ? [resolve(args.tokens)] : [])]);
