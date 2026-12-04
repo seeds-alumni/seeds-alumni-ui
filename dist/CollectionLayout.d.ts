@@ -21,9 +21,9 @@ export type CollectionLayoutProps = {
     search?: ReactNode;
     /** 検索欄で Enter を押したとき */
     onSearch?: () => void;
-    /** 適用中の条件（.filter-tag を並べ、最後に「すべて外す」）。条件があるときだけ渡す */
+    /** 適用中の条件（.filter-tag を並べ、最後に「すべて解除」）。条件があるときだけ渡す */
     applied?: ReactNode;
-    /** 一括操作（行を選んでいるあいだ、表の上の帯が「n 件を選択中」と操作に変わる）。useSelection() と使う */
+    /** 一括操作（行を選択しているあいだ、表の上の帯が「n 件を選択中」と操作に変わる）。useSelection() と使う */
     selection?: {
         count: number;
         actions?: ReactNode;
@@ -33,11 +33,11 @@ export type CollectionLayoutProps = {
     summary?: ReactNode;
     /** 表の上の帯の右（表示件数・列の設定など、表示中の範囲に対する小さい操作） */
     tools?: ReactNode;
-    /** 表の上に出す知らせ（.message-box） */
+    /** 表の上に表示する知らせ（.message-box） */
     notice?: ReactNode;
-    /** 1件もないとき：表の代わりに出す空の状態（.empty-state） */
+    /** 1件もないとき：表の代わりに表示する空の状態（.empty-state） */
     empty?: ReactNode;
-    /** ページ送り（なければ出さない） */
+    /** ページ送り（なければ表示しない） */
     pager?: PagerProps;
     /** 表（<table>）。.table-wrap は自動で付く */
     children?: ReactNode;

@@ -12,8 +12,8 @@ import { ConsoleDashboardPage, ConsoleEmptyPage, ConsoleFrame, ConsoleMembersPag
 import { SitePage } from './SitePage';
 
 /**
- * 画面の型（docs/catalog.md §4）。新しい画面はここから近いものを選んで始める。
- * 右上の「表示」でライト・ダーク、ビューポートでスマートフォンの幅を確かめられる。
+ * 画面の型（docs/catalog.md §4）。新しい画面はここから近いものを選択して始める。
+ * 右上の「表示」でライト・ダーク、ビューポートでスマートフォンの幅を確認できる。
  */
 const meta: Meta = {
   title: '画面の型',

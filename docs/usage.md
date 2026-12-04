@@ -1,6 +1,6 @@
 ## 導入のしかた
 
-使う側は**版（タグ）を指定して**取り込みます。ライブラリを直しても、版を上げるまで使う側の見た目は変わりません。
+使う側は**版（タグ）を指定して**取り込みます。ライブラリを修正しても、版を上げるまで使う側の見た目は変わりません。
 
 ### React のアプリ（seeds-alumni-idaas など。Vite）
 
@@ -27,7 +27,7 @@
    ```
 
 4. アプリだけの見た目は、アプリの CSS のフォルダ（例：`web/src/design/`）に置く。値はトークンから組み立て、色の値はアプリのトークンのファイルにだけ書く
-5. CI でルールを確かめる（`seeds-ui-check` はこのパッケージに入っている）
+5. CI でルールを確認する（`seeds-ui-check` はこのパッケージに含まれている）
 
    ```json
    "check:design": "seeds-ui-check --src web/src --css web/src/design --tokens web/src/design/tokens.css --doc docs/design-system.md"
@@ -43,9 +43,9 @@
 <link rel="stylesheet" href="https://ui.seeds-alumni.jp/v1/seeds.css" />
 ```
 
-- `/v1/` は大きい版が 1 のあいだの最新です（同じ大きい版の中では、クラスを消したり意味を変えたりしない）。版を固定したいときは、`npm pack` などで取り出した `css/` をサイトに置いてもよい
+- `/v1/` は大きい版が 1 のあいだの最新です（同じ大きい版の中では、クラスの削除や意味の変更をしない）。版を固定する場合は、`npm pack` などで取り出した `css/` をサイトに置いてもよい
 - ヘッダーは次のマークアップをそのまま使います（React の `<AppHeader>` と同じ）。表示の切り替えは `theme.js` が `button.theme-toggle` に付けます
-- ログイン中の人（`details.dropdown.account`）は、React の `<AccountMenu>` と同じ形にします（アイコンの右の上の段に「氏名（会員番号）」、下の段にロール名。押すとメニュー。1.7.0）。外を押す・Esc で閉じる動きは `console.js` が付けます（`<script src="https://ui.seeds-alumni.jp/v1/console.js" defer></script>`）
+- ログイン中の人（`details.dropdown.account`）は、React の `<AccountMenu>` と同じ形にします（アイコンの右の上の段に「氏名（会員番号）」、下の段にロール名。押すとメニューが開く。1.7.0）。メニューの外を押すか Esc で閉じる動作は `console.js` が付けます（`<script src="https://ui.seeds-alumni.jp/v1/console.js" defer></script>`）
 - 1つのことだけをするページ（ログイン・申請のフォーム）は `<main class="narrow">`（640px）。会員向けのふつうのページは `<main>`（1040px）
 
 ```html
@@ -77,7 +77,7 @@
 
 ### ヘッダーのメニューとハンバーガーメニュー（ページがいくつもあるサイト）
 
-広い画面ではヘッダーにメニューを横に並べ（`.header-nav`）、980px 以下では右端の3本線のボタンでヘッダーの下にメニューを画面いっぱいに開きます（クラスは `docs/catalog.md` §3.4）。React では `<AppHeader nav={…} navFooter={…}>` が同じものを作ります。`<head>` に `nav.js` を足します（`defer` を付ける）。
+広い画面ではヘッダーにメニューを横に並べ（`.header-nav`）、980px 以下では右端の3本線のボタンでヘッダーの下にメニューを画面いっぱいに開きます（クラスは `docs/catalog.md` §3.4）。React では `<AppHeader nav={…} navFooter={…}>` が同じものを作成します。`<head>` に `nav.js` を追加します（`defer` を付ける）。
 
 ```html
 <script src="https://ui.seeds-alumni.jp/v1/nav.js" defer></script>
@@ -130,12 +130,12 @@
 </div>
 ```
 
-- ヘッダーに `.header-nav` があると、981px 以上では `.nav-toggle` と `.nav-screen` が、980px 以下では `.header-nav` とヘッダーの `.theme-toggle` が自動で隠れます（表示の切り替えはメニューの中の `.nav-screen-theme` で。`theme.js` はどちらのボタンも動かす）。画面が広くなってボタンが隠れると `nav.js` がメニューを閉じます
-- `.header-nav` を置かないときは、`.nav-toggle` はいつも出ます（出す画面の幅を使う側の CSS で決める）
+- ヘッダーに `.header-nav` があると、981px 以上では `.nav-toggle` と `.nav-screen` が、980px 以下では `.header-nav` とヘッダーの `.theme-toggle` が自動で隠れます（表示の切り替えはメニューの中の `.nav-screen-theme` で行う。`theme.js` はどちらのボタンにも対応する）。画面が広くなってボタンが隠れると `nav.js` がメニューを閉じます
+- `.header-nav` を置かない場合、`.nav-toggle` は常に表示されます（表示する画面の幅は使う側の CSS で決める）
 
 ### 公開サイトのページ（パンくず・題名の帯・文章・フッター）
 
-ホームページのような公開サイトは、`main.full` で本文の幅の決まりを外し、帯ごとに `.container` で幅を決めます。`<html data-look="site">` を付けると公開サイトの見た目（白い地・Noto Sans JP・色面）になります。その場合は文章をカードに入れず（`<article class="prose">`）、区画・色面・丸い矢印などの部品を使います（カタログ §3.10。Noto Sans JP の読み込み方もそこに。見本は `/demo/site`）。下は `data-look` を付けないときの形です。フッターは `body` の直下に置くと、短いページでも画面の下端に寄ります。
+ホームページのような公開サイトは、`main.full` で本文の幅の決まりを解除し、帯ごとに `.container` で幅を決めます。`<html data-look="site">` を付けると公開サイトの見た目（白い地・Noto Sans JP・色面）になります。その場合は文章をカードに入れず（`<article class="prose">`）、区画・色面・丸い矢印などの部品を使います（カタログ §3.10。Noto Sans JP の読み込み方も同じ節にある。見本は `/demo/site`）。下は `data-look` を付けないときの形です。フッターは `body` の直下に置くと、短いページでも画面の下端に寄ります。
 
 ```html
 <body>
@@ -180,11 +180,11 @@
 </body>
 ```
 
-- ルールの確認は、Node が使えるなら `npx -p github:seeds-alumni/seeds-alumni-ui#v1.9.0 seeds-ui-check --src . --css design --doc README.md` のように実行できます（`class="…"` と `style="…"` を確かめる・文言も確かめる。記事の本文を除くときは `--writing-src`）
+- ルールの確認は、Node が使えるなら `npx -p github:seeds-alumni/seeds-alumni-ui#v1.9.0 seeds-ui-check --src . --css design --doc README.md` のように実行できます（`class="…"` と `style="…"`、文言を確認する。記事の本文を除く場合は `--writing-src`）
 
 ### 管理コンソール（左のメニューのある管理画面）
 
-React では `<ConsoleShell>` が枠を作ります（`docs/catalog.md` §3.11・§4.6）。素の HTML では `demo/console.html` のマークアップをもとにし、`<head>` に `console.js` を足します（`defer` を付ける）。`console.js` は、狭い画面での左のメニューの開け閉め、⌘K / Ctrl+K での全体の検索への移動、ドロップダウン（`details.dropdown`）を外を押す・Esc で閉じる動きをします。ドロップダウンだけを使うページでも読み込みます。
+React では `<ConsoleShell>` が枠を作成します（`docs/catalog.md` §3.11・§4.6）。素の HTML では `demo/console.html` のマークアップをもとにし、`<head>` に `console.js` を追加します（`defer` を付ける）。`console.js` は、狭い画面での左のメニューの開閉、⌘K / Ctrl+K での全体の検索への移動、ドロップダウン（`details.dropdown`）の外を押すか Esc で閉じる動作を担当します。ドロップダウンだけを使うページでも読み込みます。
 
 ```html
 <script src="https://ui.seeds-alumni.jp/v1/console.js" defer></script>

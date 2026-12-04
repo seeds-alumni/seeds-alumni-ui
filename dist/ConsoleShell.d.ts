@@ -2,7 +2,7 @@ import { type ReactNode } from 'react';
 export type SideNavItem = {
     label: ReactNode;
     href: string;
-    /** 左のアイコン（Lucide から写した SVG。stroke="currentColor"。docs/catalog.md §3.12）。アイコンは各アプリが持つ */
+    /** 左のアイコン（Lucide から複製した SVG。stroke="currentColor"。docs/catalog.md §3.12）。アイコンは各アプリが持つ */
     icon?: ReactNode;
     /** いまの画面（淡いブランド色の地と緑の太字。aria-current="page"） */
     current?: boolean;
@@ -19,7 +19,7 @@ export type ConsoleShellProps = {
     title: string;
     /** サイト名を押したときの行き先（ダッシュボード） */
     href: string;
-    /** サイト名の右の札（既定は「管理コンソール」。null で出さない） */
+    /** サイト名の右の札（既定は「管理コンソール」。null で表示しない） */
     label?: ReactNode;
     /** 環境名（本番以外だけ渡す） */
     envLabel?: string | null;

@@ -84,7 +84,7 @@ export function MemberPortalPage({ envLabel }: { envLabel?: string | null }) {
   );
 }
 
-/** ログイン前のページ（行き先を選ばせる .choice） */
+/** ログイン前のページ（行き先を選択させる .choice） */
 export function LoginPage() {
   return (
     <AppShell title={MEMBER_TITLE} href="#" narrow>

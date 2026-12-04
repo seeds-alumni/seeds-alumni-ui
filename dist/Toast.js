@@ -34,6 +34,6 @@ export function ToastHost() {
         }
     }, [items]);
     const render = (list) => list.map((i) => (_jsxs("div", { className: i.kind === 'ng' ? 'toast ng' : 'toast', children: [_jsx("span", { className: "toast-text", children: i.message }), _jsx("button", { type: "button", className: "toast-close", "aria-label": "\u901A\u77E5\u3092\u9589\u3058\u308B", onClick: () => close(i.id), children: "\u00D7" })] }, i.id)));
-    // 読み上げ：失敗はすぐ（assertive）、ほかは区切りのよいところで（polite）。領域は先に置いておく（後から足した要素は読まれないことがある）
+    // 読み上げ：失敗はすぐ（assertive）、ほかは区切りのよいところで（polite）。領域は先に置く（後から追加した要素は読み上げられないことがある）
     return (_jsxs("div", { className: "toast-region", children: [_jsx("div", { className: "toast-list", "aria-live": "assertive", children: render(items.filter((i) => i.kind === 'ng')) }), _jsx("div", { className: "toast-list", "aria-live": "polite", children: render(items.filter((i) => i.kind !== 'ng')) })] }));
 }

@@ -1,6 +1,6 @@
 /**
  * ライト・ダークの表示の共通処理。React（ThemeToggle）と素の HTML（js/theme.js）で同じ決まりにする：
- * 選んだ表示は localStorage の theme に残し、<html data-theme="light|dark"> に入れる。選ぶまでは OS の設定に従う。
+ * 選択した表示は localStorage の theme に保存し、<html data-theme="light|dark"> に設定する。選択するまでは OS の設定に従う。
  */
 export type Theme = 'light' | 'dark';
 export const THEME_STORAGE_KEY = 'theme';
@@ -14,7 +14,7 @@ export function currentTheme(): Theme {
   return media().matches ? 'dark' : 'light';
 }
 
-/** 表示を切り替えて残す（保存できない環境では、このページを開いているあいだだけ） */
+/** 表示を切り替えて保存する（保存できない環境では、このページを開いているあいだだけ） */
 export function setTheme(theme: Theme) {
   document.documentElement.dataset.theme = theme;
   try {
@@ -24,7 +24,7 @@ export function setTheme(theme: Theme) {
   }
 }
 
-/** OS の設定が変わったときに呼ぶ（選ぶ前は OS に追従するため）。戻り値で解除する */
+/** OS の設定が変わったときに呼ぶ（選択する前は OS に追従するため）。戻り値で解除する */
 export function onSystemThemeChange(listener: () => void): () => void {
   const m = media();
   m.addEventListener('change', listener);
@@ -32,7 +32,7 @@ export function onSystemThemeChange(listener: () => void): () => void {
 }
 
 /**
- * <head> に置くちらつき防止のスクリプト（描画の前に選んだ表示を戻す）。
+ * <head> に置くちらつき防止のスクリプト（描画の前に、選択した表示に戻す）。
  * React のアプリは index.html にこの文字列をそのまま書く（docs/usage.md）。素の HTML は js/theme.js がこれも行う
  */
 export const THEME_RESTORE_SCRIPT =

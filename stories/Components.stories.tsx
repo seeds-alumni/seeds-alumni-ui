@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { AccountMenu, AppHeader, Badge, Card, CollectionLayout, Field, FileDrop, PageHeader, Pager, Tabs, Tiles, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
 import { SITE_NAV } from './SitePage';
 
-/** React の部品（docs/catalog.md §4）。Controls で props を変えて確かめられる */
+/** React の部品（docs/catalog.md §4）。Controls で props を変更して確認できる */
 const meta: Meta = { title: '部品' };
 export default meta;
 
@@ -106,7 +106,7 @@ export const フォームの項目: StoryObj<typeof Field> = {
   args: { label: '現在の所属', optional: true, hint: '本登録の後も、マイポータルで変更できます。', error: '' },
 };
 
-// 見本のアイコン：Lucide（ISC。https://lucide.dev/）の cloud-upload・ban・file-check。共通 UI はアイコンを配らないので、アプリが渡す（§3.12）
+// 見本のアイコン：Lucide（ISC。https://lucide.dev/）の cloud-upload・ban・file-check。共通 UI はアイコンを配布しないので、アプリが渡す（§3.12）
 const svg = (paths: ReactNode) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths}</svg>;
 const DROP_ICONS = {
   drop: svg(<><path d="M12 13v8" /><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" /><path d="m8 17 4-4 4 4" /></>),
@@ -233,7 +233,7 @@ function CollectionDemo() {
     </CollectionLayout>
   );
 }
-/** 一覧（コレクション）の型。行を選ぶと、表の上の帯が一括操作に変わる */
+/** 一覧（コレクション）の型。行を選択すると、表の上の帯が一括操作に変わる */
 export const 一覧の型: StoryObj = { render: () => <CollectionDemo /> };
 
 export const 短い知らせ: StoryObj = {

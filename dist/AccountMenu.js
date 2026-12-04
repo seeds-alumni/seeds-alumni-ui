@@ -5,8 +5,8 @@ export function accountLabel(name, memberNumber) {
 }
 /**
  * ヘッダーの右に置くログイン中の人（docs/catalog.md §3.0）。アイコンの右の上の段に「氏名（会員番号）」、下の段にロール名。
- * 押すとメニュー（マイポータル・ログアウトなど）を開く。<AppShell actions>・<ConsoleShell actions> に渡す。
- * 狭い画面（640px 以下）ではアイコンだけにし、氏名とロール名はメニューの一番上に出す。素の HTML は docs/usage.md のマークアップ
+ * 押すとメニュー（マイポータル・ログアウトなど）が開く。<AppShell actions>・<ConsoleShell actions> に渡す。
+ * 狭い画面（640px 以下）ではアイコンだけにし、氏名とロール名はメニューの一番上に表示する。素の HTML は docs/usage.md のマークアップ
  */
 export function AccountMenu({ name, memberNumber, role, children }) {
     const label = accountLabel(name, memberNumber);

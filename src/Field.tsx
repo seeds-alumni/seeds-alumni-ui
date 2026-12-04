@@ -6,10 +6,10 @@ export type FieldProps = {
   optional?: boolean;
   /** 入力欄の下の補足 */
   hint?: ReactNode;
-  /** 入力の誤り（項目の直後に赤で出す） */
+  /** 入力の誤り（項目の直後に赤で表示する） */
   error?: ReactNode;
   /**
-   * 入力欄が1つなら label で包む（既定）。入力欄が複数ある・検索の候補を出すなど、
+   * 入力欄が1つなら label で包む（既定）。入力欄が複数ある・検索の候補を表示するなど、
    * label で包めないときは as="div"（.form-field）にして、入力欄に aria-label を付ける
    */
   as?: 'label' | 'div';

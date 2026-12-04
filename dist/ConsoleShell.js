@@ -38,7 +38,7 @@ export function ConsoleShell({ title, href, label = '管理コンソール', env
         document.addEventListener('keydown', onKey);
         return () => document.removeEventListener('keydown', onKey);
     }, []);
-    // 狭い画面で引き出しているあいだ：本文を操作の対象から外す。Esc・画面が広くなったら閉じる
+    // 狭い画面で引き出しているあいだ：本文を操作の対象から除外する。Esc・画面が広くなったら閉じる
     useEffect(() => {
         if (!open)
             return;
