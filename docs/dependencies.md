@@ -33,3 +33,4 @@ npm のメジャーアップデートは届かない。必要になったら手�
 
 - 依存はすべて開発用（devDependencies）で、使う側（idaas など）には入らない。**依存の更新だけなら版を上げず、タグも付けない**。`dist/` が変わったとき（TypeScript の更新で出力が変わったなど）と、`peerDependencies`（React）を変えたときだけ版を上げる
 - CI は「ルール・型・`dist/` が古くないか」を見る。Storybook とデモのビルドは Cloudflare Pages が PR ごとに行うので、Pages のチェックも成功していることを確認する
+- `package.json` の `overrides` で、Storybook が使う `@joshwooding/vite-plugin-react-docgen-typescript` の `glob` を 14 に上げている（glob 13・minimatch 10 の脆弱性 GHSA-qxr8-q827-836c・GHSA-g3hv-75wg-m249 など。`npm audit fix` では上がらないため。2026-12-08）。Storybook がこのプラグインの新しい版を使うようになったら削除する
