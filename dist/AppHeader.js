@@ -1,6 +1,7 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useEffect, useId, useRef, useState } from 'react';
 import { EnvBadge } from './EnvBadge';
+import { Brand, NavToggle } from './header';
 import { ThemeToggle } from './ThemeToggle';
 /** 画面上部に固定するヘッダー（.app-header）。素の HTML で同じものを作成するときは docs/usage.md のマークアップを使う */
 export function AppHeader({ title, href, wide, envLabel, mark = 'S', logoSrc, nav, navFooter, children }) {
@@ -8,7 +9,7 @@ export function AppHeader({ title, href, wide, envLabel, mark = 'S', logoSrc, na
     const screenId = useId();
     const toggleRef = useRef(null);
     const hasNav = !!nav?.length;
-    return (_jsxs(_Fragment, { children: [_jsx("header", { className: wide ? 'app-header wide' : 'app-header', children: _jsxs("div", { className: "app-header-inner", children: [_jsxs("a", { className: "brand", href: href, children: [logoSrc ? (_jsx("img", { className: "brand-mark", src: logoSrc, alt: "", height: 32 })) : (_jsx("span", { className: "brand-mark", "aria-hidden": "true", children: mark })), _jsx("span", { className: "brand-name", children: title })] }), _jsx(EnvBadge, { label: envLabel }), hasNav && _jsx(HeaderNav, { items: nav }), _jsxs("div", { className: "header-actions", children: [children, _jsx(ThemeToggle, {}), hasNav && (_jsx("button", { ref: toggleRef, type: "button", className: "nav-toggle", "aria-controls": screenId, "aria-expanded": open, "aria-label": open ? 'メニューを閉じる' : 'メニューを開く', onClick: () => setOpen(!open), children: _jsx("span", { className: "nav-toggle-bars", "aria-hidden": "true" }) }))] })] }) }), hasNav && _jsx(NavScreen, { id: screenId, items: nav, footer: navFooter, open: open, onClose: (focusBack) => {
+    return (_jsxs(_Fragment, { children: [_jsx("header", { className: wide ? 'app-header wide' : 'app-header', children: _jsxs("div", { className: "app-header-inner", children: [_jsx(Brand, { title: title, href: href, mark: mark, logoSrc: logoSrc }), _jsx(EnvBadge, { label: envLabel }), hasNav && _jsx(HeaderNav, { items: nav }), _jsxs("div", { className: "header-actions", children: [children, _jsx(ThemeToggle, {}), hasNav && _jsx(NavToggle, { buttonRef: toggleRef, controls: screenId, open: open, onToggle: () => setOpen(!open) })] })] }) }), hasNav && _jsx(NavScreen, { id: screenId, items: nav, footer: navFooter, open: open, onClose: (focusBack) => {
                     setOpen(false);
                     if (focusBack)
                         toggleRef.current?.focus();

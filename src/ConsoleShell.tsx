@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { DialogHost } from './Dialog';
 import { useDropdownDismiss } from './dropdown';
 import { EnvBadge } from './EnvBadge';
+import { Brand, NavToggle } from './header';
 import { ThemeToggle } from './ThemeToggle';
 import { ToastHost } from './Toast';
 
@@ -100,21 +101,8 @@ export function ConsoleShell({ title, href, label = '管理コンソール', env
     <div className="console">
       <header className="console-header">
         <div className="console-header-inner">
-          <button
-            ref={toggleRef}
-            type="button"
-            className="nav-toggle"
-            aria-controls={sideId}
-            aria-expanded={open}
-            aria-label={open ? 'メニューを閉じる' : 'メニューを開く'}
-            onClick={() => setOpen(!open)}
-          >
-            <span className="nav-toggle-bars" aria-hidden="true" />
-          </button>
-          <a className="brand" href={href}>
-            {logoSrc ? <img className="brand-mark" src={logoSrc} alt="" height={32} /> : <span className="brand-mark" aria-hidden="true">{mark}</span>}
-            <span className="brand-name">{title}</span>
-          </a>
+          <NavToggle buttonRef={toggleRef} controls={sideId} open={open} onToggle={() => setOpen(!open)} />
+          <Brand title={title} href={href} mark={mark} logoSrc={logoSrc} />
           {label != null && <span className="tag brand">{label}</span>}
           <EnvBadge label={envLabel} />
           {search && <div ref={searchRef} className="console-search" role="search">{search}</div>}

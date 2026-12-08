@@ -10,6 +10,7 @@ export function accountLabel(name, memberNumber) {
  */
 export function AccountMenu({ name, memberNumber, role, children }) {
     const label = accountLabel(name, memberNumber);
+    const hasRole = role != null && role !== '';
     const spoken = typeof role === 'string' && role ? `${label}、${role}` : label;
-    return (_jsxs("details", { className: "dropdown account", children: [_jsxs("summary", { className: "person", "aria-label": `アカウントのメニュー（${spoken}）`, children: [_jsx("span", { className: "avatar", "aria-hidden": "true", children: name.slice(0, 1) }), _jsxs("span", { className: "person-text", children: [_jsx("span", { className: "person-name", children: label }), role != null && role !== '' && _jsx("span", { className: "person-sub", children: role })] })] }), _jsxs("div", { className: "dropdown-menu end", children: [_jsxs("div", { className: "account-who", "aria-hidden": "true", children: [_jsx("strong", { children: label }), role != null && role !== '' && _jsx("span", { children: role })] }), children] })] }));
+    return (_jsxs("details", { className: "dropdown account", children: [_jsxs("summary", { className: "person", "aria-label": `アカウントのメニュー（${spoken}）`, children: [_jsx("span", { className: "avatar", "aria-hidden": "true", children: name.slice(0, 1) }), _jsxs("span", { className: "person-text", children: [_jsx("span", { className: "person-name", children: label }), hasRole && _jsx("span", { className: "person-sub", children: role })] })] }), _jsxs("div", { className: "dropdown-menu end", children: [_jsxs("div", { className: "account-who", "aria-hidden": "true", children: [_jsx("strong", { children: label }), hasRole && _jsx("span", { children: role })] }), children] })] }));
 }
