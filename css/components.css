@@ -14,6 +14,10 @@
   min-height: var(--header-height); display: flex; align-items: center; gap: var(--space-md);
 }
 .app-header.wide .app-header-inner { max-width: var(--layout-wide); }
+/* 本番以外の環境（<EnvBadge> が <html data-env> を付ける）：ヘッダーの帯を淡い黄色にして、本番と取り違えないようにする */
+html[data-env] :is(.app-header, .console-header) {
+  background: var(--color-env-header); border-bottom: 2px solid var(--color-env-header-line);
+}
 .brand {
   display: flex; align-items: center; gap: var(--space-sm); margin: 0; min-width: 0;
   font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); color: var(--color-text-strong);

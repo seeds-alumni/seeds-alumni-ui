@@ -90,6 +90,8 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 | `--color-danger-solid` / `--color-danger-solid-hover` | #dc1e32 / #a51428 | #c13a44 / #d14b55 | 取り消せない操作のボタン（`.button.danger`）の地（RE5 → RE7） |
 | `--color-neutral-line` | #8c8989 | #6b716d | 既定のバッジ（`.badge.none` など）の枠 |
 | `--color-env` | #d9480f | （同じ） | 環境バッジ専用（本番以外であることを示す） |
+| `--color-env-header` | #fff4c2 | #3a3214 | 本番以外の環境のヘッダーの地（淡い黄色。`html[data-env]`） |
+| `--color-env-header-line` | #e3b93a | #8a6d1c | 同じヘッダーの下の線 |
 
 ### 2.2 文字
 
@@ -351,6 +353,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.tiles` / `.tile` / `.tile-value` | ダッシュボードの数値のカード（`a.tile` に `href` を付けると一覧へのリンクになり、右上に →。マウスを載せると淡い緑の地と緑の枠）。中身は上にそろう（説明の行数が違っても位置がずれない） |
 | `.tile-title` | 数値ではなく題名＋説明のリンクのカード（入口のページの「団体概要」「設立経緯」など）。`<a class="tile" href="…"><strong class="tile-title">団体概要</strong><span class="muted small">説明</span></a>` |
 | `.env-badge` | 環境バッジ（`<AppHeader envLabel>` がサイト名の右横に置く。本番では表示しない） |
+| `html[data-env]` | 本番以外の環境。`.app-header`・`.console-header` の帯が淡い黄色になる（`<EnvBadge>` が付ける。素の HTML は環境名を表示するときに `document.documentElement.dataset.env` を設定する。2026-12-09、ユーザーの依頼：本番と取り違えないように） |
 | `.status-dot` | 状態の点と文字（`<span class="status-dot ok">利用中</span>`）。点の色は `.badge` と同じ意味（`.ok` / `.warn` / `.ng` / `.none`）、文字は本文の色。**行の多い表の状態の列**は、目立ちすぎないようにこちらを使う。詳細の画面の見出しの横など、1つだけ目立たせるときは `.badge` |
 | `.tag` / `.tag.brand` | 分類の札（ロール・区分・タグなど、状態ではないもの）。灰色の丸い札。`.brand` は目立たせたい分類（役職・「管理コンソール」の表示）。**状態は `.tag` にしない**（`.badge` か `.status-dot`） |
 | `.count` | 件数（見出しの横・`.segmented`・左のメニューの中）。読み上げのために `<span class="count">63<span class="visually-hidden">件</span></span>` |

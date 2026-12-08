@@ -1,10 +1,11 @@
 /**
  * 本番以外の環境で、ヘッダーのサイト名の右に環境名（「開発環境」など）を表示する（.env-badge）。
- * label が空なら何も表示しない。表示しているあいだは、タブのタイトルの先頭にも [環境名] を付ける。
+ * label が空なら何も表示しない。表示しているあいだは、タブのタイトルの先頭にも [環境名] を付け、
+ * <html data-env="環境名"> でヘッダーの帯を淡い黄色にする（css/components.css）。
  * 環境名の取り方（API・環境変数など）はアプリが決め、<AppHeader envLabel> に渡す。
  */
 export declare function EnvBadge({ label }: {
     label?: string | null;
 }): import("react").JSX.Element | null;
-/** タブのタイトルの先頭に [環境名] を付ける（画面が title を変更しても再度付ける） */
+/** タブのタイトルの先頭に [環境名] を付け（画面が title を変更しても再度付ける）、<html data-env> を設定する */
 export declare function useEnvTitle(label?: string | null): void;
