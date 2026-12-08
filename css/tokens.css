@@ -66,6 +66,8 @@
   --color-danger-soft: light-dark(#fad2d7, #45202a);  /* RE02 */
   --color-neutral-line: light-dark(#8c8989, #6b716d); /* 既定のバッジの枠（S8） */
   --color-env: #d9480f;                              /* 環境バッジ（本番以外であることを示す）専用 */
+  --color-env-header: light-dark(#fff4c2, #3a3214);      /* 本番以外の環境のヘッダーの地（淡い黄色。html[data-env]） */
+  --color-env-header-line: light-dark(#e3b93a, #8a6d1c); /* 同じヘッダーの下の線 */
 
   /* ── 文字（和文はヒラギノ・游ゴシック・メイリオ・Noto Sans JP） ── */
   --font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'Yu Gothic UI', Meiryo, 'Noto Sans JP', Arial, sans-serif;
