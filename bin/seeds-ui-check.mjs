@@ -23,7 +23,15 @@ import { join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LIB_CSS = resolve(fileURLToPath(new URL('../css', import.meta.url)));
+const LIB_TOKENS = join(LIB_CSS, 'tokens.css');
 const CWD = process.cwd();
+
+/** 先頭のコメント（このファイルの使い方）を表示する */
+function printHelp() {
+  const lines = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1);
+  const end = lines.findIndex((l) => !l.startsWith('//'));
+  console.log(lines.slice(0, end).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+}
 
 const args = { src: [], css: null, tokens: null, doc: null, writingSrc: [] };
 const argv = process.argv.slice(2);
@@ -35,7 +43,7 @@ for (let i = 0; i < argv.length; i++) {
   else if (k === '--doc') args.doc = v;
   else if (k === '--writing-src') args.writingSrc.push(v);
   else if (k === '--help' || k === '-h') {
-    console.log(readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(1, 23).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'));
+    printHelp();
     process.exit(0);
   } else {
     console.error(`不明な引数：${k}（--help で使い方）`);
@@ -48,6 +56,7 @@ if (!args.src.length) {
   process.exit(2);
 }
 
+// ── 補助 ──
 const errors = [];
 const rel = (p) => relative(CWD, p) || p;
 const walk = (dir) =>
@@ -58,17 +67,37 @@ const walk = (dir) =>
         return statSync(p).isDirectory() ? walk(p) : [p];
       })
     : [];
-const stripComments = (css) => css.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '));
+/** 複数のフォルダの中のファイル（重複なし） */
+const walkAll = (dirs) => [...new Set(dirs.flatMap((d) => walk(resolve(d))))];
+/** 画面のコード（型定義のファイルを除く） */
+const isCodeFile = (f) => /\.(tsx?|jsx?|mjs|html)$/.test(f) && !/\.d\.ts$/.test(f);
+/** 一致した部分を空白にする（改行は残すので、行番号は変わらない） */
+const blank = (text, re) => text.replace(re, (c) => c.replace(/[^\n]/g, ' '));
+/** CSS のコメント（／* *／）を空白にする */
+const stripComments = (css) => blank(css, /\/\*[\s\S]*?\*\//g);
+/** 画面のコードのコメント（／* *／・<!-- -->・//。URL の // は除く）を空白にする */
+const stripCodeComments = (src) => blank(blank(stripComments(src), /<!--[\s\S]*?-->/g), /(^|[^:'"`])\/\/[^\n]*/g);
 const lineOf = (text, index) => text.slice(0, index).split('\n').length;
+/** CSS のセレクターにあるクラス名（@media などの行は除く） */
+function* cssClassNames(css) {
+  for (const block of css.matchAll(/([^{}]+)\{/g)) {
+    if (block[1].trim().startsWith('@')) continue;
+    for (const m of block[1].matchAll(/\.([a-zA-Z][\w-]*)/g)) yield m[1];
+  }
+}
+/** トークンの定義（--name:） */
+const TOKEN_DEFINITION = /(--[a-z0-9-]+)\s*:/g;
+/** トークンの参照（var(--name）） */
+const TOKEN_REFERENCE = /var\((--[a-z0-9-]+)/g;
 
 const appCssDir = args.css ? resolve(args.css) : null;
 const isSelf = appCssDir === LIB_CSS; // ライブラリ自身を確認するとき（ライブラリの CSS もカタログと照らす）
 const libCss = walk(LIB_CSS).filter((f) => f.endsWith('.css'));
 const appCss = appCssDir && !isSelf ? walk(appCssDir).filter((f) => f.endsWith('.css')) : [];
-const tokenFiles = new Set([join(LIB_CSS, 'tokens.css'), ...(args.tokens ? [resolve(args.tokens)] : [])]);
+const tokenFiles = new Set([LIB_TOKENS, ...(args.tokens ? [resolve(args.tokens)] : [])]);
 
-const srcFiles = [...new Set(args.src.flatMap((d) => walk(resolve(d))))];
-const codeFiles = srcFiles.filter((f) => /\.(tsx?|jsx?|mjs|html)$/.test(f) && !/\.d\.ts$/.test(f));
+const srcFiles = walkAll(args.src);
+const codeFiles = srcFiles.filter(isCodeFile);
 
 // CSS は --css のフォルダにだけ置く
 for (const f of srcFiles.filter((f) => f.endsWith('.css'))) {
@@ -84,9 +113,9 @@ for (const f of tokenFiles) {
     continue;
   }
   const css = stripComments(readFileSync(f, 'utf8'));
-  for (const m of css.matchAll(/(--[a-z0-9-]+)\s*:/g)) {
+  for (const m of css.matchAll(TOKEN_DEFINITION)) {
     tokens.add(m[1]);
-    if (isSelf || f !== join(LIB_CSS, 'tokens.css')) appTokens.add(m[1]);
+    if (isSelf || f !== LIB_TOKENS) appTokens.add(m[1]);
   }
 }
 const classes = new Set();
@@ -98,19 +127,16 @@ for (const f of [...libCss, ...appCss]) {
     for (const m of css.matchAll(/#[0-9a-fA-F]{3,8}\b|\b(?:rgba?|hsla?)\(/g)) {
       errors.push(`${rel(f)}:${lineOf(css, m.index)}：色の値「${m[0]}」はトークンにしてください`);
     }
-    for (const m of css.matchAll(/(--[a-z0-9-]+)\s*:/g)) {
+    for (const m of css.matchAll(TOKEN_DEFINITION)) {
       errors.push(`${rel(f)}:${lineOf(css, m.index)}：トークン ${m[1]} はトークンのファイルで定義してください`);
     }
   }
-  for (const block of css.matchAll(/([^{}]+)\{/g)) {
-    if (block[1].trim().startsWith('@')) continue;
-    for (const m of block[1].matchAll(/\.([a-zA-Z][\w-]*)/g)) {
-      classes.add(m[1]);
-      if (isApp) appClasses.add(m[1]);
-    }
+  for (const c of cssClassNames(css)) {
+    classes.add(c);
+    if (isApp) appClasses.add(c);
   }
   if (isApp || !isSelf) {
-    for (const m of css.matchAll(/var\((--[a-z0-9-]+)/g)) {
+    for (const m of css.matchAll(TOKEN_REFERENCE)) {
       if (!tokens.has(m[1])) errors.push(`${rel(f)}:${lineOf(css, m.index)}：未定義のトークン ${m[1]}`);
     }
   }
@@ -123,13 +149,10 @@ for (const f of codeFiles) {
   for (const m of src.matchAll(html ? /\sstyle="/g : /\bstyle=\{/g)) {
     errors.push(`${rel(f)}:${lineOf(src, m.index)}：インライン style は使わず、部品・補助クラスを使ってください`);
   }
-  for (const m of src.matchAll(/var\((--[a-z0-9-]+)/g)) {
+  for (const m of src.matchAll(TOKEN_REFERENCE)) {
     if (!tokens.has(m[1])) errors.push(`${rel(f)}:${lineOf(src, m.index)}：未定義のトークン ${m[1]}`);
   }
-  const code = src
-    .replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
-    .replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '))
-    .replace(/(^|[^:'"`])\/\/[^\n]*/g, (c) => c.replace(/[^\n]/g, ' '));
+  const code = stripCodeComments(src);
   for (const m of code.matchAll(/(?<![\w.])(?:window\.)?(confirm|prompt|alert)\s*\(/g)) {
     errors.push(`${rel(f)}:${lineOf(src, m.index)}：ブラウザの ${m[1]}() は使わず、confirmDialog / inputDialog を使ってください`);
   }
@@ -168,15 +191,10 @@ const WRITING_RULES = [
   [/選(?:ぶ|ん|べ|ば|び)/, '「選ぶ」は「選択」にしてください'],
   [/確かめ/, '「確かめる」は「確認」にしてください'],
 ];
-const writingFiles = args.writingSrc.length
-  ? [...new Set(args.writingSrc.flatMap((d) => walk(resolve(d))))].filter((f) => /\.(tsx?|jsx?|mjs|html)$/.test(f) && !/\.d\.ts$/.test(f))
-  : codeFiles;
+const writingFiles = args.writingSrc.length ? walkAll(args.writingSrc).filter(isCodeFile) : codeFiles;
 for (const f of writingFiles) {
   const src = readFileSync(f, 'utf8');
-  const code = src
-    .replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, ' '))
-    .replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' '))
-    .replace(/(^|[^:'"`])\/\/[^\n]*/g, (c) => c.replace(/[^\n]/g, ' '));
+  const code = stripCodeComments(src);
   const srcLines = src.split('\n');
   code.split('\n').forEach((line, i) => {
     if (srcLines[i]?.includes('writing-ok')) return;
@@ -191,10 +209,7 @@ for (const f of writingFiles) {
 if (!isSelf) {
   const libClasses = new Set();
   for (const f of libCss) {
-    for (const block of stripComments(readFileSync(f, 'utf8')).matchAll(/([^{}]+)\{/g)) {
-      if (block[1].trim().startsWith('@')) continue;
-      for (const m of block[1].matchAll(/\.([a-zA-Z][\w-]*)/g)) libClasses.add(m[1]);
-    }
+    for (const c of cssClassNames(stripComments(readFileSync(f, 'utf8')))) libClasses.add(c);
   }
   for (const c of libClasses) appClasses.delete(c);
 }
