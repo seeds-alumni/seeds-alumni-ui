@@ -23,6 +23,7 @@ export function accountLabel(name: string, memberNumber?: number | string | null
  */
 export function AccountMenu({ name, memberNumber, role, children }: AccountMenuProps) {
   const label = accountLabel(name, memberNumber);
+  const hasRole = role != null && role !== '';
   const spoken = typeof role === 'string' && role ? `${label}、${role}` : label;
   return (
     <details className="dropdown account">
@@ -30,13 +31,13 @@ export function AccountMenu({ name, memberNumber, role, children }: AccountMenuP
         <span className="avatar" aria-hidden="true">{name.slice(0, 1)}</span>
         <span className="person-text">
           <span className="person-name">{label}</span>
-          {role != null && role !== '' && <span className="person-sub">{role}</span>}
+          {hasRole && <span className="person-sub">{role}</span>}
         </span>
       </summary>
       <div className="dropdown-menu end">
         <div className="account-who" aria-hidden="true">
           <strong>{label}</strong>
-          {role != null && role !== '' && <span>{role}</span>}
+          {hasRole && <span>{role}</span>}
         </div>
         {children}
       </div>

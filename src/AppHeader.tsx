@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { EnvBadge } from './EnvBadge';
+import { Brand, NavToggle } from './header';
 import { ThemeToggle } from './ThemeToggle';
 
 export type NavItem = {
@@ -51,32 +52,13 @@ export function AppHeader({ title, href, wide, envLabel, mark = 'S', logoSrc, na
     <>
       <header className={wide ? 'app-header wide' : 'app-header'}>
         <div className="app-header-inner">
-          <a className="brand" href={href}>
-            {logoSrc ? (
-              <img className="brand-mark" src={logoSrc} alt="" height={32} />
-            ) : (
-              <span className="brand-mark" aria-hidden="true">{mark}</span>
-            )}
-            <span className="brand-name">{title}</span>
-          </a>
+          <Brand title={title} href={href} mark={mark} logoSrc={logoSrc} />
           <EnvBadge label={envLabel} />
           {hasNav && <HeaderNav items={nav} />}
           <div className="header-actions">
             {children}
             <ThemeToggle />
-            {hasNav && (
-              <button
-                ref={toggleRef}
-                type="button"
-                className="nav-toggle"
-                aria-controls={screenId}
-                aria-expanded={open}
-                aria-label={open ? 'メニューを閉じる' : 'メニューを開く'}
-                onClick={() => setOpen(!open)}
-              >
-                <span className="nav-toggle-bars" aria-hidden="true" />
-              </button>
-            )}
+            {hasNav && <NavToggle buttonRef={toggleRef} controls={screenId} open={open} onToggle={() => setOpen(!open)} />}
           </div>
         </div>
       </header>

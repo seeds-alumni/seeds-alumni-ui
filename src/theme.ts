@@ -35,5 +35,4 @@ export function onSystemThemeChange(listener: () => void): () => void {
  * <head> に置くちらつき防止のスクリプト（描画の前に、選択した表示に戻す）。
  * React のアプリは index.html にこの文字列をそのまま書く（docs/usage.md）。素の HTML は js/theme.js がこれも行う
  */
-export const THEME_RESTORE_SCRIPT =
-  "try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}";
+export const THEME_RESTORE_SCRIPT = `try{var t=localStorage.getItem('${THEME_STORAGE_KEY}');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;

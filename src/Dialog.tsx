@@ -43,13 +43,14 @@ export type FormDialogOptions = {
   okLabel?: string;
 };
 
-type Request =
+/** <DialogHost> に渡す依頼。inputDialog は1項目の form として扱う */
+type DialogRequest =
   | ({ kind: 'confirm'; message: string; resolve: (ok: boolean) => void } & ConfirmOptions)
-  | { kind: 'form'; title: string; message?: string; fields: DialogField[]; okLabel?: string; resolve: (values: Record<string, string> | null) => void };
+  | ({ kind: 'form'; resolve: (values: Record<string, string> | null) => void } & FormDialogOptions);
 
-let open: ((r: Request) => void) | null = null;
+let open: ((r: DialogRequest) => void) | null = null;
 
-function request(r: Request) {
+function request(r: DialogRequest) {
   if (!open) throw new Error('DialogHost が置かれていません');
   open(r);
 }
@@ -76,7 +77,7 @@ export function formDialog(options: FormDialogOptions): Promise<Record<string, s
 }
 
 export function DialogHost() {
-  const [req, setReq] = useState<Request | null>(null);
+  const [req, setReq] = useState<DialogRequest | null>(null);
   const [values, setValues] = useState<Record<string, string>>({});
   const ref = useRef<HTMLDialogElement>(null);
   const settled = useRef(false);
