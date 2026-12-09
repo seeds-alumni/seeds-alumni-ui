@@ -7,6 +7,9 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
+    commit-message:
+      prefix: chore # コミットと PR のタイトルを「chore(deps): …」に（Conventional Commits。seeds-alumni/.github の CONTRIBUTING.md）
+      include: scope
     schedule:
       interval: monthly
       timezone: Asia/Tokyo
@@ -23,6 +26,9 @@ updates:
         update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
+    commit-message:
+      prefix: ci # コミットと PR のタイトルを「ci(deps): …」に（Conventional Commits。seeds-alumni/.github の CONTRIBUTING.md）
+      include: scope
     schedule:
       interval: monthly
       timezone: Asia/Tokyo
