@@ -37,7 +37,7 @@ Storybook の文書（MDX）からデモなど Storybook の外へリンクす�
    git tag v1.1.0 && git push origin v1.1.0
    ```
 
-3. 使う側の `package.json` の `#v1.0.0` を新しいタグに変更して `npm install` する。素の HTML のサイトは `/v1/` を読んでいるので、main へのマージ（Pages の再デプロイ）から最長1時間で反映される
+3. 使う側で `npm install "@seeds-alumni/ui@github:seeds-alumni/seeds-alumni-ui#v1.1.0"` のように新しいタグを指定して入れ直す（`package.json` を書き換えて `npm install` するだけでは、`package-lock.json` と `node_modules` が古い版のまま残る）。素の HTML のサイトは `/v1/` を読んでいるので、main へのマージ（Pages の再デプロイ）から最長1時間で反映される
 4. 大きい版（v2）を出すときは `/v2/` に置かれる。`/v1/` を残す場合は、v1 の最後の `site/v1/` を `public/v1/` として保持する仕組みを追加する（必要になったら）
 
 ## 3. 大きい版（v2）の候補
