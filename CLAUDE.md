@@ -54,7 +54,7 @@ npm run build       # src/ を変更したら dist/ を作り直して一緒に�
 
 全体の構成（システム・ドメイン・本番と dev）は seeds-alumni-idaas の `docs/architecture.md`。**本番以外の環境は、`<EnvBadge>`（素の HTML は `document.documentElement.dataset.env`）でヘッダーの帯を淡い黄色にする**（1.10.0。2026-12-09、ユーザーの依頼：本番と取り違えないように）。
 
-- seeds-alumni-idaas・seeds-alumni-event-manager・seeds-alumni-accounting（会計システム）・seeds-alumni-notes（SEEDS-NOTE）・seeds-alumni-template（React。`github:seeds-alumni/seeds-alumni-ui#vX.Y.Z` のタグで取り込む。版を上げたら、各リポジトリの指定を変更する PR を出す）
+- seeds-alumni-idaas・seeds-alumni-event-manager・seeds-alumni-accounting（会計システム）・seeds-alumni-notes（SEEDS-NOTE）（React。`github:seeds-alumni/seeds-alumni-ui#vX.Y.Z` のタグで取り込む。版を上げたら、各リポジトリの指定を変更する PR を出す）
 - seeds-alumni-desktop-app（SEEDS-DESK。停止中）
 - seeds-alumni-totp-site（素の HTML。CDN の `https://ui.seeds-alumni.jp/v1/seeds.css`・`/v1/theme.js` を読み込む。このサイトだけの見た目は `design/totp.css`。CI で `seeds-ui-check` を実行し、チェックの版は `.github/workflows/check.yml` と README に書いてある）
 - seeds-alumni-homepage（**同窓会の公式ホームページ** https://www.seeds-alumni.jp/ 。2026-12-09 に `seeds-alumni-wiki` から改名。`base/` の Markdown を `scripts/build.mjs` で HTML にして、CDN の `/v1/seeds.css`・`/v1/theme.js` を読み込む。このサイトだけの見た目は `theme/site.css`。CI で `seeds-ui-check` を実行）
