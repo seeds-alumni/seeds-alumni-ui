@@ -20,7 +20,6 @@ import {
   type SideNavGroup,
 } from '../src';
 import { icons } from './icons';
-import { MemberDetailContent } from './samples';
 
 type Status = 'ok' | 'warn' | 'ng';
 type Row = { id: number; number: number; name: string; email: string; cohort: number; type: string; role?: string; status: Status; lastLogin: string };
@@ -395,12 +394,71 @@ export function ConsoleDashboardPage() {
   );
 }
 
+/** 会員の詳細（パンくず＋題名の右に状態と操作、下にカードを並べる。取り消せない操作は最後） */
+export function ConsoleMemberDetailPage({ id }: { id: number }) {
+  const r = ROWS.find((x) => x.id === id) ?? ROWS[0]!;
+  const [status, setStatus] = useState<Status>(r.status);
+  async function suspend() {
+    const reason = await inputDialog({ title: '会員の停止', label: '理由', hint: '本人には通知しません。', okLabel: '次へ' });
+    if (reason === null) return;
+    if (!(await confirmDialog('この会員を停止しますか？すぐにログアウトされ、ログインしても利用できなくなります。', { title: '会員の停止', okLabel: '停止', danger: true }))) return;
+    setStatus('ng');
+    toast('会員を停止しました。');
+  }
+  return (
+    <>
+      <PageHeader
+        breadcrumb={[{ label: '会員管理', href: '#console/members' }, { label: '会員', href: '#console/members' }, { label: r.name }]}
+        title={`${r.number}：${r.name}`}
+        description={<span className={`status-dot ${status}`}>{STATUS_LABEL[status]}</span>}
+        actions={<button type="button" className="button secondary">基本情報を編集</button>}
+      />
+      <div className="grid2">
+        <Card title="基本情報">
+          <dl>
+            <dt>会員番号</dt><dd>{r.number}</dd>
+            <dt>氏名</dt><dd>{r.name}</dd>
+            <dt>区分</dt><dd>{r.type}</dd>
+            <dt>期</dt><dd>{r.cohort}期</dd>
+            <dt>メールアドレス</dt><dd>{r.email}</dd>
+            <dt>最終ログイン</dt><dd>{r.lastLogin || '—'}</dd>
+          </dl>
+        </Card>
+        <Card title="役職・タグ">
+          <dl>
+            <dt>役職</dt><dd>{r.role ?? '—'}</dd>
+            <dt>タグ</dt><dd>—</dd>
+          </dl>
+        </Card>
+      </div>
+      <Card title="所属・役割">
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>所属・役割</th><th>開始</th><th>終了</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>受講生</td><td>{2014 + r.cohort}/04/01</td><td>{2015 + r.cohort}/03/31</td><td></td></tr>
+              {r.type === 'SA' && <tr><td>SA</td><td>2017/04/01</td><td>—</td><td><button type="button" className="button small-btn">終了</button></td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </Card>
+      <Card title="例外的な操作">
+        <div className="box">
+          <strong>会員の停止</strong>
+          <p className="muted small">停止すると、すぐにログアウトされます。</p>
+          <div className="row"><button type="button" className="button danger inline" disabled={status === 'ng'} onClick={suspend}>停止</button></div>
+        </div>
+      </Card>
+    </>
+  );
+}
+
 /** 管理コンソールの見本（#console/… のハッシュで画面を切り替える） */
 export function ConsoleDemo({ route, envLabel }: { route: string; envLabel?: string | null }) {
   const [section, id] = route.split('/');
   let body: ReactNode;
   if (!section) body = <ConsoleDashboardPage />;
-  else if (section === 'members') body = id ? <MemberDetailContent id={Number(id) % 6 || 6} backHref="#console/members" /> : <ConsoleMembersPage />;
+  else if (section === 'members') body = id ? <ConsoleMemberDetailPage id={Number(id)} /> : <ConsoleMembersPage />;
   else if (section === 'settings') body = <ConsoleSettingsPage />;
   else if (section === 'notices') body = <ConsoleEmptyPage />;
   else body = (
