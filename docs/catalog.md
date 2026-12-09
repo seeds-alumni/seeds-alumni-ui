@@ -157,7 +157,7 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 | `--layout-member` | 1040px | 会員向け画面の本文とヘッダーの幅（`main`・`.app-header-inner`）。1.7.0 で 640px から広げた（PC で中央に寄りすぎないように） |
 | `--layout-wide` | 1200px | 管理画面の幅（`main.wide`）・ホームページの帯の幅（`.container.wide`） |
 | `--layout-reading` | 820px | 長い文章（`.prose`）の1行の長さ（`.container.reading`。左右の余白は別） |
-| `--layout-console` | 1600px | 管理コンソールの本文の最大幅（`main.console-main`。列の多い一覧のために広い） |
+| `--layout-console` | 1600px | 1.11.0 から使わない（管理コンソールの本文 `main.console-main` は最大幅を設けず、画面の右端まで使う）。アプリで参照している場合のために残す |
 | `--layout-dialog` | 440px | ダイアログの幅（狭い画面では左右に `--space-lg` を残して縮む） |
 | `--layout-toast` | 28rem | 短い知らせ（`.toast-region`）の幅 |
 | `--tile-min` | 200px | `.tiles` の1枚の最小幅 |
@@ -495,25 +495,29 @@ await api.patch(`/tags/${tag.id}`, v);
 
 ### 3.11 管理コンソール（`console.css`）
 
-画面が多い管理画面の枠（2026-11-12）。上のヘッダー（サイト名・「管理コンソール」の札・全体の検索・ヘルプ・お知らせ・ログイン中の人）、左のメニュー（まとまりごとの小さい見出し、いまの画面は淡いブランド色の地）、本文（淡い深緑の地に白いカード）。**色は「アプリ」の見た目のまま**（ヘッダーと左のメニューは白い面）。
+画面が多い管理画面の枠（2026-11-12）。上のヘッダー（サービスの切り替え・サイト名・「管理コンソール」の札・全体の検索・ヘルプ・お知らせ・ログイン中の人）、左のメニュー（まとまりごとの小さい見出し、いまの画面は淡いブランド色の地）、本文（淡い深緑の地に白いカード）。**PC では本文に最大幅を設けず、左のメニューの右から画面の右端まで使う**（1.11.0）。**色は「アプリ」の見た目のまま**（ヘッダーと左のメニューは白い面）。
 
 React は `<ConsoleShell>`（§4・§4.6）を使い、クラスを直接は書かない。素の HTML は `demo/console.html` のマークアップと `js/console.js`（CDN の `/v1/console.js`）。
 
 | クラス | 使う場面 |
 |---|---|
 | `.console` | 枠の一番外側（ヘッダー・左のメニュー・本文の格子）。`body` の直下に置く |
-| `.console-header` / `.console-header-inner` | 上に固定するヘッダー（白い地、下に区切り線）。中は左から `.nav-toggle`（980px 以下だけ出る）・`.brand`・`.tag.brand`（「管理コンソール」）・`.env-badge`・`.console-search`・`.header-actions` |
+| `.console-header` / `.console-header-inner` | 上に固定するヘッダー（白い地、下に区切り線）。中は左から `.nav-toggle`（980px 以下だけ出る）・`.app-switcher`・`.brand`・`.tag.brand`（「管理コンソール」）・`.env-badge`・`.console-search`・`.header-actions` |
 | `.console-search` | ヘッダーの中央の全体の検索（`div.console-search[role=search] > .search-field`）。⌘K / Ctrl+K で入力欄に移る（右端に `.kbd` で案内）。640px 以下では隠す |
 | `.console-sidebar` / `.console-sidebar.open` | 左のメニュー（`nav.console-sidebar[aria-label="メニュー"]`。白い地、右に区切り線、本文と別にスクロール）。980px 以下では隠し、`.nav-toggle` で `.open` を付けて引き出す |
 | `.side-nav-group` / `.side-nav-label` | メニューのまとまり（`div.side-nav-group > p.side-nav-label + ul > li > a`）。項目は `a` の中に `svg`（20px のアイコン）と文字、右に件数の `.count`。いまの画面は `aria-current="page"` |
 | `.console-scrim` | 左のメニューを引き出したときの後ろの幕（押すと閉じる）。`hidden` で隠しておく |
-| `.console-main` | 本文（`main.console-main`。最大 `--layout-console`、左のメニューに寄せる）。中は `.headline` → `.toolbar` → `.table-card` か カード |
+| `.app-switcher` / `.app-switcher-button` / `.app-switcher-dots` | サービスの切り替え（1.11.0。React は `<ConsoleShell apps>`・`<AppSwitcher>`）。ヘッダーの左端、ロゴの左に置く9つの点のボタン（`details.dropdown.app-switcher > summary.app-switcher-button[aria-label="サービスの切り替え"] > span.app-switcher-dots`）。点は CSS で描く |
+| `.app-switcher-menu` / `.app-switcher-grid` | 押すと開くメニュー（`div.dropdown-menu.app-switcher-menu > p.dropdown-label + ul.app-switcher-grid`）。サービスを3列に並べる |
+| `.app-switcher-item` / `.app-switcher-icon` / `.app-switcher-name` | 1つのサービス（`li > a.app-switcher-item > span.app-switcher-icon + span.app-switcher-name`）。アイコンは Lucide から各アプリに複製したもの（無ければ名前の1文字）。いまのサービスは `aria-current="page"`（緑の四角） |
+| `.console-main` | 本文（`main.console-main`。最大幅を設けず、左のメニューの右から画面の右端まで。1.11.0 までは最大 `--layout-console`）。中は `.headline` → `.toolbar` → `.table-card` か カード |
 
 決めごと：
 
 - 左のメニューは**2段まで**（まとまりの見出し → 項目）。項目は1つのまとまりに2〜6個。下の段（3段目）は作成せず、画面の中のタブ（`.tabs`）か一覧で分ける
 - 項目の名前は画面の題名（`.headline-title`）と同じにする。アイコンは Lucide から各アプリに複製したものを使う（§3.12。共通 UI はアイコンを配布しない）。アイコンだけのメニューにはしない
 - ヘッダーの右は、ヘルプ・お知らせ（`.icon-button`）・ログイン中の人（`<AccountMenu>`。§3.0 の `.account`）・表示の切り替えの順
+- サービスの切り替え（`.app-switcher`）は**管理画面だけ**に置く（会員向けの画面・公開サイトには置かない）。並べるのは SEEDS同窓会のサービス（名前は docs/writing.md §6.1。ヘッダーより短い名前でよい：「会員管理システム」「イベント管理画面」「会計システム」「SEEDS-NOTE」「SEEDS-TOTP」「ホームページ」）で、いまのサービスも含め、順番はすべてのサービスでそろえる
 - 1画面の中の構成は §8.1。公開サイトの部品（§3.10）は使わない
 
 ### 3.12 アイコン
@@ -587,7 +591,8 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 |---|---|---|
 | `<AppShell title href wide? narrow? envLabel? actions? tabs?>` | ヘッダー＋`main`＋`<DialogHost>` | 画面の一番外側。会員向けは幅 1040px（`narrow` で 640px）、`wide` で管理画面の 1200px。`tabs` で上にタブ。`actions` には `<AccountMenu>` |
 | `<AccountMenu name memberNumber? role?>` | `details.dropdown.account` | ヘッダーの右のログイン中の人（§3.0）。上の段に「氏名（会員番号）」、下の段に `role`。中身（`children`）はメニューの項目（`a`・`button`・`hr`）。`<AppShell>`・`<ConsoleShell>` のどちらでも同じ形。`accountLabel(name, memberNumber)` で「氏名（会員番号）」の文字だけを作成できる |
-| `<ConsoleShell title href nav label? envLabel? mark? logoSrc? search? actions? navFooter?>` | `.console`（ヘッダー＋左のメニュー＋`main.console-main`）＋`<DialogHost>`・`<ToastHost>` | 管理コンソールの一番外側（§3.11）。`nav` は `{ label?, items: { label, href, icon?, current?, count? }[] }[]`（まとまりの配列）。`search` はヘッダーの中央の `.search-field`、`actions` はヘッダーの右（`.icon-button`・ログイン中の人の `<AccountMenu>`） |
+| `<ConsoleShell title href nav label? envLabel? mark? logoSrc? apps? search? actions? navFooter?>` | `.console`（ヘッダー＋左のメニュー＋`main.console-main`）＋`<DialogHost>`・`<ToastHost>` | 管理コンソールの一番外側（§3.11）。`apps` を渡すとロゴの左に `<AppSwitcher>` を置く。`nav` は `{ label?, items: { label, href, icon?, current?, count? }[] }[]`（まとまりの配列）。`search` はヘッダーの中央の `.search-field`、`actions` はヘッダーの右（`.icon-button`・ログイン中の人の `<AccountMenu>`） |
+| `<AppSwitcher apps label?>` | `details.dropdown.app-switcher` | 管理画面のサービスの切り替え（§3.11、1.11.0）。`apps` は `{ label, href, icon?, mark?, current? }[]`。`<ConsoleShell apps>` が置くので、直接使うのは `<ConsoleShell>` を使わない管理画面だけ |
 | `<PageHeader breadcrumb? title count? description? actions?>` | `.headline` | 管理コンソールの各画面の一番上（パンくず → 題名＋件数・説明、右に画面全体の操作） |
 | `<CollectionLayout views? filters? search? onSearch? applied? selection? summary? tools? notice? empty? pager?>` | `.toolbar`（`.segmented`・`form.toolbar-group`）＋`.filter-tags`＋`.table-card` | 管理コンソールの一覧（§4.6・§8.1）。`views` は `{ label, count?, href?, onSelect?, active? }[]`、`selection` は `{ count, actions?, onClear }`（選択しているあいだ表の上の帯が一括操作に変わる）、`empty` を渡すと表の代わりに表示する |
 | `useSelection(keys)` | — | 一覧で行を選択する状態。`allProps`（見出しのチェックボックス。一部だけなら「−」）・`rowProps(key, label)`・`count`・`selected`・`clear()`。表示中の行が変わったら選択を解除する（§8.1） |
@@ -681,6 +686,10 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 ```tsx
 <ConsoleShell
   title="SEEDS-ID" label="会員管理システム" href="#/" envLabel={envLabel}
+  apps={[
+    { label: '会員管理システム', href: '/admin', icon: <IdCardIcon />, current: true },
+    { label: 'イベント管理画面', href: EVENTS_ADMIN_URL, icon: <CalendarDaysIcon /> },
+  ]}
   nav={[
     { items: [{ label: 'ダッシュボード', href: '#/', icon: <DashboardIcon />, current: route === '' }] },
     { label: '会員管理', items: [

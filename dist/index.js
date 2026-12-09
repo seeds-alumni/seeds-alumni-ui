@@ -2,6 +2,7 @@
 export { AppShell } from './AppShell';
 export { AppHeader } from './AppHeader';
 export { AccountMenu, accountLabel } from './AccountMenu';
+export { AppSwitcher } from './AppSwitcher';
 export { ConsoleShell } from './ConsoleShell';
 export { PageHeader } from './PageHeader';
 export { Tabs } from './Tabs';

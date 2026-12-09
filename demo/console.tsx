@@ -16,6 +16,7 @@ import {
   rowClick,
   toast,
   useSelection,
+  type AppSwitcherItem,
   type SideNavGroup,
 } from '../src';
 import { icons } from './icons';
@@ -78,6 +79,16 @@ const navFor = (route: string): SideNavGroup[] => {
   ];
 };
 
+/** サービスの切り替え（<AppSwitcher>）の見本。行き先は架空のもの */
+export const DEMO_APPS: AppSwitcherItem[] = [
+  { label: '会員管理システム', href: '#console', icon: icons.idCard, current: true },
+  { label: 'イベント管理画面', href: '#console', icon: icons.calendar },
+  { label: '会計システム', href: '#console', icon: icons.calculator },
+  { label: 'SEEDS-NOTE', href: '#console', icon: icons.notebook },
+  { label: 'SEEDS-TOTP', href: '#console', icon: icons.smartphone },
+  { label: 'ホームページ', href: '#console', icon: icons.house },
+];
+
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 /** 管理コンソールの枠。route は #console/ 以降 */
@@ -88,6 +99,7 @@ export function ConsoleFrame({ route, envLabel, children }: { route: string; env
       label="会員管理システム"
       href="#console"
       envLabel={envLabel}
+      apps={DEMO_APPS}
       nav={navFor(route)}
       search={
         <span className="search-field">
