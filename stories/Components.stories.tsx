@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
-import { AccountMenu, AppHeader, Badge, Card, CollectionLayout, Field, FileDrop, PageHeader, Pager, Tabs, Tiles, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
+import { AccountMenu, AppHeader, AppSwitcher, Badge, Card, CollectionLayout, Field, FileDrop, PageHeader, Pager, Tabs, Tiles, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
+import { DEMO_APPS } from '../demo/console';
 import { SITE_NAV } from './SitePage';
 
 /** React の部品（docs/catalog.md §4）。Controls で props を変更して確認できる */
@@ -62,6 +63,18 @@ export const ログイン中の人: StoryObj<typeof AccountMenu> = {
     </div>
   ),
   args: { name: '管理 太郎', memberNumber: 15100, role: '管理者・閲覧者' },
+};
+
+/** 管理画面のヘッダーの左端に置くサービスの切り替え（<ConsoleShell apps>）。アイコンの無いサービスは名前の1文字を四角に入れる */
+export const サービスの切り替え: StoryObj<typeof AppSwitcher> = {
+  render: (args) => <AppSwitcher {...args} />,
+  args: { apps: DEMO_APPS },
+};
+
+export const サービスの切り替え_アイコンなし: StoryObj<typeof AppSwitcher> = {
+  name: 'サービスの切り替え（アイコンなし）',
+  render: (args) => <AppSwitcher {...args} />,
+  args: { apps: DEMO_APPS.map(({ icon: _icon, ...a }) => a) },
 };
 
 export const メニューつきのヘッダー: StoryObj<typeof AppHeader> = {

@@ -4,7 +4,7 @@
  * 画面が多い管理画面（目安：6画面より多い・まとまりで分けたい）に使う。画面が少なければ <AppShell wide tabs> のままでよい
  *
  *   div.console
- *     header.console-header > div.console-header-inner（.nav-toggle・.brand・.tag.brand・.console-search・.header-actions）
+ *     header.console-header > div.console-header-inner（.nav-toggle・.app-switcher・.brand・.tag.brand・.console-search・.header-actions）
  *     div.console-scrim（狭い画面でメニューを開いたときの後ろの幕）
  *     nav.console-sidebar > div.side-nav-group > p.side-nav-label + ul > li > a
  *     main.console-main
@@ -15,7 +15,38 @@
 }
 .console-header { grid-area: header; position: sticky; top: 0; z-index: var(--z-header); background: var(--color-surface); border-bottom: var(--divider); }
 .console-header-inner { display: flex; align-items: center; gap: var(--space-md); min-height: var(--header-height); padding: 0 var(--space-lg) 0 var(--space-xl); }
-.console-header .brand { flex: none; }
+.console-header-inner:has(> .app-switcher) { padding-left: var(--space-md); gap: var(--space-sm); }
+.console-header .brand { flex: none; margin-right: var(--space-xs); }
+
+/*
+ * サービスの切り替え（<AppSwitcher>。1.11.0）。ヘッダーの左端、ロゴの左に置く9つの点のボタン。押すとサービスを3列に並べたメニューが開く
+ *   details.dropdown.app-switcher > summary.app-switcher-button[aria-label] > span.app-switcher-dots
+ *     + div.dropdown-menu.app-switcher-menu > p.dropdown-label + ul.app-switcher-grid > li > a.app-switcher-item（.app-switcher-icon・.app-switcher-name）
+ * 点は CSS で描く（共通 UI はアイコンを配布しないため。色は文字色）
+ */
+.app-switcher { flex: none; }
+.app-switcher-button {
+  display: grid; place-items: center; width: var(--control-height); height: var(--control-height);
+  border-radius: var(--radius-md); color: var(--color-text-muted); cursor: pointer; transition: background var(--transition), color var(--transition);
+}
+.app-switcher-button:hover, .app-switcher[open] > .app-switcher-button { background: var(--color-hover); color: var(--color-text-strong); }
+.app-switcher-dots { width: 18px; height: 18px; background: radial-gradient(circle, currentColor 1.75px, transparent 2.25px) 0 0 / 6px 6px; }
+.app-switcher-menu { min-width: 0; width: 22rem; max-width: calc(100vw - 2 * var(--space-md)); max-height: none; padding: var(--space-sm); border-radius: var(--radius-lg); white-space: normal; }
+.app-switcher-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2xs); margin: 0; padding: 0; list-style: none; }
+.app-switcher-item {
+  display: grid; justify-items: center; align-content: start; gap: var(--space-xs); padding: var(--space-md) var(--space-2xs) var(--space-sm);
+  border-radius: var(--radius-md); color: var(--color-text); font-size: var(--font-size-xs); font-weight: var(--font-weight-medium);
+  text-align: center; text-decoration: none; transition: background var(--transition), color var(--transition);
+}
+.app-switcher-item:hover { background: var(--color-hover); color: var(--color-text-strong); }
+.app-switcher-item[aria-current='page'] { background: var(--color-brand-tint); color: var(--color-brand); font-weight: var(--font-weight-bold); }
+.app-switcher-icon {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--radius-md);
+  background: var(--color-brand-tint); color: var(--color-brand); font-size: var(--font-size-base); font-weight: var(--font-weight-heavy);
+}
+.app-switcher-item[aria-current='page'] .app-switcher-icon { background: var(--color-brand-solid); color: var(--color-on-solid); }
+.app-switcher-icon svg { width: 22px; height: 22px; }
+.app-switcher-name { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 /* 全体の検索（設定・会員を探す）。ヘッダーの中央。⌘K / Ctrl+K で入力欄へ移る */
 .console-search { flex: 1 1 auto; max-width: 36rem; margin: 0 auto; }
 .console-search .search-field { width: 100%; }
@@ -45,8 +76,8 @@
 .side-nav-group a[aria-current='page'] svg { color: var(--color-brand); }
 .console-scrim { display: none; }
 
-/* 本文（淡い深緑の地）。列の多い一覧のために広く（最大 --layout-console）、左のメニューに寄せる */
-main.console-main { grid-area: main; width: 100%; max-width: var(--layout-console); margin: 0; padding: var(--space-2xl) var(--space-3xl) var(--space-4xl); }
+/* 本文（淡い深緑の地）。広い画面でも最大幅を設けず、左のメニューの右から画面の右端まで使う（1.11.0。それまでは最大 --layout-console） */
+main.console-main { grid-area: main; width: 100%; max-width: none; margin: 0; padding: var(--space-2xl) var(--space-3xl) var(--space-4xl); }
 
 /* 980px 以下：左のメニューは隠し、ヘッダーの左の3本線（.nav-toggle）で引き出す（.console-sidebar.open） */
 @media (min-width: 981px) {

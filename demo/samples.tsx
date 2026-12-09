@@ -11,6 +11,7 @@ import {
   DetailLayout,
   Field,
   ListLayout,
+  Tabs,
   Tiles,
   confirmDialog,
   inputDialog,
@@ -31,55 +32,114 @@ const STATUS_LABEL = { ok: '利用中', warn: '審査中', ng: '停止中' } as 
 const MEMBER_TITLE = 'SEEDS-ID マイポータル';
 const ADMIN_TITLE = 'SEEDS-ID 会員管理システム';
 
-/** 会員向けのページ（マイポータル） */
-export function MemberPortalPage({ envLabel }: { envLabel?: string | null }) {
+const PORTAL_PAGES = [
+  { key: '', label: 'ホーム' },
+  { key: 'profile', label: '登録情報' },
+  { key: 'services', label: 'SEEDS-CIRCLE・メール' },
+] as const;
+
+/** 会員向けのページ（マイポータル。SEEDS-ID のマイポータルを簡単にしたもの）。page は #member/ 以降 */
+export function MemberPortalPage({ envLabel, page = '' }: { envLabel?: string | null; page?: string }) {
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(false);
   return (
     <AppShell
       title={MEMBER_TITLE}
-      href="#"
+      href="#member"
       envLabel={envLabel}
       actions={
         <AccountMenu name="管理 太郎" memberNumber={15100} role="会員">
-          <a href="#/">会員管理システム</a>
+          <a href="#console">会員管理システム</a>
           <hr />
           <button type="button">ログアウト</button>
         </AccountMenu>
       }
     >
-      <div className="grid2">
-      <Card title="登録情報">
-        <dl>
-          <dt>会員番号</dt><dd>15100</dd>
-          <dt>期</dt><dd>1期（2015年度）</dd>
-          <dt>氏名</dt><dd>管理 太郎（カンリ タロウ）</dd>
-          <dt>メールアドレス</dt><dd>taro@example.com</dd>
-        </dl>
-        {saved && <p className="ok mt-md">保存しました。</p>}
-        {!editing && (
-          <div className="row mt-md">
-            <button type="button" className="button secondary" onClick={() => setEditing(true)}>登録情報を編集</button>
+      <Tabs label="マイポータルのページ" items={PORTAL_PAGES.map((pg) => ({ href: pg.key ? `#member/${pg.key}` : '#member', label: pg.label, active: page === pg.key }))} />
+      {page === '' && (
+        <>
+          <Card title="お知らせ">
+            <p className="muted small">2026/12/01</p>
+            <div className="notice">SEEDS同窓生のつどい2027 の参加申込を受け付けています。</div>
+          </Card>
+          <div className="grid2">
+            <Card title="会員証">
+              <dl>
+                <dt>氏名</dt><dd>管理 太郎</dd>
+                <dt>会員番号</dt><dd>15100</dd>
+                <dt>期</dt><dd>1期（2015年度）</dd>
+              </dl>
+              <p className="muted small mt-md">イベントの受付などで QR コードを提示してください（見本では QR コードを省略しています）。</p>
+              <div className="row">
+                <button type="button" className="button secondary">Apple Wallet に追加</button>
+                <button type="button" className="button secondary">Google ウォレットに追加</button>
+              </div>
+            </Card>
+            <Card title="ツール">
+              <div className="stack">
+                <a className="choice" href="#">SEEDS-ID イベントポータル<span className="muted small">　イベントの申込</span></a>
+                <a className="choice" href="#">SEEDS-NOTE<span className="muted small">　議事録</span></a>
+              </div>
+            </Card>
           </div>
-        )}
-        {editing && (
-          <form className="form box" onSubmit={(e) => { e.preventDefault(); setEditing(false); setSaved(true); }}>
-            <Field label="氏名"><input defaultValue="管理 太郎" required /></Field>
-            <Field label="現在の所属" optional hint="勤務先・在籍校など（200文字まで）"><input placeholder="例：大阪大学 工学部" /></Field>
-            <div className="row">
-              <button className="button primary inline">変更を保存</button>
-              <button type="button" className="button secondary" onClick={() => setEditing(false)}>キャンセル</button>
-            </div>
-          </form>
-        )}
-      </Card>
-      <Card title="役職・タグ">
-        <dl>
-          <dt>役職</dt><dd>理事（2026/04/01〜）</dd>
-          <dt>タグ</dt><dd>実行委員会</dd>
-        </dl>
-      </Card>
-      </div>
+        </>
+      )}
+      {page === 'profile' && (
+        <>
+          <Card title="登録情報">
+            <dl>
+              <dt>会員番号</dt><dd>15100</dd>
+              <dt>期</dt><dd>1期（2015年度）</dd>
+              <dt>氏名</dt><dd>管理 太郎（カンリ タロウ）</dd>
+              <dt>メールアドレス</dt><dd>taro@example.com</dd>
+            </dl>
+            {saved && <p className="ok mt-md">保存しました。</p>}
+            {!editing && (
+              <div className="row mt-md">
+                <button type="button" className="button secondary" onClick={() => setEditing(true)}>登録情報を変更</button>
+              </div>
+            )}
+            {editing && (
+              <form className="form box" onSubmit={(e) => { e.preventDefault(); setEditing(false); setSaved(true); }}>
+                <Field label="氏名"><input defaultValue="管理 太郎" required /></Field>
+                <Field label="現在の所属" optional hint="勤務先・在籍校など（200文字まで）"><input placeholder="例：大阪大学 工学部" /></Field>
+                <div className="row">
+                  <button className="button primary inline">変更を保存</button>
+                  <button type="button" className="button secondary" onClick={() => setEditing(false)}>キャンセル</button>
+                </div>
+              </form>
+            )}
+          </Card>
+          <div className="grid2">
+            <Card title="所属・役割">
+              <dl>
+                <dt>受講生</dt><dd>1期（2015年度）</dd>
+                <dt>SA</dt><dd>2017/04/01〜</dd>
+              </dl>
+            </Card>
+            <Card title="役職・タグ">
+              <dl>
+                <dt>役職</dt><dd>理事（2026/04/01〜）</dd>
+                <dt>タグ</dt><dd>実行委員会</dd>
+              </dl>
+            </Card>
+          </div>
+        </>
+      )}
+      {page === 'services' && (
+        <>
+          <Card title="SEEDS-CIRCLE（Discord）" actions={<Badge kind="ok">連携済み</Badge>}>
+            <p>SEEDS-CIRCLE では、ニックネームが「会員番号_氏名」になり、期・役職のロールが付与されます。</p>
+            <div className="row"><button type="button" className="button secondary">連携を解除</button></div>
+          </Card>
+          <Card title="生涯メールアドレス">
+            <dl>
+              <dt>発行したアドレス</dt><dd>u15100abc@m.seeds-alumni.jp</dd>
+              <dt>転送先</dt><dd>taro@example.com</dd>
+            </dl>
+          </Card>
+        </>
+      )}
     </AppShell>
   );
 }
@@ -138,13 +198,13 @@ const ADMIN_TABS = [
   { key: 'settings', label: '設定' },
 ];
 
-/** 管理画面の枠（タブつき）。route は #/ 以降 */
+/** 管理画面の枠（タブつき。画面が少ない管理画面の型。いまの各サービスの管理画面は管理コンソール）。route は #tabs/ 以降 */
 export function AdminFrame({ route, envLabel, children }: { route: string; envLabel?: string | null; children: React.ReactNode }) {
   const section = route.split('/')[0] ?? '';
   return (
     <AppShell
       title={ADMIN_TITLE}
-      href="#/"
+      href="#tabs"
       wide
       envLabel={envLabel}
       actions={
@@ -154,7 +214,7 @@ export function AdminFrame({ route, envLabel, children }: { route: string; envLa
           <button type="button">ログアウト</button>
         </AccountMenu>
       }
-      tabs={ADMIN_TABS.map((t) => ({ href: `#/${t.key}`, label: t.label, active: section === t.key }))}
+      tabs={ADMIN_TABS.map((t) => ({ href: t.key ? `#tabs/${t.key}` : '#tabs', label: t.label, active: section === t.key }))}
     >
       {children}
     </AppShell>
@@ -166,9 +226,9 @@ export function DashboardContent() {
   return (
     <Tiles
       items={[
-        { label: '審査待ちの申請', value: 3, href: '#/applications' },
-        { label: '本登録済みの会員', value: 1276, href: '#/users' },
-        { label: '仮番号の会員（名簿と未結合）', value: 2, href: '#/users' },
+        { label: '審査待ちの申請', value: 3, href: '#tabs/applications' },
+        { label: '本登録済みの会員', value: 1276, href: '#tabs/users' },
+        { label: '仮番号の会員（名簿と未結合）', value: 2, href: '#tabs/users' },
         { label: '送信に失敗したメール', value: 0 },
       ]}
     />
@@ -181,7 +241,7 @@ export function MemberListContent({ onOpen }: { onOpen?: (id: number) => void })
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(1);
   const rows = MEMBERS.filter((m) => !query || `${m.number}${m.name}${m.kana}`.includes(query));
-  const open = (id: number) => (onOpen ? onOpen(id) : (location.hash = `#/users/${id}`));
+  const open = (id: number) => (onOpen ? onOpen(id) : (location.hash = `#tabs/users/${id}`));
   return (
     <ListLayout
       title="会員"
@@ -207,7 +267,7 @@ export function MemberListContent({ onOpen }: { onOpen?: (id: number) => void })
           {rows.map((m) => (
             <tr key={m.id} className="clickable" onClick={() => open(m.id)}>
               <td className="nowrap">{m.number}{m.number < 10000 && <> <Badge kind="warn">仮番号</Badge></>}</td>
-              <td className="nowrap"><a href={`#/users/${m.id}`} onClick={(e) => { e.preventDefault(); open(m.id); }}>{m.name}</a><br /><span className="muted small">{m.kana}</span></td>
+              <td className="nowrap"><a href={`#tabs/users/${m.id}`} onClick={(e) => { e.preventDefault(); open(m.id); }}>{m.name}</a><br /><span className="muted small">{m.kana}</span></td>
               <td>{m.type}</td>
               <td className="nowrap">{m.cohort}</td>
               <td className="small">{m.tags}</td>
@@ -221,7 +281,7 @@ export function MemberListContent({ onOpen }: { onOpen?: (id: number) => void })
 }
 
 /** 詳細 */
-export function MemberDetailContent({ id = 4, backHref = '#/users' }: { id?: number; backHref?: string }) {
+export function MemberDetailContent({ id = 4, backHref = '#tabs/users' }: { id?: number; backHref?: string }) {
   const m = MEMBERS.find((x) => x.id === id) ?? MEMBERS[3]!;
   const [status, setStatus] = useState(m.status);
   const [note, setNote] = useState('');
@@ -278,7 +338,7 @@ export function MemberDetailContent({ id = 4, backHref = '#/users' }: { id?: num
   );
 }
 
-/** 管理画面の見本（#/ のハッシュで画面を切り替える） */
+/** タブの枠の管理画面の見本（#tabs/… のハッシュで画面を切り替える） */
 export function AdminDemo({ route, envLabel }: { route: string; envLabel?: string | null }) {
   const [section, id] = route.split('/');
   return (
