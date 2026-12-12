@@ -13,6 +13,7 @@ export { CollectionLayout } from './CollectionLayout';
 export { useSelection, rowClick } from './collection';
 export { Tiles } from './Tiles';
 export { Field } from './Field';
+export { LoginPanel } from './LoginPanel';
 export { Badge } from './Badge';
 export { Pager } from './Pager';
 export { DialogHost, confirmDialog, inputDialog, formDialog } from './Dialog';

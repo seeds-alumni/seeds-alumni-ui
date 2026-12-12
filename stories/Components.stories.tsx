@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
-import { AccountMenu, AppHeader, AppSwitcher, Badge, Card, CollectionLayout, Field, FileDrop, PageHeader, Pager, Tabs, Tiles, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
+import { AccountMenu, AppHeader, AppSwitcher, Badge, Card, CollectionLayout, Field, FileDrop, LoginPanel, PageHeader, Pager, Tabs, Tiles, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
 import { DEMO_APPS } from '../demo/console';
 import { SITE_NAV } from './SitePage';
 
@@ -117,6 +117,11 @@ export const フォームの項目: StoryObj<typeof Field> = {
     </Card>
   ),
   args: { label: '現在の所属', optional: true, hint: '本登録の後も、マイポータルで変更できます。', error: '' },
+};
+
+export const ログイン: StoryObj<typeof LoginPanel> = {
+  render: (args) => <LoginPanel {...args} action="#" />,
+  args: { returnTo: '/', error: '' },
 };
 
 // 見本のアイコン：Lucide（ISC。https://lucide.dev/）の cloud-upload・ban・file-check。共通 UI はアイコンを配布しないので、アプリが渡す（§3.12）
