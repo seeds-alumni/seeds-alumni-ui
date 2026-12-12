@@ -13,6 +13,7 @@ export { CollectionLayout, type CollectionLayoutProps, type CollectionView } fro
 export { useSelection, rowClick } from './collection';
 export { Tiles, type TileItem } from './Tiles';
 export { Field, type FieldProps } from './Field';
+export { LoginPanel, type LoginPanelProps, type LoginMethod } from './LoginPanel';
 export { Badge } from './Badge';
 export { Pager, type PagerProps } from './Pager';
 export { DialogHost, confirmDialog, inputDialog, formDialog } from './Dialog';

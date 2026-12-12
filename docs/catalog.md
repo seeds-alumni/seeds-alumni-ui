@@ -606,6 +606,7 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 | `<DetailLayout back title status summary>` | `.back-link`＋基本情報のカード＋続くカード | 詳細の画面。続く操作は `<Card level={3}>` を並べ、取り消せない操作は最後 |
 | `<Tiles items>` | `.tiles` / `.tile` | ダッシュボードの数値（`href` があれば一覧へのリンク） |
 | `<Field label optional? hint? error? as?>` | `.form-field` | フォームの1項目（`.form` の中に並べる） |
+| `<LoginPanel title? methods? action? returnTo? labels? error?>` | `section`（`.choice` の `.stack`＋メールアドレスの `form.form`） | ログインの入口（§4.1。1.12.0）。**すべてのサービスで同じ形**：「パスワードは不要です。」、Google などの `.choice`、メールアドレスの入力欄と「メールアドレスでログイン」。メールアドレスは `login_hint` で IdP に渡す。`action`（既定 `/auth/login`）に `method`・`return_to`・`login_hint` を付けて開く。`children` は方法の上の短い説明 |
 | `<FileDrop label dropLabel accept inputAccept multiple? camera? disabled? disabledMessage? busy? selected? hint? rejectHint compact? icons? onFiles>` | `.file-drop-wrap`（`.file-drop`） | ファイルのドロップ領域（§8.7）。ドラッグ＆ドロップか「ファイルを選択」で `onFiles` に受け付けるファイルだけを渡す（受け付けないものは枠の下に理由）。`selected` にファイル名を渡すと「選択した後」の形。`icons` は `{ drop, invalid, selected, choose, camera }`（共通 UI はアイコンを配布しないので、各アプリの Lucide を渡す。§3.12）（1.8.0） |
 | `useFileDrop({ accept, onFiles, disabled? })` | — | 表の行など、ほかの要素でドロップを受けるとき。`{ over, invalid, props }` を返し、`props` を要素に付ける（`over` で行の色を変更する） |
 | `usePreventFileNavigation()` | — | ドロップを受け付ける画面で1回呼ぶ。領域の外にファイルを落としたとき、ブラウザがファイルを開いて入力中の内容が消えないようにする |
@@ -631,6 +632,16 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 - 本文は PC で 1040px まで広がる。短いカードが並ぶページは `.grid2` で2列にする（狭い画面では1列）。ログイン・申請など1つのことだけをするページは `<AppShell narrow>`
 - ヘッダーの右は `<AccountMenu>` だけにし、ほかの画面への入口・ログアウトはその中に入れる（ヘッダーにリンクを並べない）
 - 読み込み中は `<p className="muted">読み込み中…</p>`、エラーは `<p className="error">…</p>`
+
+ログインしていない人には、どのサービスでも `<LoginPanel>` を `<AppShell narrow>` に置く（1.12.0）。ボタン1つで IdP の画面に送る形や、方法を選んでから IdP の画面でメールアドレスを入力する形にしない。
+
+```tsx
+<AppShell title="SEEDS-NOTE" href="/" narrow>
+  <LoginPanel returnTo="/#/folders/3" error={error && '…'}>
+    <p>会員でない方は、招待のメールを受信したメールアドレスでログインしてください。</p>
+  </LoginPanel>
+</AppShell>
+```
 
 ### 4.2 管理画面の一覧
 
