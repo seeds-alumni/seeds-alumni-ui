@@ -8,6 +8,7 @@ import {
   AppShell,
   Badge,
   Card,
+  LoginPanel,
   DetailLayout,
   Field,
   ListLayout,
@@ -144,17 +145,11 @@ export function MemberPortalPage({ envLabel, page = '' }: { envLabel?: string | 
   );
 }
 
-/** ログイン前のページ（行き先を選択させる .choice） */
+/** ログイン前のページ（すべてのサービスで同じ <LoginPanel>。§4.1） */
 export function LoginPage() {
   return (
     <AppShell title={MEMBER_TITLE} href="#" narrow>
-      <Card title="ログイン">
-        <p>SEEDS同窓会のマイポータルです。ログイン方法を選択してください。</p>
-        <div className="stack">
-          <a className="choice" href="#">Google でログイン</a>
-          <a className="choice" href="#">メールアドレスでログイン（確認コード）</a>
-        </div>
-      </Card>
+      <LoginPanel action="#" />
     </AppShell>
   );
 }

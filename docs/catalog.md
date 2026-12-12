@@ -251,12 +251,12 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.button svg` | ボタンの文字の左のアイコン（20px、小さいボタンは 16px）。アイコンは飾りなので `aria-hidden="true"`、意味は文字で伝える。アイコンの出どころと複製のしかたは §3.12 |
 | `.icon-button` | アイコンだけの丸いボタン（ヘルプ・お知らせ）。**必ず `aria-label`**（「ヘルプ」）。`.has-dot` は右上に未読の赤い点（`aria-label` にも「（未読あり）」と書く）。ライト・ダークの切り替え（`.theme-toggle`）と同じ大きさ |
 | `.kbd` | キーの案内（`<kbd class="kbd">Ctrl K</kbd>`）。`.search-field` の右端に置ける |
-| `.choice` | 選択肢の大きなカード（右端に緑の →。マウスを載せると淡い緑の地になり、→ が少し右へ動く）。行き先を選択させるリンク（ログイン方法、旧ログインでの引き継ぎ）。`.stack` の中に縦に並べる |
+| `.choice` | 選択肢の大きなカード（右端に緑の →。マウスを載せると淡い緑の地になり、→ が少し右へ動く）。行き先を選択させるリンク（ログイン方法、旧ログインでの引き継ぎ）。`.stack` の中に縦に並べる。ログインの入口は `.choice` を並べず `<LoginPanel>`（§4.1） |
 
 ```tsx
 <div className="stack">
-  <a className="choice" href="/auth/login?method=google">Google でログイン</a>
-  <a className="choice" href="/auth/login?method=email">メールアドレスでログイン（確認コード）</a>
+  <a className="choice" href="/auth/migrate?method=google">以前の Google のログインで引き継ぐ</a>
+  <a className="choice" href="/auth/migrate?method=email">以前のメールアドレスのログインで引き継ぐ</a>
 </div>
 ```
 

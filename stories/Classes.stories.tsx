@@ -31,10 +31,10 @@ export const ボタン: Story = {
 export const 選択肢: Story = {
   render: () => (
     <section>
-      <h2>ログイン方法</h2>
+      <h2>以前の登録の引き継ぎ</h2>
       <div className="stack">
-        <a className="choice" href="#">Google でログイン</a>
-        <a className="choice" href="#">メールアドレスでログイン（確認コード）</a>
+        <a className="choice" href="#">以前の Google のログインで引き継ぐ</a>
+        <a className="choice" href="#">以前のメールアドレスのログインで引き継ぐ</a>
       </div>
     </section>
   ),
