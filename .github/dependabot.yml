@@ -6,6 +6,7 @@
 version: 2
 updates:
   - package-ecosystem: npm
+    assignees: [massasnake] # 更新 PR の担当者にして、気づき漏れを防ぐ
     directory: /
     commit-message:
       prefix: chore # コミットと PR のタイトルを「chore(deps): …」に（Conventional Commits。seeds-alumni/.github の CONTRIBUTING.md）
@@ -25,6 +26,7 @@ updates:
       - dependency-name: '*'
         update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
+    assignees: [massasnake] # 更新 PR の担当者にして、気づき漏れを防ぐ
     directory: /
     commit-message:
       prefix: ci # コミットと PR のタイトルを「ci(deps): …」に（Conventional Commits。seeds-alumni/.github の CONTRIBUTING.md）
