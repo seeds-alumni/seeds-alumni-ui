@@ -19,7 +19,7 @@
 .console-header .brand { flex: none; margin-right: var(--space-xs); }
 
 /*
- * サービスの切り替え（<AppSwitcher>。1.11.0）。ヘッダーの左端、ロゴの左に置く9つの点のボタン。押すとサービスを3列に並べたメニューが開く
+ * サービスの切り替え（<AppSwitcher>）。ヘッダーの左端、ロゴの左に置く9つの点のボタン。押すとサービスを3列に並べたメニューが開く
  *   details.dropdown.app-switcher > summary.app-switcher-button[aria-label] > span.app-switcher-dots
  *     + div.dropdown-menu.app-switcher-menu > p.dropdown-label + ul.app-switcher-grid > li > a.app-switcher-item（.app-switcher-icon・.app-switcher-name）
  * 点は CSS で描く（共通 UI はアイコンを配布しないため。色は文字色）
@@ -76,7 +76,7 @@
 .side-nav-group a[aria-current='page'] svg { color: var(--color-brand); }
 .console-scrim { display: none; }
 
-/* 本文（淡い深緑の地）。広い画面でも最大幅を設けず、左のメニューの右から画面の右端まで使う（1.11.0。それまでは最大 --layout-console） */
+/* 本文（淡い深緑の地）。広い画面でも最大幅を設けず、左のメニューの右から画面の右端まで使う */
 main.console-main { grid-area: main; width: 100%; max-width: none; margin: 0; padding: var(--space-2xl) var(--space-3xl) var(--space-4xl); }
 
 /* 980px 以下：左のメニューは隠し、ヘッダーの左の3本線（.nav-toggle）で引き出す（.console-sidebar.open） */

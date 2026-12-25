@@ -28,7 +28,7 @@ const DEFAULT_LABELS: Record<string, string> = {
 };
 
 /**
- * ログインの入口（すべてのサービスで同じ形。1.12.0）。
+ * ログインの入口（すべてのサービスで同じ形。docs/catalog.md §4.1）。
  * Google などは `.choice`、メールアドレスはこの画面で入力し、`login_hint` で IdP の入力欄に渡す（IdP の画面で再入力させない）。
  * 1つのことだけをするページなので、`<AppShell narrow>` の中に置く
  */

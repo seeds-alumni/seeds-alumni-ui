@@ -69,7 +69,7 @@ export function inputDialog(options: InputOptions & { message?: string }): Promi
 }
 
 /**
- * 入力ダイアログ（複数項目）。名前と説明など、1つのものの複数の値をまとめて変更するときに使う（1.9.0）。
+ * 入力ダイアログ（複数項目）。名前と説明など、1つのものの複数の値をまとめて変更するときに使う。
  * 決定なら { name: 値 }（前後の空白を除く）、キャンセル・Esc なら null
  */
 export function formDialog(options: FormDialogOptions): Promise<Record<string, string> | null> {

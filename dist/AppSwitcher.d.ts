@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 export type AppSwitcherItem = {
-    /** サービスの名前（docs/writing.md §6.1。例：「SEEDS-ID」「イベント管理」「会計システム」） */
+    /** サービスの名前（docs/writing.md §6.1。例：「会員管理システム」「イベント管理画面」「会計システム」） */
     label: ReactNode;
     /** 行き先（各サービスの管理画面のトップ） */
     href: string;
