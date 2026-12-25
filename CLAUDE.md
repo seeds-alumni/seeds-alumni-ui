@@ -24,23 +24,41 @@ SEEDS同窓会の共通 UI（トークン・CSS・React の骨組みの部品・
 
 ## このリポジトリの決まり
 
+**範囲**
+
 - **作り込みすぎない**：共通にするのはトークンと CSS、画面の骨組みの React の部品、小さな共通処理だけ。細かい見た目の React の部品は作成せず、クラスで組む。1つのアプリだけで使う見た目は、そのアプリの側に置く
 - **依存を小さく**：実行時の依存は React（peerDependencies）だけ。UI ライブラリ・CSS-in-JS・Tailwind は入れない。Storybook などは devDependencies
+- ロゴはこのリポジトリに入れない（提供元の決まり。各アプリに置く）
+- アイコンは配布しない。各アプリが Lucide の SVG を複製する（`docs/catalog.md` §3.12）
+- ライセンスは MIT（© 大阪大学SEEDSプログラム同窓会）。ほかのプロジェクトのコードを取り込むときは、そのライセンスと両立するか確認する
+
+**見た目**（決めごとは `docs/catalog.md`。理由は `docs/history.md`）
+
+- ブランド色は深緑。変更しない
+- 見た目は2つ：アプリ（既定）と、公開サイト（`<html data-look="site">`。§3.10）。アプリの見た目は変更しない。アプリの画面に公開サイトの部品を持ち込まない
+- 公開サイトの値の上書きは `css/tokens.css` の末尾、部品は `css/site.css` に置く
+- 管理画面の枠は2つ：タブの枠（`<AppShell wide tabs>`）と、管理コンソール（`<ConsoleShell>`。`css/console.css`、§3.11）。どちらもアプリの見た目で、色を変更しない
+- 会員向けの画面の幅は 1040px、ログイン・申請だけのページは 640px（`main.narrow`）
+- ヘッダーのログイン中の人は、すべてのサービスで `<AccountMenu>` の形にする（§3.0）
+- 本番以外の環境は、`<EnvBadge>`（素の HTML は `document.documentElement.dataset.env`）でヘッダーの帯を淡い黄色にする（本番と取り違えないように）
+- 一覧・検索・フォーム・空の状態・知らせの組み方は §8
+
+**文言**
+
+- **`docs/writing.md`（UI の日本語の書き方）はこのリポジトリが正**で、ほかのリポジトリはここを指す。用語を追加したら §5・§6 の表に記載する
+- 話し言葉の和語の動詞（足す・外す・作る・直す・確かめる など）を使わず、短い書き言葉（漢語）にする。説明文は最小限にする（§2.2。`seeds-ui-check` が一部を検出する）
+- 同じものの値を変更するボタンは並べず、「編集」1つと `formDialog()` にする
+
+**変更のしかた**
+
 - 既定のブランチ（PR の向き先）は main
-- ブランド色は深緑（経緯は seeds-alumni-idaas の `docs/implementation.md` 37 章）
-- **見た目は2つ**（2026-11-11、ユーザーの決定。1.4.0）：アプリ（既定。マイポータル・管理画面・ツール。淡い深緑の地に白いカード。**今のまま変更しない**）と、公開サイト（`<html data-look="site">`。ホームページ。白い地・Noto Sans JP・深緑の色面・丸い矢印）。公開サイトの値の上書きは `css/tokens.css` の末尾、部品は `css/site.css`、決めごとは `docs/catalog.md` §3.10。アプリの画面に公開サイトの部品を持ち込まない
-- **管理画面の枠は2つ**（2026-11-12、ユーザーの依頼。1.5.0）：タブの枠（`<AppShell wide tabs>`）と、管理コンソール（`<ConsoleShell>`。上のヘッダー＋左のメニュー。部品は `css/console.css`、決めごとは `docs/catalog.md` §3.11）。どちらも「アプリ」の見た目で**色は変更しない**（ユーザーの指定）。一覧・検索・フォーム・空の状態・知らせの組み方は `docs/catalog.md` §8
-- **会員向けの画面は PC でも広く使う・ヘッダーのログイン中の人は1つの形**（2026-11-12、ユーザーの依頼。1.7.0）：`main` とヘッダーは 1040px（`--layout-member`）、ログイン・申請だけのページは `main.narrow`（640px）、会員向けの画面のフォームは 640px まで。ログイン中の人は `<AccountMenu>`（`.account`。アイコンの右、上の段に「氏名（会員番号）」、下の段にロール名。ほかの画面への入口・ログアウトはそのメニューの中）。すべてのサービスで同じ形にする（`docs/catalog.md` §3.0）
-- **アイコンは Lucide**（2026-11-12、ユーザーの決定）：依存に入れず、版を固定した `lucide-static` から、使う SVG だけを各アプリに複製する。形は変更せず、複製したリポジトリにライセンス（ISC と Feather 由来の MIT）の全文を置く。共通 UI はアイコンを配布しない（例外は CSS の検索の虫めがね）。決めごとは `docs/catalog.md` §3.12
-- **`docs/writing.md`（UI の日本語の書き方）はこのリポジトリが正**で、ほかのリポジトリはここを指す。用語を追加したら §5・§6 の表に記載する。**話し言葉の和語の動詞（足す・外す・作る・直す・確かめる など）を使わず、短い書き言葉（漢語）にする。説明文は最小限**（2026-11-25、ユーザーの指定。§2.2。`seeds-ui-check` が一部を検出する）。同じものの値を変更するボタンは並べず、「編集」1つと `formDialog()` にする
 - 色の値は `css/tokens.css` にだけ書く。インライン style は書かない（Storybook の見本も同じ）。`npm run check` が確認する
 - クラス・トークン・部品を追加したら `docs/catalog.md` に記載し、`stories/` に見本を追加する
 - `dist/` は Git に入れる（Git の依存として、ビルドせずに使えるように）。`src/` を変更したら `npm run build` して一緒にコミットする。CI が食い違いを検出する
-- 版は `package.json` の `version` とタグ（`v1.2.3`）。クラスの削除・意味の変更は大きい版（`docs/deploy.md`）
-- ロゴはこのリポジトリに入れない（提供元の決まり。各アプリに置く）
-- ライセンスは MIT（© 大阪大学SEEDSプログラム同窓会。ユーザーの指定、2026-11-10）。ほかのプロジェクトのコードを取り込むときは、そのライセンスと両立するか確認する
-- 依存の更新（Dependabot）の対応は `docs/dependencies.md`（CI が成功していればマージ。失敗したら Dependabot の PR に手でコミットせず、グループの設定を修正するか、別の PR で修正する。依存の更新だけなら版を上げない）
+- 版は `package.json` の `version` とタグ（`v1.2.3`）。クラスの削除・意味の変更は大きい版（v2）にして `/v2/` に置く（`docs/deploy.md`）
+- **CDN（`/v1/`）は、タグを待たず、main へのマージから最長1時間で SEEDS-TOTP・ホームページなどに反映される**。`css/`・`js/` の変更は、Storybook と素の HTML のデモ（`/demo/`）で確認してからマージする
 - 公開先は Cloudflare Pages（Storybook・デモ・`/v1/` の CDN）。`npm run build:site` で `site/` に作成する
+- 依存の更新（Dependabot）の対応は `docs/dependencies.md`。依存の更新だけなら版を上げない
 
 ## コマンド
 
@@ -52,11 +70,13 @@ npm run build       # src/ を変更したら dist/ を作り直して一緒に�
 
 ## 使っているところ
 
-全体の構成（システム・ドメイン・本番と dev）は seeds-alumni-idaas の `docs/architecture.md`。**本番以外の環境は、`<EnvBadge>`（素の HTML は `document.documentElement.dataset.env`）でヘッダーの帯を淡い黄色にする**（1.10.0。2026-12-09、ユーザーの依頼：本番と取り違えないように）。
+全体の構成（システム・ドメイン・本番と dev）は seeds-alumni-idaas の `docs/architecture.md`。
 
-- seeds-alumni-idaas・seeds-alumni-event-manager・seeds-alumni-accounting（会計システム）・seeds-alumni-notes（SEEDS-NOTE）・seeds-alumni-mailer（SEEDS-POST）（React。`github:seeds-alumni/seeds-alumni-ui#vX.Y.Z` のタグで取り込む。版を上げたら、各リポジトリの指定を変更する PR を出す）
-- seeds-alumni-desktop-app（SEEDS-DESK。停止中）
-- seeds-alumni-totp-site（素の HTML。CDN の `https://ui.seeds-alumni.jp/v1/seeds.css`・`/v1/theme.js` を読み込む。このサイトだけの見た目は `design/totp.css`。CI で `seeds-ui-check` を実行し、チェックの版は `.github/workflows/check.yml` と README に書いてある）
-- seeds-alumni-homepage（**同窓会の公式ホームページ** https://www.seeds-alumni.jp/ 。2026-12-09 に `seeds-alumni-wiki` から改名。`base/` の Markdown を `scripts/build.mjs` で HTML にして、CDN の `/v1/seeds.css`・`/v1/theme.js` を読み込む。このサイトだけの見た目は `theme/site.css`。CI で `seeds-ui-check` を実行）
+| 取り込み方 | リポジトリ | 版を上げたとき |
+|---|---|---|
+| React（`github:seeds-alumni/seeds-alumni-ui#vX.Y.Z` のタグを指定） | seeds-alumni-idaas・seeds-alumni-event-manager・seeds-alumni-accounting・seeds-alumni-notes・seeds-alumni-mailer。新しいリポジトリのひな形の seeds-alumni-template | 各リポジトリの指定を変更する PR を出す |
+| 素の HTML（CDN の `https://ui.seeds-alumni.jp/v1/` を読み込む） | seeds-alumni-totp-site・seeds-alumni-homepage・seeds-alumni-status | 読み込みの変更は不要。CI の `seeds-ui-check` の版は、各リポジトリの指定を上げる |
 
-**CDN（`/v1/`）は main へのマージから最長1時間で totp-site・ホームページなどに反映される**（タグを待たない）。`css/` や `js/` の変更は、Storybook と素の HTML のデモ（`/demo/`）で確認してからマージする。クラスの削除・意味の変更は v2 にして `/v2/` に置く（`docs/deploy.md`）
+- seeds-alumni-desktop-app（SEEDS-DESK。停止中）は共通 UI を使わない。文言だけ `docs/writing.md` に従う
+- 素の HTML のサイトだけの見た目は、各リポジトリの CSS に置く：SEEDS-TOTP は `design/totp.css`、ホームページは `theme/site.css`、SEEDS-STATUS は `design/status.css`
+- サービスの切り替えの一覧（`src/serviceApps.ts`）を変更したら、SEEDS-TOTP の `script.js` の複製も修正する

@@ -1,14 +1,23 @@
 ## 導入のしかた
 
-使う側は**版（タグ）を指定して**取り込みます。ライブラリを修正しても、版を上げるまで使う側の見た目は変わりません。
+取り込み方は2つあり、共通 UI の変更が反映される時期が違います。
+
+| 使う側 | 取り込み方 | 変更が反映される時期 |
+|---|---|---|
+| React のアプリ | GitHub の**タグ（版）を指定**して npm で取り込む | 使う側で版を上げたとき |
+| 素の HTML のサイト | CDN の `/v1/` を読み込む | 共通 UI の main へのマージから最長1時間 |
+
+以下の例の `vX.Y.Z` は、使う版のタグに置き換えます。最新の版は、このリポジトリの `package.json` の `version` か `https://ui.seeds-alumni.jp/v1/version.txt` で確認できます。
 
 ### React のアプリ（seeds-alumni-idaas など。Vite）
 
-1. `package.json` の `dependencies` に追加して `npm install`（npm の公開はしていないので、GitHub のタグを指定する）
+1. GitHub のタグを指定してインストールする（npm では公開していない）
 
-   ```json
-   "@seeds-alumni/ui": "github:seeds-alumni/seeds-alumni-ui#v1.11.0"
+   ```bash
+   npm install "@seeds-alumni/ui@github:seeds-alumni/seeds-alumni-ui#vX.Y.Z"
    ```
+
+   版を上げるときも同じコマンドを使う。`package.json` を書き換えて `npm install` するだけでは、`package-lock.json` と `node_modules` が古い版のまま残る
 
 2. 入口で CSS を読み込み、部品を使う
 
@@ -43,10 +52,10 @@
 <link rel="stylesheet" href="https://ui.seeds-alumni.jp/v1/seeds.css" />
 ```
 
-- `/v1/` は大きい版が 1 のあいだの最新です（同じ大きい版の中では、クラスの削除や意味の変更をしない）。版を固定する場合は、`npm pack` などで取り出した `css/` をサイトに置いてもよい
+- `/v1/` は大きい版が 1 のあいだの最新です。同じ大きい版の中では、クラスの削除や意味の変更をしません。版を固定する場合は、`npm pack` などで取り出した `css/` をサイトに置いてもかまいません
 - ヘッダーは次のマークアップをそのまま使います（React の `<AppHeader>` と同じ）。表示の切り替えは `theme.js` が `button.theme-toggle` に付けます
-- ログイン中の人（`details.dropdown.account`）は、React の `<AccountMenu>` と同じ形にします（アイコンの右の上の段に「氏名（会員番号）」、下の段にロール名。押すとメニューが開く。1.7.0）。メニューの外を押すか Esc で閉じる動作は `console.js` が付けます（`<script src="https://ui.seeds-alumni.jp/v1/console.js" defer></script>`）
-- 1つのことだけをするページ（ログイン・申請のフォーム）は `<main class="narrow">`（640px）。会員向けのふつうのページは `<main>`（1040px）
+- ログイン中の人（`details.dropdown.account`）は、React の `<AccountMenu>` と同じ形にします（`docs/catalog.md` §3.0）。メニューの外を押すか Esc で閉じる動作は `console.js` が付けます（`<script src="https://ui.seeds-alumni.jp/v1/console.js" defer></script>`）
+- 1つのことだけをするページ（ログイン・申請のフォーム）は `<main class="narrow">`（640px）、会員向けのふつうのページは `<main>`（1040px）にします
 
 ```html
 <header class="app-header">
@@ -130,12 +139,18 @@
 </div>
 ```
 
-- ヘッダーに `.header-nav` があると、981px 以上では `.nav-toggle` と `.nav-screen` が、980px 以下では `.header-nav` とヘッダーの `.theme-toggle` が自動で隠れます（表示の切り替えはメニューの中の `.nav-screen-theme` で行う。`theme.js` はどちらのボタンにも対応する）。画面が広くなってボタンが隠れると `nav.js` がメニューを閉じます
+- ヘッダーに `.header-nav` があると、画面の幅に応じて自動で切り替わります
+  - 981px 以上：`.nav-toggle` と `.nav-screen` が隠れます。開いていたメニューは `nav.js` が閉じます
+  - 980px 以下：`.header-nav` とヘッダーの `.theme-toggle` が隠れます。表示の切り替えはメニューの中の `.nav-screen-theme` に置きます（`theme.js` はどちらのボタンにも対応します）
 - `.header-nav` を置かない場合、`.nav-toggle` は常に表示されます（表示する画面の幅は使う側の CSS で決める）
 
 ### 公開サイトのページ（パンくず・題名の帯・文章・フッター）
 
-ホームページのような公開サイトは、`main.full` で本文の幅の決まりを解除し、帯ごとに `.container` で幅を決めます。`<html data-look="site">` を付けると公開サイトの見た目（白い地・Noto Sans JP・色面）になります。その場合は文章をカードに入れず（`<article class="prose">`）、区画・色面・丸い矢印などの部品を使います（カタログ §3.10。Noto Sans JP の読み込み方も同じ節にある。見本は `/demo/site`）。下は `data-look` を付けないときの形です。フッターは `body` の直下に置くと、短いページでも画面の下端に寄ります。
+ホームページのような公開サイトは、`main.full` で本文の幅の決まりを解除し、帯ごとに `.container` で幅を決めます。フッターは `body` の直下に置くと、短いページでも画面の下端に寄ります。
+
+`<html data-look="site">` を付けると公開サイトの見た目（白い地・Noto Sans JP・色面）になります。その場合は文章をカードに入れず（`<article class="prose">`）、区画・色面・丸い矢印などの部品を使います。部品と Noto Sans JP の読み込み方は `docs/catalog.md` §3.10、見本は `/demo/site` です。
+
+次の例は、`data-look` を付けないときの形です。
 
 ```html
 <body>
@@ -180,11 +195,21 @@
 </body>
 ```
 
-- ルールの確認は、Node が使えるなら `npx -p github:seeds-alumni/seeds-alumni-ui#v1.11.0 seeds-ui-check --src . --css design --doc README.md` のように実行できます（`class="…"` と `style="…"`、文言を確認する。記事の本文を除く場合は `--writing-src`）
+ルールの確認は、Node があれば次のように実行できます。`class="…"`・`style="…"` と文言を確認します。記事の本文を文言の確認から除く場合は、`--writing-src` で対象のフォルダを指定します。
+
+```bash
+npx -p github:seeds-alumni/seeds-alumni-ui#vX.Y.Z seeds-ui-check --src . --css design --doc README.md
+```
 
 ### 管理コンソール（左のメニューのある管理画面）
 
-React では `<ConsoleShell>` が枠を作成します（`docs/catalog.md` §3.11・§4.6）。素の HTML では `demo/console.html` のマークアップをもとにし、`<head>` に `console.js` を追加します（`defer` を付ける）。`console.js` は、狭い画面での左のメニューの開閉、⌘K / Ctrl+K での全体の検索への移動、ドロップダウン（`details.dropdown`）の外を押すか Esc で閉じる動作を担当します。ドロップダウンだけを使うページでも読み込みます。
+React では `<ConsoleShell>` が枠を作成します（`docs/catalog.md` §3.11・§4.6）。素の HTML では `demo/console.html` のマークアップをもとにし、`<head>` に `console.js` を追加します（`defer` を付ける）。ドロップダウン（`details.dropdown`）だけを使うページでも読み込みます。
+
+`console.js` は次の動作を担当します。
+
+- 狭い画面での左のメニューの開閉
+- ⌘K / Ctrl+K での全体の検索への移動と、キーの案内（`data-shortcut`）の OS に合わせた表示
+- ドロップダウンの外を押すか Esc で閉じる動作
 
 ```html
 <script src="https://ui.seeds-alumni.jp/v1/console.js" defer></script>
@@ -197,7 +222,7 @@ React では `<ConsoleShell>` が枠を作成します（`docs/catalog.md` §3.1
       <button type="button" class="nav-toggle" aria-controls="console-sidebar" aria-expanded="false" aria-label="メニューを開く"><span class="nav-toggle-bars" aria-hidden="true"></span></button>
       <a class="brand" href="/admin"><span class="brand-mark" aria-hidden="true">S</span><span class="brand-name">SEEDS同窓会</span></a>
       <span class="tag brand">管理コンソール</span>
-      <div class="console-search" role="search"><span class="search-field"><input type="search" aria-label="設定・会員を検索" placeholder="設定・会員を検索" /><kbd class="kbd">Ctrl K</kbd></span></div>
+      <div class="console-search" role="search"><span class="search-field"><input type="search" aria-label="設定・会員を検索" placeholder="設定・会員を検索" /><kbd class="kbd" data-shortcut="K">Ctrl K</kbd></span></div>
       <div class="header-actions">
         <a class="icon-button" href="/help" aria-label="ヘルプ"><svg …></svg></a>
         <button class="theme-toggle"></button>
