@@ -517,7 +517,7 @@ React は `<ConsoleShell>`（§4・§4.6）を使い、クラスを直接は書�
 - 左のメニューは**2段まで**（まとまりの見出し → 項目）。項目は1つのまとまりに2〜6個。下の段（3段目）は作成せず、画面の中のタブ（`.tabs`）か一覧で分ける
 - 項目の名前は画面の題名（`.headline-title`）と同じにする。アイコンは Lucide から各アプリに複製したものを使う（§3.12。共通 UI はアイコンを配布しない）。アイコンだけのメニューにはしない
 - ヘッダーの右は、ヘルプ・お知らせ（`.icon-button`）・ログイン中の人（`<AccountMenu>`。§3.0 の `.account`）・表示の切り替えの順
-- サービスの切り替え（`.app-switcher`）は**管理画面だけ**に置く（会員向けの画面・公開サイトには置かない）。並べるのは SEEDS同窓会のサービス（名前は docs/writing.md §6.1。ヘッダーより短い名前でよい：「会員管理システム」「イベント管理画面」「会計システム」「SEEDS-NOTE」「SEEDS-TOTP」「ホームページ」）で、いまのサービスも含め、順番はすべてのサービスでそろえる
+- サービスの切り替え（`.app-switcher`）は**管理画面だけ**に置く（会員向けの画面・公開サイトには置かない）。並べるのは SEEDS同窓会のサービス（名前は docs/writing.md §6.1。ヘッダーより短い名前でよい：「会員管理システム」「イベント管理画面」「会計システム」「SEEDS-NOTE」「SEEDS-POST」「SEEDS-TOTP」「ホームページ」）で、いまのサービスも含め、順番はすべてのサービスでそろえる。React の管理画面は**一覧を `serviceApps()`（共通 UI の `SERVICE_APPS`）から作成し、各アプリに一覧を複製しない**（1.13.0。サービスを追加するときは共通 UI の一覧を修正して版を上げ、各アプリの版を上げる）。素の HTML の SEEDS-TOTP は同じ一覧を `script.js` に複製している
 - 1画面の中の構成は §8.1。公開サイトの部品（§3.10）は使わない
 
 ### 3.12 アイコン
@@ -593,6 +593,7 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 | `<AccountMenu name memberNumber? role?>` | `details.dropdown.account` | ヘッダーの右のログイン中の人（§3.0）。上の段に「氏名（会員番号）」、下の段に `role`。中身（`children`）はメニューの項目（`a`・`button`・`hr`）。`<AppShell>`・`<ConsoleShell>` のどちらでも同じ形。`accountLabel(name, memberNumber)` で「氏名（会員番号）」の文字だけを作成できる |
 | `<ConsoleShell title href nav label? envLabel? mark? logoSrc? apps? search? actions? navFooter?>` | `.console`（ヘッダー＋左のメニュー＋`main.console-main`）＋`<DialogHost>`・`<ToastHost>` | 管理コンソールの一番外側（§3.11）。`apps` を渡すとロゴの左に `<AppSwitcher>` を置く。`nav` は `{ label?, items: { label, href, icon?, current?, count? }[] }[]`（まとまりの配列）。`search` はヘッダーの中央の `.search-field`、`actions` はヘッダーの右（`.icon-button`・ログイン中の人の `<AccountMenu>`） |
 | `<AppSwitcher apps label?>` | `details.dropdown.app-switcher` | 管理画面のサービスの切り替え（§3.11、1.11.0）。`apps` は `{ label, href, icon?, mark?, current? }[]`。`<ConsoleShell apps>` が置くので、直接使うのは `<ConsoleShell>` を使わない管理画面だけ |
+| `serviceApps(current, access, icons, hostname?)` | （`<AppSwitcher>`・`<ConsoleShell apps>` に渡す配列） | サービスの切り替えに並べる一覧（§3.11、1.13.0）。並べるサービス・名前・順番・行き先・表示する相手は共通 UI の `SERVICE_APPS` の1か所。`access` は SEEDS-ID の Member API の `{ apps, seedsIdAdmin }`、`icons` は各アプリが Lucide から複製したアイコン（`Record<ServiceKey, ReactNode>`。サービスが増えると型の確認でアイコンの不足がわかる）。表示するサービスが1つなら空の配列 |
 | `<PageHeader breadcrumb? title count? description? actions?>` | `.headline` | 管理コンソールの各画面の一番上（パンくず → 題名＋件数・説明、右に画面全体の操作） |
 | `<CollectionLayout views? filters? search? onSearch? applied? selection? summary? tools? notice? empty? pager?>` | `.toolbar`（`.segmented`・`form.toolbar-group`）＋`.filter-tags`＋`.table-card` | 管理コンソールの一覧（§4.6・§8.1）。`views` は `{ label, count?, href?, onSelect?, active? }[]`、`selection` は `{ count, actions?, onClear }`（選択しているあいだ表の上の帯が一括操作に変わる）、`empty` を渡すと表の代わりに表示する |
 | `useSelection(keys)` | — | 一覧で行を選択する状態。`allProps`（見出しのチェックボックス。一部だけなら「−」）・`rowProps(key, label)`・`count`・`selected`・`clear()`。表示中の行が変わったら選択を解除する（§8.1） |

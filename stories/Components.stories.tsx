@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
-import { AccountMenu, AppHeader, AppSwitcher, Badge, Card, CollectionLayout, Field, FileDrop, LoginPanel, PageHeader, Pager, Tabs, Tiles, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
+import { AccountMenu, AppHeader, AppSwitcher, Badge, Card, CollectionLayout, Field, FileDrop, LoginPanel, PageHeader, Pager, Tabs, Tiles, serviceApps, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
 import { DEMO_APPS } from '../demo/console';
 import { SITE_NAV } from './SitePage';
 
@@ -69,6 +69,22 @@ export const ログイン中の人: StoryObj<typeof AccountMenu> = {
 export const サービスの切り替え: StoryObj<typeof AppSwitcher> = {
   render: (args) => <AppSwitcher {...args} />,
   args: { apps: DEMO_APPS },
+};
+
+/** serviceApps() で作成した一覧（共通 UI の SERVICE_APPS。利用の権限があるサービスだけ。ここでは会計システム・SEEDS-POST の利用権がある管理者） */
+export const サービスの切り替え_一覧から作成: StoryObj<typeof AppSwitcher> = {
+  name: 'サービスの切り替え（serviceApps で作成）',
+  render: (args) => <AppSwitcher {...args} />,
+  args: {
+    apps: serviceApps('id', { seedsIdAdmin: true, apps: { accounting: ['admin'], mailer: ['user'] } }, {
+      id: DEMO_APPS[0]?.icon,
+      events: DEMO_APPS[1]?.icon,
+      accounting: DEMO_APPS[2]?.icon,
+      notes: DEMO_APPS[3]?.icon,
+      mailer: null,
+      totp: DEMO_APPS[4]?.icon,
+    }),
+  },
 };
 
 export const サービスの切り替え_アイコンなし: StoryObj<typeof AppSwitcher> = {
