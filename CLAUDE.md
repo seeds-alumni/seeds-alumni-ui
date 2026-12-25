@@ -77,6 +77,6 @@ npm run build       # src/ を変更したら dist/ を作り直して一緒に�
 | React（`github:seeds-alumni/seeds-alumni-ui#vX.Y.Z` のタグを指定） | seeds-alumni-idaas・seeds-alumni-event-manager・seeds-alumni-accounting・seeds-alumni-notes・seeds-alumni-mailer。新しいリポジトリのひな形の seeds-alumni-template | 各リポジトリの指定を変更する PR を出す |
 | 素の HTML（CDN の `https://ui.seeds-alumni.jp/v1/` を読み込む） | seeds-alumni-totp-site・seeds-alumni-homepage・seeds-alumni-status | 読み込みの変更は不要。CI の `seeds-ui-check` の版は、各リポジトリの指定を上げる |
 
-- seeds-alumni-desktop-app（SEEDS-DESK。停止中）は共通 UI を使わない。文言だけ `docs/writing.md` に従う
+- seeds-alumni-desktop-app（SEEDS-DESK。dev のみで動かしている）は共通 UI を使わない。文言だけ `docs/writing.md` に従う
 - 素の HTML のサイトだけの見た目は、各リポジトリの CSS に置く：SEEDS-TOTP は `design/totp.css`、ホームページは `theme/site.css`、SEEDS-STATUS は `design/status.css`
 - サービスの切り替えの一覧（`src/serviceApps.ts`）を変更したら、SEEDS-TOTP の `script.js` の複製も修正する
