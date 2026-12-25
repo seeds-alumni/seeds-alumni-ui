@@ -1,14 +1,81 @@
 # カタログ（@seeds-alumni/ui）
 
-SEEDS同窓会のサービス（マイポータル・会員管理システム・SEEDS-TOTP など）で共通に使う見た目のルール。**人と AI（Claude Code など）の両方が読む前提**で書いている。
-画面を作成・修正するときは、この文書の「React の部品と画面の型」（§4）と「クラス」（§3）から選択し、新しい見た目を作成しない。
+SEEDS同窓会のサービス（マイポータル・会員管理システム・SEEDS-TOTP など）で共通に使う見た目のルール。人と AI（Claude Code など）の両方が読む前提で書いている。
 
-- 実装：`css/`（`tokens.css` → `base.css` → `components.css` → `console.css` → `site.css` → `utilities.css` の順に `index.css` で読み込む）、`src/`（React の部品）、`js/theme.js`（素の HTML 向けの表示の切り替え）、`js/nav.js`（ハンバーガーメニュー）、`js/console.js`（管理コンソールの左のメニュー・ドロップダウン）
+画面を作成・修正するときは、「React の部品と画面の型」（§4）と「クラス」（§3）から選択し、新しい見た目を作成しない。
+
+「1.13.0 以降」のような注記は、その機能を使用できる共通 UI の版を表す。注記のないものは 1.11.0 以降のすべての版にある。
+
+- 実装：`css/`（`tokens.css` → `base.css` → `components.css` → `console.css` → `site.css` → `utilities.css` の順に `index.css` で読み込む）、`src/`（React の部品）
+- 素の HTML 向けのスクリプト：`js/theme.js`（表示の切り替え）、`js/nav.js`（ハンバーガーメニュー）、`js/console.js`（管理コンソールの左のメニュー・ドロップダウン）
 - 画面の組み方の決めごと（一覧・検索・フォーム・空の状態・知らせ）：§8
 - **UI の日本語の書き方（表記規約・用語の統一）：`docs/writing.md`**（すべてのサービスで共通）
 - 導入のしかた：`docs/usage.md`（React のアプリ・素の HTML・CDN）
 - 見本：Storybook（部品ごと）とデモ（画面の型）。公開先は `docs/deploy.md`
 - 検査：`seeds-ui-check`（§6。このリポジトリでは `npm run check`）。カタログと CSS が食い違うと失敗する
+- いまの形にした理由と、採用しなかった案：`docs/history.md`
+
+## 早見表
+
+| やりたいこと | 使うもの | 節 |
+|---|---|---|
+| 会員向けの画面を作成する | `<AppShell>`・`<AccountMenu>`・`<Card>` | [§4.1](#41-会員向けのページ) |
+| ログインの画面を作成する | `<LoginPanel>` | [§4.1](#41-会員向けのページ) |
+| 管理画面の枠を選択する | `<AppShell wide tabs>` か `<ConsoleShell>` | [§1](#1-原則)・[§3.11](#311-管理コンソールconsolecss)・[§4.6](#46-管理コンソール) |
+| 一覧を作成する | `<ListLayout>` か `<CollectionLayout>` | [§4.2](#42-管理画面の一覧)・[§4.6](#46-管理コンソール)・[§8.1](#81-一覧コレクションの画面)・[§8.2](#82-検索と絞り込み) |
+| 詳細を作成する | `<DetailLayout>` | [§4.3](#43-管理画面の詳細) |
+| 数値を並べる | `<Tiles>` | [§4.4](#44-ダッシュボード) |
+| フォームを作成する | `<Field>`・`.form` | [§4.5](#45-フォーム)・[§8.3](#83-フォーム)・[§3.3](#33-フォーム) |
+| 確認・短い入力を求める | `confirmDialog()`・`inputDialog()`・`formDialog()` | [§3.9](#39-ダイアログ) |
+| 結果・誤りを知らせる | `toast()`・`.message-box` | [§8.5](#85-知らせの使い分け) |
+| 状態・分類を表示する | `<Badge>`・`.status-dot`・`.tag` | [§3.6](#36-状態の表示) |
+| 1件もないときの表示 | `.empty-state` | [§8.4](#84-空の状態) |
+| ファイルを受け取る | `<FileDrop>` | [§8.7](#87-ファイルのアップロード取り込み) |
+| アイコンを置く | Lucide の SVG を複製 | [§3.12](#312-アイコン) |
+| 公開サイト（ホームページ）のページを作成する | `<html data-look="site">` | [§3.10](#310-公開サイトの見た目data-looksitesitecss) |
+| 色・余白・文字の大きさの値を探す | トークン | [§2.1](#21-色)・[§2.2](#22-文字)・[§2.3](#23-余白大きさ角丸線レイアウト) |
+| `seeds-ui-check` のエラーを修正する | ルール | [§6](#6-ルールseeds-ui-check-が確認する) |
+| クラス・部品を追加する | 変更の手順 | [§7](#7-変更の手順) |
+
+## 目次
+
+- [1. 原則](#1-原則)
+- [2. デザイントークン](#2-デザイントークン)
+  - [2.1 色](#21-色)
+  - [2.2 文字](#22-文字)
+  - [2.3 余白・大きさ・角丸・線・レイアウト](#23-余白大きさ角丸線レイアウト)
+- [3. クラス（部品カタログ）](#3-クラス部品カタログ)
+  - [3.0 アプリの枠（ヘッダー）](#30-アプリの枠ヘッダー)
+  - [3.1 レイアウト](#31-レイアウト)
+  - [3.2 ボタン・リンク](#32-ボタンリンク)
+  - [3.3 フォーム](#33-フォーム)
+  - [3.4 ナビゲーション](#34-ナビゲーション)
+  - [3.5 表](#35-表)
+  - [3.6 状態の表示](#36-状態の表示)
+  - [3.7 文書（規約へのリンク・お知らせ）](#37-文書規約へのリンクお知らせ)
+  - [3.8 補助クラス（utilities.css）](#38-補助クラスutilitiescss)
+  - [3.9 ダイアログ](#39-ダイアログ)
+  - [3.10 公開サイトの見た目（data-look="site"、site.css）](#310-公開サイトの見た目data-looksitesitecss)
+  - [3.11 管理コンソール（console.css）](#311-管理コンソールconsolecss)
+  - [3.12 アイコン](#312-アイコン)
+- [4. React の部品と画面の型](#4-react-の部品と画面の型)
+  - [4.1 会員向けのページ](#41-会員向けのページ)
+  - [4.2 管理画面の一覧](#42-管理画面の一覧)
+  - [4.3 管理画面の詳細](#43-管理画面の詳細)
+  - [4.4 ダッシュボード](#44-ダッシュボード)
+  - [4.5 フォーム](#45-フォーム)
+  - [4.6 管理コンソール](#46-管理コンソール)
+- [5. アクセシビリティ](#5-アクセシビリティ)
+- [6. ルール（seeds-ui-check が確認する）](#6-ルールseeds-ui-check-が確認する)
+- [7. 変更の手順](#7-変更の手順)
+- [8. 画面の組み方の決めごと](#8-画面の組み方の決めごと)
+  - [8.1 一覧（コレクション）の画面](#81-一覧コレクションの画面)
+  - [8.2 検索と絞り込み](#82-検索と絞り込み)
+  - [8.3 フォーム](#83-フォーム)
+  - [8.4 空の状態](#84-空の状態)
+  - [8.5 知らせの使い分け](#85-知らせの使い分け)
+  - [8.6 文言](#86-文言)
+  - [8.7 ファイルのアップロード・取り込み](#87-ファイルのアップロード取り込み)
 
 ## 1. 原則
 
@@ -28,34 +95,40 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 - **フォーカスは二重の輪**：内側から白・ブランド色・白（どの地の上でも見える）
 - **部品の見た目**：ボタンは太字、マウスを載せると淡いブランド色の地。タブは下線で現在地を示す。状態のバッジは枠つき。注意の箱は色の枠と淡い地
 
-**見た目は2つ**（2026-11-11）：
+**見た目は2つ**：
 
 | 見た目 | 使うところ | 決め方 |
 |---|---|---|
 | **アプリ**（既定） | マイポータル・会員管理システム・SEEDS-TOTP などのツール | 上の決め方。淡い深緑の地に白いカードを影で浮かせる |
 | **公開サイト**（`<html data-look="site">`） | 同窓会のホームページ | 白い地に黒い文字と深緑の色面。カードと影は使わず、淡い灰色の帯・罫線・丸い矢印で区切る。書体は Noto Sans JP（§3.10） |
 
-**管理画面の枠は2つ**（2026-11-12。どちらも「アプリ」の見た目で、色は同じ）：
+トークンの名前・ブランド色・ボタン・バッジ・フォーカスの輪・ライト／ダークは2つで共通。公開サイトは地の色・書体・ヘッダーの高さだけを上書きし、公開サイト向けの部品（§3.10）を追加する。**アプリの画面で公開サイトの部品（色面・大きな写真）を使わない**（操作する画面は静かに保つ）。
+
+**管理画面の枠は2つ**（どちらも「アプリ」の見た目で、色は同じ）：
 
 | 枠 | 使うところ | 組み方 |
 |---|---|---|
 | **タブの枠**（`<AppShell wide tabs>`） | 画面の少ない管理画面（目安：6画面まで） | 上のヘッダーとタブ。一覧は `<ListLayout>`（カードの中に検索・表） |
 | **管理コンソール**（`<ConsoleShell>`、§3.11） | 画面が多い・まとまりで分けたい管理画面 | 上のヘッダー（全体の検索・ログイン中の人）＋左のメニュー。各画面は `<PageHeader>` → `<CollectionLayout>`・`<Card>`（§4.6） |
 
-トークンの名前・ブランド色・ボタン・バッジ・フォーカスの輪・ライト／ダークは2つで共通。公開サイトは地の色・書体・ヘッダーの高さだけを上書きし、公開サイト向けの部品（§3.10）を追加する。**アプリの画面で公開サイトの部品（色面・大きな写真）を使わない**（操作する画面は静かに保つ）。
-
 そのうえで守ること：
 
 1. **読みやすさ・押しやすさ優先**：利用者は同窓生（スマートフォンが多い）と少人数の運営。装飾より、文字の大きさ・余白・押せる場所の分かりやすさを優先する。入力欄とボタンは同じ高さ（40px）にそろえる
 2. **深緑がブランド色**：リンク・主要なボタン・選択中のタブ・フォーカスは深緑（`--color-brand*`）。成功（`--color-success`）は少し明るい緑で区別する。それ以外の色は「注意・危険」などの意味だけに使う。色だけで状態を伝えず、必ず文字を添える
-3. **線より面と影で区切る**：カードは枠線ではなく白い面と影で地から浮かせる。線は区切り線（`--color-divider`）と入力欄・ボタンの枠（`--color-border` / `--color-border-soft`）、状態を示す枠（`--color-*-line`）だけ
+3. **線より面と影で区切る**：カードは枠線ではなく白い面と影で地から浮かせる。線を使うのは、区切り線（`--color-divider`）、入力欄・ボタンの枠（`--color-border` / `--color-border-soft`）、状態を示す枠（`--color-*-line`）だけ
 4. **ライト・ダークの両対応**：色はトークン経由でだけ使う。初めは OS の設定に従い、ヘッダーのボタンで切り替えられる（`localStorage` の `theme`。同じドメインのサービスで表示がそろう）
 5. **部品を増やす前に組み合わせる**：既存の部品と補助クラスで足りないときだけ部品を追加する（§7）。1つのアプリだけで使う見た目は、そのアプリの CSS に置く
-6. **依存を小さく**：UI ライブラリ・CSS-in-JS・Tailwind は使わない。外部ライブラリは保守が止まると危険になり、画面を重くし、中のバグに手が出せないため。React の部品の実行時の依存は React だけ。Storybook などは開発のときだけ使う
+6. **依存を小さく**：UI ライブラリ・CSS-in-JS・Tailwind は使わない。外部ライブラリは、保守が止まると危険になり、画面を重くし、中のバグを修正できないためである。React の部品の実行時の依存は React だけ。Storybook などは開発のときだけ使う
 
 ## 2. デザイントークン
 
-すべて `css/tokens.css` に定義する（アプリ固有のトークンはアプリのトークンのファイルに）。色は `light-dark(ライト, ダーク)` で1行に書く。どちらの値が使われるかは `color-scheme` で決まり、既定は OS の設定、`<html data-theme="light|dark">` で固定する（React は `<ThemeToggle>`、素の HTML は `js/theme.js` が切り替え、`localStorage` の `theme` に残す。描画の前に戻すスクリプトを `<head>` に置くので、ちらつかない。`docs/usage.md`）。ダークの値も同じ考え方で決めた。
+すべて `css/tokens.css` に定義する。アプリ固有のトークンは、アプリのトークンのファイルに置く。
+
+色は `light-dark(ライト, ダーク)` で1行に書く。どちらの値が使われるかは `color-scheme` で決まる。
+
+- 既定は OS の設定。`<html data-theme="light|dark">` で固定できる
+- 切り替えは、React では `<ThemeToggle>`、素の HTML では `js/theme.js` が行い、`localStorage` の `theme` に保存する
+- 保存した表示を描画の前に戻すスクリプトを `<head>` に置く（ちらつき防止。`docs/usage.md`）
 
 ### 2.1 色
 
@@ -137,7 +210,7 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 | `--icon-size` / `--icon-size-sm` | 1.25rem / 1rem | ボタン・メニューの中のアイコン（20px）／入力欄の中のアイコン（16px） |
 | `--dot-size` | 8px | 状態の点（`.status-dot`）・未読の点（`.icon-button.has-dot`） |
 | `--label-width` | 12em | 横並びのフォーム（`.form.aligned`）の項目名の列 |
-| `--file-drop-icon-size` / `--file-drop-min-height` | 3rem / 8.5rem | ファイルのドロップ領域（`.file-drop`）の丸いアイコン・高さの最小（ファイルを重ねても高さが変わらないように）（1.8.0） |
+| `--file-drop-icon-size` / `--file-drop-min-height` | 3rem / 8.5rem | ファイルのドロップ領域（`.file-drop`）の丸いアイコン・高さの最小（ファイルを重ねても高さが変わらないように） |
 | `--icon-search` | 虫めがねの形（SVG） | `.search-field` の虫めがね。`mask` で形だけ使い、色はトークンで付ける。共通 UI が持つただ1つのアイコン（独自に描いたもの。§3.12） |
 | `--radius-sm` | 4px | バッジ・小さいボタン・候補 |
 | `--radius-md` | 8px | 入力欄・ボタン・タブ（上だけ）・`.box`・`fieldset`・ヘッダーのロゴ |
@@ -154,10 +227,10 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 | `--z-dropdown` / `--z-header` / `--z-drawer` / `--z-toast` | 90 / 100 / 110 / 200 | 重なりの順：ドロップダウン（`.dropdown-menu`）→ ヘッダー → 狭い画面で引き出す左のメニュー → 短い知らせ（`.toast-region`） |
 | `--transition` | 0.2s ease | マウスを載せたときの色の変化 |
 | `--layout-narrow` | 640px | 1つのことだけをするページの幅（`main.narrow`。ログイン・申請）・会員向けの画面のフォーム（`.form`）の幅 |
-| `--layout-member` | 1040px | 会員向け画面の本文とヘッダーの幅（`main`・`.app-header-inner`）。1.7.0 で 640px から広げた（PC で中央に寄りすぎないように） |
+| `--layout-member` | 1040px | 会員向け画面の本文とヘッダーの幅（`main`・`.app-header-inner`） |
 | `--layout-wide` | 1200px | 管理画面の幅（`main.wide`）・ホームページの帯の幅（`.container.wide`） |
 | `--layout-reading` | 820px | 長い文章（`.prose`）の1行の長さ（`.container.reading`。左右の余白は別） |
-| `--layout-console` | 1600px | 1.11.0 から使わない（管理コンソールの本文 `main.console-main` は最大幅を設けず、画面の右端まで使う）。アプリで参照している場合のために残す |
+| `--layout-console` | 1600px | 共通 UI では使わない（管理コンソールの本文 `main.console-main` は最大幅を設けない）。アプリが参照している場合のために残す。新しく使わない |
 | `--layout-dialog` | 440px | ダイアログの幅（狭い画面では左右に `--space-lg` を残して縮む） |
 | `--layout-toast` | 28rem | 短い知らせ（`.toast-region`）の幅 |
 | `--tile-min` | 200px | `.tiles` の1枚の最小幅 |
@@ -166,13 +239,19 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 ブレークポイントは **640px と 980px の2段**（media query では `var()` を使えないので値を直接書く）：
 
 - **640px**（`@media (max-width: 640px)`。スマートフォン）：カードとページの余白を詰め、ヘッダーのログイン中の人をアイコンだけにする
-- **980px**（`@media (max-width: 980px)`。タブレット）：ヘッダーのメニュー（`.header-nav`）を隠してハンバーガーメニューに切り替える。メニューを横に並べるには 640px では狭すぎるため（ホームページで確認した）
+- **980px**（`@media (max-width: 980px)`。タブレット）：ヘッダーのメニュー（`.header-nav`）を隠してハンバーガーメニューに切り替える。640px を境にすると、メニューを横に並べるには狭すぎる
 
 使う側で幅に応じた見た目を追加するときも、この2つの値を使う。
 
 ## 3. クラス（部品カタログ）
 
-クラスのない要素（`h1`〜`h3`、`section`、`dl`、`fieldset`、`input`、`table` など）は `base.css` で整えてあるので、そのまま使う。`section` は**カード**（白い地・角丸 12px・`--shadow-card`、枠線なし）として使う。React では `<Card>` が `section` を出力する。`section` 以外の要素（`article`・`div`）をカードにするときは `.card` を付ける。カードにしない区切りには `section` を使わず `div` にする（`section` からカードの見た目をなくすのは v2 の候補。`docs/deploy.md` §3）。
+クラスのない要素（`h1`〜`h3`、`section`、`dl`、`fieldset`、`input`、`table` など）は `base.css` で整えているので、そのまま使う。
+
+`section` は**カード**（白い地・角丸 12px・`--shadow-card`、枠線なし）になる。
+
+- React では `<Card>` が `section` を出力する
+- `section` 以外の要素（`article`・`div`）をカードにするときは `.card` を付ける
+- カードにしない区切りには `section` を使わず `div` にする（`section` からカードの見た目をなくすのは v2 の候補。`docs/deploy.md` §3）
 
 ### 3.0 アプリの枠（ヘッダー）
 
@@ -182,14 +261,21 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 |---|---|
 | `.app-header` / `.app-header.wide` | 上部に固定するヘッダー（半透明＋ぼかし、下に区切り線）。管理画面は `wide` |
 | `.app-header-inner` | ヘッダーの中身の幅をページ（`main`）とそろえる（会員向けは 1040px、`wide` は 1200px。`main.narrow` のページでもヘッダーの幅は変更しない） |
-| `.brand` / `.brand-mark` / `.brand-name` | 左上のロゴ（深緑の四角に S。`<img class="brand-mark">` にすると各アプリのロゴの画像を高さ 32px・白い地で表示する。幅は縦横比に任せる）とサイト名（例：「SEEDS-ID マイポータル」。「SEEDS同窓会」の間に空白を入れない）。押すとトップへ。狭い画面ではサイト名を2行に折り返す |
+| `.brand` / `.brand-mark` / `.brand-name` | 左上のロゴとサイト名（例：「SEEDS-ID マイポータル」。「SEEDS同窓会」の間に空白を入れない）。押すとトップへ。ロゴは深緑の四角に S。`<img class="brand-mark">` にすると、各アプリのロゴの画像を高さ 32px・白い地で表示する（幅は縦横比に任せる）。狭い画面ではサイト名を2行に折り返す |
 | `.header-actions` | 右側の操作（ログイン中の人と表示の切り替え。ほかの画面への入口・ログアウトはログイン中の人のメニューに入れる） |
-| `.account` / `.account-who` | ログイン中の人（`details.dropdown.account > summary.person`。React は `<AccountMenu>`）。**すべてのサービスで同じ形**：アイコンの右、上の段に「氏名（会員番号）」（会員番号は5桁の数字だけ。審査中で番号のない人は氏名だけ）、下の段にロール名（「管理者」「審査担当・閲覧者」「イベント管理者」「担当」「会員」など。複数は「・」でつなぐ）。押すとメニュー（`.dropdown-menu.end`：マイポータル・管理画面への入口・ログアウト）。640px 以下ではアイコンだけにし、`.account-who`（メニューの一番上の氏名とロール名）を表示する（1.7.0） |
-| `.header-user` | （1.7.0 からは使わない。`.account` にする）ログイン中の人の名前。狭い画面では隠す |
+| `.account` / `.account-who` | ログイン中の人（`details.dropdown.account > summary.person`。React は `<AccountMenu>`）。**すべてのサービスで同じ形**にする（表の下） |
+| `.header-user` | 使わない（`.account` にする）。既存の表示を崩さないために残す。狭い画面では隠れる |
 | `.theme-toggle` | ライト・ダークの切り替えボタン（React は `<ThemeToggle>`。素の HTML は `<button class="theme-toggle"></button>` を置いて `js/theme.js` を読み込む） |
 | `.app-footer` / `.app-footer.wide` | ページの下のフッター（公開サイト。白い地、上に区切り線）。`body` の直下に置くと、短いページでも画面の下端に寄る。幅はヘッダーとそろえる（`wide`） |
 | `.app-footer-inner` | フッターの中身（左に団体名・所在地、右にメニューの `ul`。狭い画面では折り返す） |
 | `.app-footer-name` / `.app-footer-copy` | 団体名（太字）／一番下の著作権の行（中央、小さい補足の文字） |
+
+`.account` の形：
+
+- アイコンの右の上の段に「氏名（会員番号）」。会員番号は5桁の数字だけ。審査中で番号のない人は氏名だけ
+- 下の段にロール名（「管理者」「審査担当・閲覧者」「イベント管理者」「担当」「会員」など）。複数は「・」でつなぐ
+- 押すとメニュー（`.dropdown-menu.end`）が開く。中身はマイポータル・管理画面への入口・ログアウト
+- 640px 以下ではアイコンだけにし、氏名とロール名はメニューの一番上の `.account-who` に表示する
 
 ```tsx
 <AppShell title="SEEDS-ID マイポータル" href="/" envLabel={envLabel}
@@ -250,8 +336,13 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.has-caret` | 押すとメニューが開くボタンの右の山形（`details[open]` の中では上向き）。`<summary class="button ghost has-caret">` |
 | `.button svg` | ボタンの文字の左のアイコン（20px、小さいボタンは 16px）。アイコンは飾りなので `aria-hidden="true"`、意味は文字で伝える。アイコンの出どころと複製のしかたは §3.12 |
 | `.icon-button` | アイコンだけの丸いボタン（ヘルプ・お知らせ）。**必ず `aria-label`**（「ヘルプ」）。`.has-dot` は右上に未読の赤い点（`aria-label` にも「（未読あり）」と書く）。ライト・ダークの切り替え（`.theme-toggle`）と同じ大きさ |
-| `.kbd` | キーの案内。`.search-field` の右端に置ける。**表示は OS に合わせる**（1.14.0。Mac・iPhone・iPad は「⌘K」、それ以外は「Ctrl K」）：React は `<ShortcutKey k="K" />`（文字だけは `shortcutLabel("K")`）、素の HTML は `<kbd class="kbd" data-shortcut="K">Ctrl K</kbd>`（`js/console.js` が書き換える）。「Ctrl K」「⌘K」を直書きしない |
+| `.kbd` | キーの案内。`.search-field` の右端に置ける。Mac・iPhone・iPad は「⌘K」、それ以外は「Ctrl K」と、**OS に合わせて表示する**（1.14.0 以降。表の下） |
 | `.choice` | 選択肢の大きなカード（右端に緑の →。マウスを載せると淡い緑の地になり、→ が少し右へ動く）。行き先を選択させるリンク（ログイン方法、旧ログインでの引き継ぎ）。`.stack` の中に縦に並べる。ログインの入口は `.choice` を並べず `<LoginPanel>`（§4.1） |
+
+キーの案内の書き方（「⌘K」に固定して書かない）：
+
+- React：`<ShortcutKey k="K" />`。文字だけ必要なときは `shortcutLabel("K")`
+- 素の HTML：`<kbd class="kbd" data-shortcut="K">Ctrl K</kbd>`。`js/console.js` が OS に合わせて書き換える
 
 ```tsx
 <div className="stack">
@@ -280,11 +371,28 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.form-actions` / `.form-actions.sticky` | 送信ボタンの行（上に区切り線。主要な操作を左に、続けて「キャンセル」「元に戻す」）。`.sticky` は長いフォームで画面の下に貼りつける（カードの中で使う） |
 | `[aria-invalid="true"]` | 誤りのある入力欄（枠が赤）。誤りの文は欄の直後の `.error.small`（`<Field error>`） |
 | `.search-field` | 虫めがねつきの検索欄（`span.search-field > input[type=search]`）。入力欄に `aria-label`（「会員を検索」）。一覧の上は `.toolbar` の中、全体の検索は `.console-search` の中 |
-| `.dropdown` / `.dropdown-menu` / `.dropdown-label` | 押すと開くメニュー（`details.dropdown > summary + div.dropdown-menu`）。中は `a`・`button`・`label.check`（絞り込みの選択肢）・`hr`・小さい見出しの `.dropdown-label`。`.dropdown-menu.end` は右端にそろえる（ヘッダーの右など）。`button.danger` は赤い文字。外を押す・Esc・項目を押すと閉じる（React は `<AppShell>`・`<ConsoleShell>`、素の HTML は `js/console.js`）。表の中では開かない（表の枠で切れる） |
+| `.dropdown` / `.dropdown-menu` / `.dropdown-label` | 押すと開くメニュー（`details.dropdown > summary + div.dropdown-menu`）。`.dropdown-label` は小さい見出し、`.dropdown-menu.end` は右端にそろえる形（ヘッダーの右など）。詳細は表の下 |
 | `.filter-tags` / `.filter-tag` | 適用中の絞り込みの条件（`.toolbar` の下）。1つの条件ごとに `button.filter-tag`（「期：1期 ×」。押すとその条件を解除。`aria-label` は「期：1期 の条件を解除」）、最後に「すべて解除」（`.link`）。条件がないときは表示しない |
-| `.file-button` | ファイルを選択するボタン（`label.button.secondary.file-button` の中に `.visually-hidden` の `input type=file`。キーボードで選択したときは枠を表示し、`input` が `disabled` なら薄くする）（1.8.0） |
-| `.file-drop-wrap` / `.file-drop` / `.file-drop-icon` / `.file-drop-body` / `.file-drop-title` / `.file-drop-actions` / `.file-drop-hint` / `.file-drop-error` | ファイルのドロップ領域（React は `<FileDrop>`。§4・§8.7）。点線の枠・コラムの地・丸いアイコン・「〇〇をここにドラッグ＆ドロップ」と「または」「ファイルを選択」。状態：`.is-over`（受け付けるファイルを重ねている。ブランド色の枠と淡い地）・`.is-invalid`（種類が合わない・いまは受け付けない。注意の色）・`.is-selected`（1つ選択した後。実線の枠と淡い緑）・`.is-disabled`。`.compact` はフォームの中の低い形。指で操作する端末では点線とアイコンをやめる（1.8.0） |
+| `.file-button` | ファイルを選択するボタン（`label.button.secondary.file-button` の中に `.visually-hidden` の `input type=file`。キーボードで選択したときは枠を表示し、`input` が `disabled` なら薄くする） |
+| `.file-drop-wrap` / `.file-drop` / `.file-drop-icon` / `.file-drop-body` / `.file-drop-title` / `.file-drop-actions` / `.file-drop-hint` / `.file-drop-error` | ファイルのドロップ領域（React は `<FileDrop>`。§4・§8.7）。点線の枠・コラムの地・丸いアイコン・「〇〇をここにドラッグ＆ドロップ」と「または」「ファイルを選択」。`.compact` はフォームの中の低い形。指で操作する端末では点線とアイコンを表示しない。状態のクラスは表の下 |
 | `.suggest` | 入力欄の下に表示する候補リスト（`ul.suggest` の中の `li > button`。マウスを載せた候補は淡い地。学校の検索など） |
+
+`.dropdown` の決めごと：
+
+- 中に置くもの：`a`・`button`・`label.check`（絞り込みの選択肢）・`hr`・`.dropdown-label`。`button.danger` は赤い文字になる
+- 外を押す・Esc・項目を押すと閉じる。React は `<AppShell>`・`<ConsoleShell>`、素の HTML は `js/console.js` が処理する
+- 表の中には置かない（表の枠で切れる）
+
+`.file-drop` の状態：
+
+| クラス | 状態 | 見た目 |
+|---|---|---|
+| `.is-over` | 受け付けるファイルを重ねている | ブランド色の枠と淡い地 |
+| `.is-invalid` | 種類が合わない・いまは受け付けない | 注意の色 |
+| `.is-selected` | 1つ選択した後 | 実線の枠と淡い緑 |
+| `.is-disabled` | 使用できない | |
+
+フォームの書き方：
 
 - 入力の誤りは、その項目の直後に `<span className="error small">…</span>` で表示する
 - 補足は `<span className="muted small">…</span>`
@@ -313,7 +421,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.segmented` | 同じ一覧の表示の切り替え（「すべて 63・利用中 56・停止中 3」）。選択しているものは白い地と枠。URL が変わるなら `nav.segmented > a[aria-current="page"]`、画面の中で切り替えるなら `div.segmented[role=group] > button[aria-pressed]`。**画面そのものの切り替えは `.tabs`** |
 | `.pager` | ページ送りの行。React は `<Pager>`（`<ListLayout pager>`）が付けるので直接は書かない |
 | `.breadcrumb` | パンくず（`nav.breadcrumb[aria-label="現在地"] > ol > li`。項目の間に ›。いまのページは `<span aria-current="page">`）。`.page-head` の中など |
-| `.header-nav` / `.header-nav-item` / `.header-nav-sub` | ヘッダーのサイトのメニュー（`.brand` と `.header-actions` の間の `nav.header-nav > ul > li.header-nav-item`）。広い画面で横に並べ、**980px 以下では隠れてハンバーガーメニューに切り替わる**（`.nav-toggle` は 981px 以上で自動で隠れ、ヘッダーの表示の切り替えは 980px 以下で隠れるので、`.nav-screen-theme` をメニューの中に置く）。React は `<AppHeader nav>` |
+| `.header-nav` / `.header-nav-item` / `.header-nav-sub` | ヘッダーのサイトのメニュー（`.brand` と `.header-actions` の間の `nav.header-nav > ul > li.header-nav-item`）。広い画面で横に並べ、**980px 以下では隠れてハンバーガーメニューに切り替わる**（表の下）。React は `<AppHeader nav>` |
 | `.header-nav-item.active` / `.header-nav-item.has-children` | いまいるセクション（緑の文字と下線）／下にページがある項目（▾。マウスを載せるかフォーカスすると `ul.header-nav-sub` が出る） |
 | `.nav-toggle` / `.nav-toggle-bars` | ハンバーガーメニューのボタン（ヘッダーの右端。3本線、開いているあいだは ×）。ページがいくつもあるサイト（ホームページなど）の狭い画面で使う。表示する画面の幅は使う側の CSS で決める |
 | `.nav-screen` / `.nav-screen-inner` | ボタンで開くメニューの画面（ヘッダーの下に画面いっぱいに重ねる）。`.app-header` の**外の直後**に置き、`hidden` で隠しておく |
@@ -321,7 +429,13 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.nav-screen-footer` / `.nav-screen-theme` | メニューの下の操作（表示の切り替えの行・ログインのボタンなど） |
 | `.nav-open` | 開いているあいだ `html` に付く（後ろのページをスクロールさせない）。`js/nav.js` が付けるので書かない |
 
-ハンバーガーメニューは素の HTML 向け。開閉は `js/nav.js`（CDN の `/v1/nav.js`）が行う：押すと `aria-expanded` と `hidden` を切り替え、Esc・メニューの中のリンク・画面が広くなったときに閉じる。開いているあいだは本文とフッターを `inert` にする。マークアップは `docs/usage.md`。
+素の HTML では、ハンバーガーメニューの開閉を `js/nav.js`（CDN の `/v1/nav.js`）が処理する。React では `<AppHeader nav>` が同じものを作成する。
+
+- 押すと `aria-expanded` と `hidden` を切り替える
+- Esc・メニューの中のリンク・画面が広くなったときに閉じる
+- 開いているあいだは本文とフッターを `inert` にする
+- `.header-nav` を置くと、`.nav-toggle` は 981px 以上で、ヘッダーの表示の切り替えは 980px 以下で自動で隠れる。そのため、メニューの中に `.nav-screen-theme` を置く
+- マークアップは `docs/usage.md`
 
 ### 3.5 表
 
@@ -353,7 +467,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.tiles` / `.tile` / `.tile-value` | ダッシュボードの数値のカード（`a.tile` に `href` を付けると一覧へのリンクになり、右上に →。マウスを載せると淡い緑の地と緑の枠）。中身は上にそろう（説明の行数が違っても位置がずれない） |
 | `.tile-title` | 数値ではなく題名＋説明のリンクのカード（入口のページの「団体概要」「設立経緯」など）。`<a class="tile" href="…"><strong class="tile-title">団体概要</strong><span class="muted small">説明</span></a>` |
 | `.env-badge` | 環境バッジ（`<AppHeader envLabel>` がサイト名の右横に置く。本番では表示しない） |
-| `html[data-env]` | 本番以外の環境。`.app-header`・`.console-header` の帯が淡い黄色になる（`<EnvBadge>` が付ける。素の HTML は環境名を表示するときに `document.documentElement.dataset.env` を設定する。2026-12-09、ユーザーの依頼：本番と取り違えないように） |
+| `html[data-env]` | 本番以外の環境。本番と取り違えないよう、`.app-header`・`.console-header` の帯を淡い黄色にする。React は `<EnvBadge>` が付ける。素の HTML は、環境名を表示するときに `document.documentElement.dataset.env` を設定する |
 | `.status-dot` | 状態の点と文字（`<span class="status-dot ok">利用中</span>`）。点の色は `.badge` と同じ意味（`.ok` / `.warn` / `.ng` / `.none`）、文字は本文の色。**行の多い表の状態の列**は、目立ちすぎないようにこちらを使う。詳細の画面の見出しの横など、1つだけ目立たせるときは `.badge` |
 | `.tag` / `.tag.brand` | 分類の札（ロール・区分・タグなど、状態ではないもの）。灰色の丸い札。`.brand` は目立たせたい分類（役職・「管理コンソール」の表示）。**状態は `.tag` にしない**（`.badge` か `.status-dot`） |
 | `.count` | 件数（見出しの横・`.segmented`・左のメニューの中）。読み上げのために `<span class="count">63<span class="visually-hidden">件</span></span>` |
@@ -386,7 +500,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.mt-md` | 上に余白（`--space-md`）。`dl` の直後のボタン行など |
 | `.grow` | `.row` の中で残りの幅を使う入力欄（最小 16em） |
 | `.w-name` | `.row` の中の短い入力欄（12em。名前・ラベルの入力） |
-| `.only-touch` / `.no-touch` | 指で操作する端末（`pointer: coarse`）だけに表示する（「写真を撮影」）／マウスの端末だけに表示する（ドラッグ＆ドロップの案内）（1.8.0） |
+| `.only-touch` / `.no-touch` | 指で操作する端末（`pointer: coarse`）だけに表示する（「写真を撮影」）／マウスの端末だけに表示する（ドラッグ＆ドロップの案内） |
 | `.visually-hidden` | 画面には表示せず読み上げにだけ伝える（件数の「件」、アイコンだけの列の見出し「操作」など） |
 | `.nowrap` | 折り返さない。表の会員番号・氏名・期など、狭い画面で1文字ずつ折り返して縦に伸びるのを防ぐ（表は `.table-wrap` で横スクロール） |
 
@@ -394,7 +508,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 
 **ブラウザの `confirm()` / `prompt()` / `alert()` は使わない**（見た目がブラウザごとに違い、デザインシステムに合わないため）。確認や1項目の入力は、アプリ内のダイアログで聞く。
 
-React では `confirmDialog()` / `inputDialog()` / `formDialog()`（1.9.0）を `await` し、クラスを直接は書かない。`<DialogHost />` は `<AppShell>` が1つ置いている（`<AppShell>` を使わないときは、画面の枠に自分で1つ置く）。
+React では `confirmDialog()` / `inputDialog()` / `formDialog()` を `await` し、クラスを直接は書かない。`<DialogHost />` は `<AppShell>` が1つ置いている（`<AppShell>` を使わないときは、画面の枠に自分で1つ置く）。
 
 | クラス | 使う場面 |
 |---|---|
@@ -402,7 +516,7 @@ React では `confirmDialog()` / `inputDialog()` / `formDialog()`（1.9.0）を 
 | `.dialog-actions` | 下の右寄せのボタン（左に「キャンセル」＝ `.button.secondary`、右に決定＝ `.button.primary.inline`、取り消せない操作なら `.button.danger.inline`） |
 
 ```tsx
-import { confirmDialog, inputDialog } from '@seeds-alumni/ui';
+import { confirmDialog, formDialog, inputDialog } from '@seeds-alumni/ui';
 
 if (!(await confirmDialog('この会員を停止しますか？', { title: '会員の停止', okLabel: '停止', danger: true }))) return;
 
@@ -430,7 +544,7 @@ await api.patch(`/tags/${tag.id}`, v);
 
 ### 3.10 公開サイトの見た目（`data-look="site"`、`site.css`）
 
-同窓会のホームページのような**公開サイトだけ**で使う見た目（2026-11-11、ユーザーの依頼）。マイポータル・管理画面・ツールでは使わない。
+同窓会のホームページのような**公開サイトだけ**で使う見た目。マイポータル・管理画面・ツールでは使わない。
 
 **使い方**：`<html lang="ja" data-look="site">` にし、`<head>` で Noto Sans JP を読み込む（共通 UI は Web フォントを配布しない）。
 
@@ -495,7 +609,13 @@ await api.patch(`/tags/${tag.id}`, v);
 
 ### 3.11 管理コンソール（`console.css`）
 
-画面が多い管理画面の枠（2026-11-12）。上のヘッダー（サービスの切り替え・サイト名・「管理コンソール」の札・全体の検索・ヘルプ・お知らせ・ログイン中の人）、左のメニュー（まとまりごとの小さい見出し、いまの画面は淡いブランド色の地）、本文（淡い深緑の地に白いカード）。**PC では本文に最大幅を設けず、左のメニューの右から画面の右端まで使う**（1.11.0）。**色は「アプリ」の見た目のまま**（ヘッダーと左のメニューは白い面）。
+画面が多い管理画面の枠。次の3つで組む。
+
+- **上のヘッダー**：サービスの切り替え・サイト名・「管理コンソール」の札・全体の検索・ヘルプ・お知らせ・ログイン中の人
+- **左のメニュー**：まとまりごとに小さい見出しを付け、いまの画面は淡いブランド色の地にする
+- **本文**：淡い深緑の地に白いカード。**PC では最大幅を設けず、左のメニューの右から画面の右端まで使う**
+
+**色は「アプリ」の見た目のまま変更しない**（ヘッダーと左のメニューは白い面）。
 
 React は `<ConsoleShell>`（§4・§4.6）を使い、クラスを直接は書かない。素の HTML は `demo/console.html` のマークアップと `js/console.js`（CDN の `/v1/console.js`）。
 
@@ -507,22 +627,30 @@ React は `<ConsoleShell>`（§4・§4.6）を使い、クラスを直接は書�
 | `.console-sidebar` / `.console-sidebar.open` | 左のメニュー（`nav.console-sidebar[aria-label="メニュー"]`。白い地、右に区切り線、本文と別にスクロール）。980px 以下では隠し、`.nav-toggle` で `.open` を付けて引き出す |
 | `.side-nav-group` / `.side-nav-label` | メニューのまとまり（`div.side-nav-group > p.side-nav-label + ul > li > a`）。項目は `a` の中に `svg`（20px のアイコン）と文字、右に件数の `.count`。いまの画面は `aria-current="page"` |
 | `.console-scrim` | 左のメニューを引き出したときの後ろの幕（押すと閉じる）。`hidden` で隠しておく |
-| `.app-switcher` / `.app-switcher-button` / `.app-switcher-dots` | サービスの切り替え（1.11.0。React は `<ConsoleShell apps>`・`<AppSwitcher>`）。ヘッダーの左端、ロゴの左に置く9つの点のボタン（`details.dropdown.app-switcher > summary.app-switcher-button[aria-label="サービスの切り替え"] > span.app-switcher-dots`）。点は CSS で描く |
+| `.app-switcher` / `.app-switcher-button` / `.app-switcher-dots` | サービスの切り替え（React は `<ConsoleShell apps>`・`<AppSwitcher>`）。ヘッダーの左端、ロゴの左に置く9つの点のボタン（`details.dropdown.app-switcher > summary.app-switcher-button[aria-label="サービスの切り替え"] > span.app-switcher-dots`）。点は CSS で描く |
 | `.app-switcher-menu` / `.app-switcher-grid` | 押すと開くメニュー（`div.dropdown-menu.app-switcher-menu > p.dropdown-label + ul.app-switcher-grid`）。サービスを3列に並べる |
 | `.app-switcher-item` / `.app-switcher-icon` / `.app-switcher-name` | 1つのサービス（`li > a.app-switcher-item > span.app-switcher-icon + span.app-switcher-name`）。アイコンは Lucide から各アプリに複製したもの（無ければ名前の1文字）。いまのサービスは `aria-current="page"`（緑の四角） |
-| `.console-main` | 本文（`main.console-main`。最大幅を設けず、左のメニューの右から画面の右端まで。1.11.0 までは最大 `--layout-console`）。中は `.headline` → `.toolbar` → `.table-card` か カード |
+| `.console-main` | 本文（`main.console-main`。最大幅を設けず、左のメニューの右から画面の右端まで）。中は `.headline` → `.toolbar` → `.table-card` か カード |
 
 決めごと：
 
 - 左のメニューは**2段まで**（まとまりの見出し → 項目）。項目は1つのまとまりに2〜6個。下の段（3段目）は作成せず、画面の中のタブ（`.tabs`）か一覧で分ける
 - 項目の名前は画面の題名（`.headline-title`）と同じにする。アイコンは Lucide から各アプリに複製したものを使う（§3.12。共通 UI はアイコンを配布しない）。アイコンだけのメニューにはしない
 - ヘッダーの右は、ヘルプ・お知らせ（`.icon-button`）・ログイン中の人（`<AccountMenu>`。§3.0 の `.account`）・表示の切り替えの順
-- サービスの切り替え（`.app-switcher`）は**管理画面だけ**に置く（会員向けの画面・公開サイトには置かない）。並べるのは SEEDS同窓会のサービス（名前は docs/writing.md §6.1。ヘッダーより短い名前でよい：「会員管理システム」「イベント管理画面」「会計システム」「SEEDS-NOTE」「SEEDS-POST」「SEEDS-TOTP」「ホームページ」）で、いまのサービスも含め、順番はすべてのサービスでそろえる。React の管理画面は**一覧を `serviceApps()`（共通 UI の `SERVICE_APPS`）から作成し、各アプリに一覧を複製しない**（1.13.0。サービスを追加するときは共通 UI の一覧を修正して版を上げ、各アプリの版を上げる）。素の HTML の SEEDS-TOTP は同じ一覧を `script.js` に複製している
 - 1画面の中の構成は §8.1。公開サイトの部品（§3.10）は使わない
+
+サービスの切り替え（`.app-switcher`）の決めごと：
+
+- **管理画面だけ**に置く。会員向けの画面・公開サイトには置かない。SEEDS-NOTE・SEEDS-TOTP など、一覧に載るツールの画面には置く
+- 並べるのは、その人に利用の権限があるサービスと、いま開いているサービス。いまのサービスだけになるときは、切り替えを表示しない
+- 名前と順番はすべてのサービスで同じにする：「会員管理システム」「イベント管理画面」「会計システム」「SEEDS-NOTE」「SEEDS-POST」「SEEDS-TOTP」
+- 行き先は、本番のホスト名で開いていれば本番、それ以外は開発環境
+- React の管理画面は、一覧を `serviceApps()`（共通 UI の `SERVICE_APPS`。1.13.0 以降）から作成し、**各アプリに複製しない**。素の HTML の SEEDS-TOTP だけは、同じ一覧を `script.js` に複製している
+- サービスを追加するときは、共通 UI の `SERVICE_APPS` を修正して版を上げ、各アプリの共通 UI の版を上げる。SEEDS-TOTP の `script.js` も修正する
 
 ### 3.12 アイコン
 
-アイコンは **Lucide**（https://lucide.dev/ ）にそろえる（2026-11-12、ユーザーの決定）。線で描いた 24px の枠のアイコンで、色は文字の色（`currentColor`）に従うので、§3.2・§3.11 の CSS とそのまま合う。
+アイコンは **Lucide**（https://lucide.dev/ ）にそろえる。線で描いた 24px の枠のアイコンで、色は文字の色（`currentColor`）に従うので、§3.2・§3.11 の CSS とそのまま合う。
 
 **取り込み方：依存に入れず、使う SVG だけを各アプリに複製する**
 
@@ -590,11 +718,11 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 | 部品 | 出力する要素 | 使う場面 |
 |---|---|---|
 | `<AppShell title href wide? narrow? envLabel? actions? tabs?>` | ヘッダー＋`main`＋`<DialogHost>` | 画面の一番外側。会員向けは幅 1040px（`narrow` で 640px）、`wide` で管理画面の 1200px。`tabs` で上にタブ。`actions` には `<AccountMenu>` |
-| `<AccountMenu name memberNumber? role?>` | `details.dropdown.account` | ヘッダーの右のログイン中の人（§3.0）。上の段に「氏名（会員番号）」、下の段に `role`。中身（`children`）はメニューの項目（`a`・`button`・`hr`）。`<AppShell>`・`<ConsoleShell>` のどちらでも同じ形。`accountLabel(name, memberNumber)` で「氏名（会員番号）」の文字だけを作成できる |
-| `<ConsoleShell title href nav label? envLabel? mark? logoSrc? apps? search? actions? navFooter?>` | `.console`（ヘッダー＋左のメニュー＋`main.console-main`）＋`<DialogHost>`・`<ToastHost>` | 管理コンソールの一番外側（§3.11）。`apps` を渡すとロゴの左に `<AppSwitcher>` を置く。`nav` は `{ label?, items: { label, href, icon?, current?, count? }[] }[]`（まとまりの配列）。`search` はヘッダーの中央の `.search-field`、`actions` はヘッダーの右（`.icon-button`・ログイン中の人の `<AccountMenu>`） |
-| `<ShortcutKey k>` | `kbd.kbd` | キーの案内（§3.2 の `.kbd`、1.14.0）。表示は OS に合わせる（Mac は「⌘K」、それ以外は「Ctrl K」）。`shortcutLabel(key)` は文字だけ、`isApplePlatform()` は判定だけ |
-| `<AppSwitcher apps label?>` | `details.dropdown.app-switcher` | 管理画面のサービスの切り替え（§3.11、1.11.0）。`apps` は `{ label, href, icon?, mark?, current? }[]`。`<ConsoleShell apps>` が置くので、直接使うのは `<ConsoleShell>` を使わない管理画面だけ |
-| `serviceApps(current, access, icons, hostname?)` | （`<AppSwitcher>`・`<ConsoleShell apps>` に渡す配列） | サービスの切り替えに並べる一覧（§3.11、1.13.0）。並べるサービス・名前・順番・行き先・表示する相手は共通 UI の `SERVICE_APPS` の1か所。`access` は SEEDS-ID の Member API の `{ apps, seedsIdAdmin }`、`icons` は各アプリが Lucide から複製したアイコン（`Record<ServiceKey, ReactNode>`。サービスが増えると型の確認でアイコンの不足がわかる）。表示するサービスが1つなら空の配列 |
+| `<AccountMenu name memberNumber? role?>` | `details.dropdown.account` | ヘッダーの右のログイン中の人（§3.0）。`role` は下の段のロール名。中身（`children`）はメニューの項目（`a`・`button`・`hr`）。`<AppShell>`・`<ConsoleShell>` のどちらでも同じ形。`accountLabel(name, memberNumber)` で「氏名（会員番号）」の文字だけを作成できる |
+| `<ConsoleShell title href nav label? envLabel? mark? logoSrc? apps? search? actions? navFooter?>` | `.console`（ヘッダー＋左のメニュー＋`main.console-main`）＋`<DialogHost>`・`<ToastHost>` | 管理コンソールの一番外側（§3.11）。props は表の下 |
+| `<ShortcutKey k>` | `kbd.kbd` | キーの案内（§3.2 の `.kbd`。1.14.0 以降）。表示は OS に合わせる。`shortcutLabel(key)` は文字だけ、`isApplePlatform()` は判定だけ |
+| `<AppSwitcher apps label?>` | `details.dropdown.app-switcher` | 管理画面のサービスの切り替え（§3.11）。`apps` は `{ label, href, icon?, mark?, current? }[]`。`<ConsoleShell apps>` が置くので、直接使うのは `<ConsoleShell>` を使わない管理画面だけ |
+| `serviceApps(current, access, icons, hostname?)` | （`<AppSwitcher>`・`<ConsoleShell apps>` に渡す配列） | サービスの切り替えに並べる一覧（§3.11。1.13.0 以降）。並べるサービス・名前・順番・行き先・表示する相手は、共通 UI の `SERVICE_APPS` で決まる。引数は表の下 |
 | `<PageHeader breadcrumb? title count? description? actions?>` | `.headline` | 管理コンソールの各画面の一番上（パンくず → 題名＋件数・説明、右に画面全体の操作） |
 | `<CollectionLayout views? filters? search? onSearch? applied? selection? summary? tools? notice? empty? pager?>` | `.toolbar`（`.segmented`・`form.toolbar-group`）＋`.filter-tags`＋`.table-card` | 管理コンソールの一覧（§4.6・§8.1）。`views` は `{ label, count?, href?, onSelect?, active? }[]`、`selection` は `{ count, actions?, onClear }`（選択しているあいだ表の上の帯が一括操作に変わる）、`empty` を渡すと表の代わりに表示する |
 | `useSelection(keys)` | — | 一覧で行を選択する状態。`allProps`（見出しのチェックボックス。一部だけなら「−」）・`rowProps(key, label)`・`count`・`selected`・`clear()`。表示中の行が変わったら選択を解除する（§8.1） |
@@ -608,15 +736,35 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 | `<DetailLayout back title status summary>` | `.back-link`＋基本情報のカード＋続くカード | 詳細の画面。続く操作は `<Card level={3}>` を並べ、取り消せない操作は最後 |
 | `<Tiles items>` | `.tiles` / `.tile` | ダッシュボードの数値（`href` があれば一覧へのリンク） |
 | `<Field label optional? hint? error? as?>` | `.form-field` | フォームの1項目（`.form` の中に並べる） |
-| `<LoginPanel title? methods? action? returnTo? labels? error?>` | `section`（`.choice` の `.stack`＋メールアドレスの `form.form`） | ログインの入口（§4.1。1.12.0）。**すべてのサービスで同じ形**：「パスワードは不要です。」、Google などの `.choice`、メールアドレスの入力欄と「メールアドレスでログイン」。メールアドレスは `login_hint` で IdP に渡す。`action`（既定 `/auth/login`）に `method`・`return_to`・`login_hint` を付けて開く。`children` は方法の上の短い説明 |
-| `<FileDrop label dropLabel accept inputAccept multiple? camera? disabled? disabledMessage? busy? selected? hint? rejectHint compact? icons? onFiles>` | `.file-drop-wrap`（`.file-drop`） | ファイルのドロップ領域（§8.7）。ドラッグ＆ドロップか「ファイルを選択」で `onFiles` に受け付けるファイルだけを渡す（受け付けないものは枠の下に理由）。`selected` にファイル名を渡すと「選択した後」の形。`icons` は `{ drop, invalid, selected, choose, camera }`（共通 UI はアイコンを配布しないので、各アプリの Lucide を渡す。§3.12）（1.8.0） |
+| `<LoginPanel title? methods? action? returnTo? labels? error?>` | `section`（`.choice` の `.stack`＋メールアドレスの `form.form`） | ログインの入口（§4.1。1.12.0 以降）。**すべてのサービスで同じ形**にする。props は表の下 |
+| `<FileDrop label dropLabel accept inputAccept multiple? camera? disabled? disabledMessage? busy? selected? hint? rejectHint compact? icons? onFiles>` | `.file-drop-wrap`（`.file-drop`） | ファイルのドロップ領域（§8.7）。ドラッグ＆ドロップか「ファイルを選択」でファイルを受け取る。props は表の下 |
 | `useFileDrop({ accept, onFiles, disabled? })` | — | 表の行など、ほかの要素でドロップを受けるとき。`{ over, invalid, props }` を返し、`props` を要素に付ける（`over` で行の色を変更する） |
 | `usePreventFileNavigation()` | — | ドロップを受け付ける画面で1回呼ぶ。領域の外にファイルを落としたとき、ブラウザがファイルを開いて入力中の内容が消えないようにする |
 | `<Badge kind>` | `.badge` | 状態（`ok` / `warn` / `ng` / `none`）。必ず文字を入れる |
 | `<Pager total page pageSize onPage>` | `.pager` | ページ送り（`<ListLayout pager>` が置く） |
-| `confirmDialog()` / `inputDialog()` / `<DialogHost>` | `.dialog` | 確認と1項目の入力（§3.9） |
+| `confirmDialog()` / `inputDialog()` / `formDialog()` / `<DialogHost>` | `.dialog` | 確認・1項目の入力・複数の項目の入力（§3.9） |
 | `<ThemeToggle>` / `<EnvBadge label>` | `.theme-toggle` / `.env-badge` | `<AppHeader>` が置く |
 | `currentTheme()` / `setTheme()` / `THEME_RESTORE_SCRIPT` | — | 表示の切り替えを自前で作成するとき、`<head>` のちらつき防止 |
+
+props の多い部品：
+
+- **`<ConsoleShell>`**
+  - `nav`：左のメニュー。まとまりの配列 `{ label?, items: { label, href, icon?, current?, count? }[] }[]`
+  - `apps`：渡すと、ロゴの左に `<AppSwitcher>` を置く
+  - `search`：ヘッダーの中央の `.search-field`
+  - `actions`：ヘッダーの右（`.icon-button`・ログイン中の人の `<AccountMenu>`）
+- **`serviceApps()`**
+  - `access`：SEEDS-ID の Member API の値から `{ apps, seedsIdAdmin }` を渡す
+  - `icons`：各アプリが Lucide から複製したアイコン（`Record<ServiceKey, ReactNode>`）。サービスが増えると、型の確認でアイコンの不足が分かる
+  - 戻り値：表示するサービスが1つなら空の配列
+- **`<LoginPanel>`**
+  - 表示するもの：「パスワードは不要です。」、Google などの `.choice`、メールアドレスの入力欄と「メールアドレスでログイン」
+  - `action`（既定 `/auth/login`）：ログインを始める URL。`method`・`return_to`・`login_hint` を付けて開く。入力したメールアドレスは `login_hint` で IdP に渡す
+  - `children`：方法の上の短い説明
+- **`<FileDrop>`**
+  - `onFiles`：受け付けるファイルだけを渡す。受け付けないものは、枠の下に理由を表示する
+  - `selected`：ファイル名を渡すと「選択した後」の形になる
+  - `icons`：`{ drop, invalid, selected, choose, camera }`。共通 UI はアイコンを配布しないので、各アプリの Lucide を渡す（§3.12）
 
 ### 4.1 会員向けのページ
 
@@ -635,7 +783,7 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 - ヘッダーの右は `<AccountMenu>` だけにし、ほかの画面への入口・ログアウトはその中に入れる（ヘッダーにリンクを並べない）
 - 読み込み中は `<p className="muted">読み込み中…</p>`、エラーは `<p className="error">…</p>`
 
-ログインしていない人には、どのサービスでも `<LoginPanel>` を `<AppShell narrow>` に置く（1.12.0）。ボタン1つで IdP の画面に送る形や、方法を選んでから IdP の画面でメールアドレスを入力する形にしない。
+ログインしていない人には、どのサービスでも `<LoginPanel>`（1.12.0 以降）を `<AppShell narrow>` に置く。ボタン1つで IdP の画面に送る形や、方法を選択した後に IdP の画面でメールアドレスを入力する形にしない。
 
 ```tsx
 <AppShell title="SEEDS-NOTE" href="/" narrow>
@@ -652,8 +800,8 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
   title="会員"
   filters={<><input aria-label="検索" placeholder="氏名・会員番号" value={q} onChange={(e) => setQ(e.target.value)} /><button className="button">検索</button></>}
   onSearch={search}
-  summary={`${total}件`}
-  tools={<button className="button small-btn">CSV で保存</button>}
+  summary={`${total} 件`}
+  tools={<button className="button small-btn">CSV をダウンロード</button>}
   pager={{ total, page, pageSize, onPage: setPage }}
 >
   <table>
@@ -770,9 +918,9 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 - 定義されていないトークン（`var(--…)`）・CSS にないクラスを使わない
 - CSS はアプリの CSS のフォルダにだけ置き、アプリの CSS のクラス・トークンはアプリのカタログに載せる
 - ブラウザの `confirm()` / `prompt()` / `alert()` を使わない（§3.9）
-- 文言に避ける言い方（「〜することができます」「〜が可能です」「〜を行う」「こちら」「正常に」「下さい」「いたします」など。`docs/writing.md` §4 の★）を使わない。確認するフォルダは `--writing-src` で変更できる（既定は `--src`）。どうしても要る行には `writing-ok` と書く
+- 文言に避ける言い方（「〜することができます」「〜が可能です」「〜を行う」「こちら」「足す」「外す」など。`docs/writing.md` §2.2・§4 の★）を使わない。確認するフォルダは `--writing-src` で変更できる（既定は `--src`）。どうしても要る行には `writing-ok` と書く
 
-**検出はしないが守ること**
+**検出しないが守ること**
 
 - 余白・角丸・文字サイズに生の値（`13px`、`0.9rem`）を書かず、トークンを使う（例外：線の太さ `1px`・`2px`、`em` 単位の入力欄の幅）
 - 状態の表示には `.badge` を使い、独自の色付きラベルを作成しない
@@ -792,7 +940,8 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 - **クラスの追加**：`css/components.css`（公開サイトだけの部品は `css/site.css`）→ §3 に「クラス・使う場面・例」。似た部品が既にないか先に探す。1つのアプリだけで使うものは、そのアプリの CSS に置く
 - **React の部品の追加**：`src/` → `src/index.ts` で書き出す → §4 の表 → `stories/` に見本。骨組みの部品だけを追加し、細かい見た目の部品は作成しない
 - 最後に `npm run check`・`npm run typecheck`・`npm run build`（`dist/` も Git に入れる）。見た目は Storybook とデモで、ライト・ダーク・スマートフォンの幅を確認する
-- **版**：変更を main に入れたら `package.json` の `version` を上げ、`v1.2.3` のタグを付ける（`docs/deploy.md`）。使う側は版を指定して取り込むので、勝手には変わらない。表示が変わる変更（クラスの削除・トークンの意味の変更）は大きい版（v2）にする
+- **版**：変更の PR で `package.json` の `version` を上げ、main へのマージの後に `v1.2.3` のタグを付ける（`docs/deploy.md` §2）。React のアプリはタグを指定して取り込むので、版を上げるまで変わらない。**CDN の `/v1/` を読み込むサイトは、マージから最長1時間で変わる**
+- 既存の表示が変わる変更（クラスの削除・トークンの意味の変更）は大きい版（v2）にする。版の注記（「1.14.0 以降」など）は、使う側がその版まで上げる必要のあるものにだけ付ける
 
 ## 8. 画面の組み方の決めごと
 
@@ -810,7 +959,10 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 
 - 1行目の列は、そのものを見分ける名前（氏名・題名）。`a.person` か `a` にして詳細へのリンクにする。行全体を押しても進めてよい（`tr.clickable` ＋ `rowClick()`）
 - 並べ替えは、比べる意味のある列（名前・番号・日時・数値）に付ける。どの列で並べているかを必ず見せる（`aria-sort`）。既定の並びは、運営がいちばん使う順（新しい順など）
-- 一括操作があるときだけ、左端にチェックボックスの列を置く。見出しのチェックボックスは**表示中の行だけ**を選択する。絞り込み・並べ替え・ページ送りをしたら選択を解除する（`useSelection()` が処理する）。取り消せない一括操作（停止・削除）は `confirmDialog({ danger: true })` で件数を示して確認する
+- 一括操作があるときだけ、左端にチェックボックスの列を置く
+  - 見出しのチェックボックスは**表示中の行だけ**を選択する
+  - 絞り込み・並べ替え・ページ送りをしたら選択を解除する（`useSelection()` が処理する）
+  - 取り消せない一括操作（停止・削除）は `confirmDialog()` に `danger: true` を渡し、件数を示して確認する
 - 行の中の操作（`.actions-cell`）は1〜2個まで。同じことは詳細の画面でもできるようにする
 - 状態は `.status-dot`、分類（ロール・区分）は `.tag`。数値は右にそろえ（`.num`）、日時は「2026/10/27 03:37」の形でそろえる。値がないところは「—」（`.muted`）
 - 件数が多いときはページ送り（`<Pager>`。既定は20件）。下へ送ると読み込み続ける形（無限スクロール）にはしない（どこまで見たか分からなくなり、フッターにたどり着けない）
@@ -834,8 +986,13 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 - **書き方は入力の前に分かるように**：ラベル・補足（`hint`）に形を書く（「ハイフンなしの7桁」）。`placeholder` は入力例・検索の対象だけに使い、必要な説明を `placeholder` に書かない（入力すると消え、文字も淡い）。全角・半角やハイフンの有無は、受け取る側で修正する
 - **自分の情報を入れるフォーム**（会員の申請・登録情報）は `autocomplete`（`name`・`email`・`tel` など）を付ける。**ほかの人の情報を入れるフォーム**（管理画面での会員の編集）は `autocomplete="off"`
 - **送信中**は送信ボタンと、ほかの操作のボタンを `disabled` にし、ボタンの文字を「保存しています…」にする（二重に送らない）
-- **送信の結果**：できたら `toast('設定を保存しました。')`（または詳細の画面へ移る）。できなかったら `toast('保存できませんでした。…', { kind: 'ng' })` で気付かせ、**誤りの内容は項目の直後**（`<Field error>`・`aria-invalid`）に書く。項目が多いフォームは、上に `.message-box.ng[role=alert]` で誤りの一覧も表示する
-- 入力の確認結果は**送信したとき（または欄を離れたとき）**に表示する。打っている途中に赤くしない。確認はサーバーでも必ず行い、画面での確認は入力の手助けと考える。送信ボタンを「誤りがあるあいだ押せない」にはしない（何が足りないか分からなくなる。するならボタンの近くに理由を書く）
+- **送信の結果**
+  - できたとき：`toast('設定を保存しました。')`（または詳細の画面へ移る）
+  - できなかったとき：`toast('保存できませんでした。…', { kind: 'ng' })` で気付かせ、**誤りの内容は項目の直後**（`<Field error>`・`aria-invalid`）に書く
+  - 項目が多いフォーム：上に `.message-box.ng[role=alert]` で誤りの一覧も表示する
+- 入力の確認結果は**送信したとき（または欄を離れたとき）**に表示する。打っている途中に赤くしない
+- 確認はサーバーでも必ず行う。画面での確認は入力の手助けと考える
+- 送信ボタンを「誤りがあるあいだ押せない」にはしない（何が足りないか分からなくなる）。するなら、ボタンの近くに理由を書く
 - 長いフォームは `.form-actions.sticky` で送信ボタンを画面の下に貼りつける
 
 ### 8.4 空の状態
@@ -872,13 +1029,13 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 - 日時は「2026/10/27 03:37」、日付は「2026/10/27」。相対的な言い方（「3日前」）は補足にとどめる
 - 同じものに同じ名前を使う（左のメニュー・画面の題名・パンくず・ボタン）。サービスをまたいだ用語は `docs/writing.md` §5・§6
 
-### 8.7 ファイルのアップロード・取り込み（1.8.0）
+### 8.7 ファイルのアップロード・取り込み
 
-ファイルを受け取る画面は、`input type=file` をそのまま置かず `<FileDrop>` にする（freee のデザインシステム vibes の FileUploader・FileDropArea を参考にした。コードは複製していない）。
+ファイルを受け取る画面は、`input type=file` をそのまま置かず `<FileDrop>` にする。
 
 - ドラッグ＆ドロップと「ファイルを選択」の両方で受け付ける。指で操作する端末ではドラッグの案内を表示せず、写真なら「写真を撮影」（`camera`）も表示する
 - 受け付ける種類は `accept` で確認し、合わないファイルを重ねたら注意の色、ドロップしたら枠の下に理由（`rejectHint`）を表示して送信しない。最後はサーバーが中身で確認する
 - 1つだけ選択するもの（CSV の取り込み）は、選択した後 `selected` にファイル名（と件数）を渡し、「別のファイルを選択」で再選択できるようにする
 - 受け付ける種類・大きさは `hint` に書く（「JPEG・PNG・WebP の画像か PDF（1つ 10MB まで）」）
-- ドロップを受け付ける画面では `usePreventFileNavigation()` を呼ぶ（1.8.1：領域が受け付けたドラッグ（`preventDefault` 済み）には触らない。1.8.0 は window で `dropEffect` を `none` に上書きし、どの領域にもドロップできなかった）
+- ドロップを受け付ける画面では `usePreventFileNavigation()` を呼ぶ（領域の外に落としたファイルをブラウザが開き、入力中の内容が消えるのを防ぐ）
 - 文言：「〇〇をここにドラッグ＆ドロップ」「ドロップして〇〇」（アップロード・読み込む・追加）「このファイルの種類は受け付けられません」

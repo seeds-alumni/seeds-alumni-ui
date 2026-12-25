@@ -11,7 +11,7 @@ Storybook・デモ・CDN の CSS と JS を、Cloudflare Pages の1つのプロ�
 | `/demo/react` | 画面の型のデモ（React）。Pages は `.html` を除いた URL に転送する |
 | `/v1/seeds.css`・`/v1/theme.js`・`/v1/nav.js`・`/v1/console.js` | CDN として配布する CSS と JS（`/v1/css/*.css` はファイルごとに分けたもの、`/v1/version.txt` は版） |
 
-### 最初の設定（Cloudflare の画面）
+### Pages の設定（作り直すとき。Cloudflare の画面）
 
 1. Cloudflare ダッシュボード → アカウント「seeds-alumni」→ 左メニュー **Workers & Pages** → **Create** → **Pages** タブ → **Connect to Git**
 2. GitHub の `seeds-alumni/seeds-alumni-ui` を選択する（Cloudflare の GitHub アプリに、このリポジトリへのアクセスを許可する）
@@ -24,7 +24,20 @@ Storybook・デモ・CDN の CSS と JS を、Cloudflare Pages の1つのプロ�
 4. **Save and Deploy**。PR ごとにプレビューの URL も自動で作成される
 5. 独自ドメイン：プロジェクト → **Custom domains** → **Set up a custom domain** → `ui.seeds-alumni.jp`（`seeds-alumni.jp` のゾーンが同じアカウントにあれば DNS も自動）
 
-クローズドなコミュニティのため、すべてのパスに `X-Robots-Tag: noindex` を付け、検索エンジンには載せない（2026-11-12 のユーザーの指定）。`robots.txt` で Disallow にはしない。クロールされないと noindex が読まれないためである。`/v1/*` には `Cache-Control: public, max-age=3600` と `Access-Control-Allow-Origin: *` を、ファイル名にハッシュが入る `/assets/*`・`/demo/assets/*` には1年の `immutable` を付けている（`site/_headers`）。`site/404.html` も作成する。これが無いと、Pages は存在しないパスすべてに Storybook のトップを返す。どちらも `scripts/build-site.mjs` が作成する。
+### ヘッダーと 404 ページ
+
+`scripts/build-site.mjs` が `site/_headers` と `site/404.html` を作成する。
+
+| パス | ヘッダー | 理由 |
+|---|---|---|
+| すべて | `X-Robots-Tag: noindex` | クローズドなコミュニティのため、検索エンジンに載せない。解除するときはユーザーに確認する |
+| `/v1/*` | `Cache-Control: public, max-age=3600`・`Access-Control-Allow-Origin: *` | 修正が1時間で行き渡るようにする |
+| `/assets/*`・`/demo/assets/*` | `Cache-Control: public, max-age=31536000, immutable` | ファイル名にハッシュが入るので、1年キャッシュしてよい |
+
+- `robots.txt` で Disallow にしない。クロールされないと noindex が読まれないため
+- `404.html` を必ず作成する。無いと、Pages は存在しないパスすべてに Storybook のトップを返す
+
+### Storybook の文書からのリンク
 
 Storybook の文書（MDX）からデモなど Storybook の外へリンクするときは、`<a href="/demo/react" target="_blank">` のように**絶対パス＋ target** にする。`./` で始まる相対リンクは Storybook が処理してしまい、URL 欄だけが変わって画面が切り替わらない。
 
@@ -37,17 +50,20 @@ Storybook の文書（MDX）からデモなど Storybook の外へリンクす�
    git tag v1.1.0 && git push origin v1.1.0
    ```
 
-3. 使う側で `npm install "@seeds-alumni/ui@github:seeds-alumni/seeds-alumni-ui#v1.1.0"` のように新しいタグを指定して入れ直す（`package.json` を書き換えて `npm install` するだけでは、`package-lock.json` と `node_modules` が古い版のまま残る）。素の HTML のサイトは `/v1/` を読んでいるので、main へのマージ（Pages の再デプロイ）から最長1時間で反映される
-4. 大きい版（v2）を出すときは `/v2/` に置かれる。`/v1/` を残す場合は、v1 の最後の `site/v1/` を `public/v1/` として保持する仕組みを追加する（必要になったら）
+3. 使う側で `npm install "@seeds-alumni/ui@github:seeds-alumni/seeds-alumni-ui#v1.1.0"` のように新しいタグを指定して入れ直す（`package.json` を書き換えて `npm install` するだけでは、`package-lock.json` と `node_modules` が古い版のまま残る）
+
+素の HTML のサイトは `/v1/` を読んでいるので、タグを待たず、main へのマージ（Pages の再デプロイ）から最長1時間で反映される。`css/`・`js/` の変更は、Storybook とデモ（`/demo/`）で確認してからマージする。
+
+大きい版（v2）を出すと、CDN のファイルは `/v2/` に置かれ、`/v1/` は作成されなくなる。`/v1/` を残す場合は、v1 の最後の `site/v1/` を保持する仕組みを先に追加する（いまは無い）。
 
 ## 3. 大きい版（v2）の候補
 
-クラスの削除や意味の変更は、使っているサイトの表示を崩す（`/v1/` を読む素の HTML のサイトは、main へのマージで自動的に変わる）。そのため、v1 のあいだは**追加だけ**にする。次の変更は v2 を出すときにまとめて行う（2026-11-10、seeds-alumni/seeds-alumni-ui#12 で決めた）。
+クラスの削除や意味の変更は、使っているサイトの表示を崩す（`/v1/` を読む素の HTML のサイトは、main へのマージで自動的に変わる）。そのため、v1 のあいだは**追加だけ**にする。次の変更は v2 を出すときにまとめて行う。
 
 | 変更 | v1 のあいだの代わり |
 |---|---|
-| `main` の幅（640px）と余白をなくし、幅は `.container` / `main.wide` などのクラスだけで決める | `main.full` で解除し、中の `.container`（`.wide`・`.reading`）で幅を決める（v1.3.0） |
-| `section` 要素にカードの見た目を付けず、カードは `.card`（React は `<Card>`）だけにする | `section` 以外をカードにするときは `.card`、カードにしない区切りは `div`（v1.3.0） |
+| `main` の幅（1040px）と余白をなくし、幅は `.container` / `main.wide` などのクラスだけで決める | `main.full` で解除し、中の `.container`（`.wide`・`.reading`）で幅を決める |
+| `section` 要素にカードの見た目を付けず、カードは `.card`（React は `<Card>`）だけにする | `section` 以外をカードにするときは `.card`、カードにしない区切りは `div` |
 
 v2 にするときは、idaas で `section` を使っている箇所（`<Card>` 以外）と、totp-site・ホームページの `section`・`main` を先に洗い出す。
 

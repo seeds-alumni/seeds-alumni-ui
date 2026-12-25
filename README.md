@@ -3,31 +3,44 @@
 SEEDS同窓会のサービスで共通に使う UI です。マイポータル・会員管理システム（[seeds-alumni-idaas](https://github.com/seeds-alumni/seeds-alumni-idaas)）・SEEDS-TOTP などで、同じ見た目と同じ画面の型を使えるようにします。
 
 - **トークンと CSS**（`css/`）：色・余白・角丸などの値と、素の HTML でも使えるクラス
-- **React の骨組みの部品**（`src/` → `dist/`）：画面の枠（会員向け・管理コンソール）・カード・一覧・詳細・ダッシュボード・フォームの1項目・ダイアログ・短い知らせ
+- **React の骨組みの部品**（`src/` → `dist/`）：画面の枠（会員向け・管理コンソール）・カード・一覧・詳細・ダッシュボード・フォームの1項目・ログインの入口・ファイルのドロップ領域・ダイアログ・短い知らせ
 - **素の HTML 向けのスクリプト**（`js/theme.js`・`js/nav.js`・`js/console.js`）：ライト・ダークの切り替え、ハンバーガーメニューの開閉、管理コンソールの左のメニューとドロップダウン
 - **ルールの確認**（`bin/seeds-ui-check.mjs`）：インライン style・色の値の直接記述・存在しないクラスなどを CI で検出する
 
 保守を続けられる範囲にするため、細かい部品を多数持つデザインシステムにはせず、**画面の骨組みに絞って**います。ブランド色は深緑です。
 
-## 見本
+## 環境と URL
 
-- Storybook・デモ：`https://ui.seeds-alumni.jp/`（公開の設定は [docs/deploy.md](docs/deploy.md)）
-- ローカル：`npm run storybook`（http://localhost:6006）、`npm run dev:demo`
-
-## ドキュメント
-
-| 文書 | 内容 |
+| 公開しているもの | URL |
 |---|---|
-| [docs/usage.md](docs/usage.md) | 導入のしかた（React のアプリ・素の HTML・CDN） |
-| [docs/catalog.md](docs/catalog.md) | 原則・トークン・クラス・React の部品と画面の型・ルール、画面の組み方の決めごと（一覧・検索・フォーム・空の状態・知らせ）。**画面を作成するときは最初に読む** |
-| [docs/deploy.md](docs/deploy.md) | 公開（Cloudflare Pages）と版の出し方 |
-| [docs/dependencies.md](docs/dependencies.md) | 依存ライブラリの更新（Dependabot）の対応 |
+| Storybook（部品の見本） | https://ui.seeds-alumni.jp/ |
+| デモ（画面の型） | https://ui.seeds-alumni.jp/demo/ （素の HTML）・https://ui.seeds-alumni.jp/demo/react （React） |
+| CDN の CSS と JS | `https://ui.seeds-alumni.jp/v1/`（版は `/v1/version.txt`） |
+
+公開しているのは main だけで、開発環境はありません。PR ごとに Cloudflare Pages のプレビューが作成されます。
+
+## 読む順番
+
+目的に合わせて、1つ目の文書から読みます。すべての文書は **[docs/README.md](docs/README.md)** にあります。
+
+| 目的 | 読む文書 |
+|---|---|
+| 画面を作成する | [docs/usage.md](docs/usage.md)（取り込み方）→ [docs/catalog.md](docs/catalog.md)（部品と組み方） |
+| 文言を書く | [docs/writing.md](docs/writing.md)（SEEDS同窓会のすべてのリポジトリの正） |
+| 共通 UI を変更・公開する | [docs/catalog.md](docs/catalog.md) の §1・§7 → [docs/deploy.md](docs/deploy.md) |
+
+## 現在の状態
+
+- 公開中。大きい版は 1 で、いまの版は `package.json` の `version`
+- v1 のあいだは、クラスの削除や意味の変更をせず、追加だけにします。v2 でまとめて変更する候補は [docs/deploy.md](docs/deploy.md) の 3 章
+- 使っているリポジトリは [CLAUDE.md](CLAUDE.md) の「使っているところ」
 
 ## 開発
 
 ```bash
 npm install
-npm run storybook   # 見本を表示しながら修正する
+npm run storybook   # 見本を表示しながら修正する（http://localhost:6006）
+npm run dev:demo    # 画面の型のデモを表示する
 npm run check       # ルールの確認（カタログとの食い違いも）
 npm run typecheck
 npm run build       # dist/ を書き出す（Git に入れる）
