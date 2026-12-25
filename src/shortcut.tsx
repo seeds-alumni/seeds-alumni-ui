@@ -1,5 +1,5 @@
 /**
- * キーボードのショートカットの表示（docs/catalog.md §3.2 の .kbd、1.14.0）。
+ * キーボードのショートカットの表示（docs/catalog.md §3.2 の .kbd）。
  * 表示は OS に合わせる：Mac・iPhone・iPad は「⌘K」、それ以外は「Ctrl K」。押したときの判定は metaKey と ctrlKey の両方を受ける（<ConsoleShell> の ⌘K と同じ）。
  * 素の HTML は <kbd class="kbd" data-shortcut="K">Ctrl K</kbd> と書くと、js/console.js が Mac では「⌘K」に書き換える
  */

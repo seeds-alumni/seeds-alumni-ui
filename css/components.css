@@ -194,12 +194,12 @@ label.check > input, label.radio > input { margin-top: calc((var(--line-height) 
   .form.aligned > :is(label.check, label.radio, .form-actions, .message-box) { margin-left: calc(var(--label-width) + var(--space-2xl)); }
 }
 
-/* ファイルを選択するボタン（label.button の中に .visually-hidden の input type=file。キーボードで選択したときは枠を表示する）。1.8.0 */
+/* ファイルを選択するボタン（label.button の中に .visually-hidden の input type=file。キーボードで選択したときは枠を表示する） */
 .file-button { cursor: pointer; }
 .file-button:focus-within { box-shadow: var(--focus-ring); }
 .file-button:has(input:disabled) { cursor: not-allowed; opacity: 0.6; }
 
-/* ファイルのドロップ領域（React は <FileDrop>。1.8.0）：点線の枠・コラムの地・丸いアイコン・「〇〇をここにドラッグ＆ドロップ」と「ファイルを選択」。
+/* ファイルのドロップ領域（React は <FileDrop>）：点線の枠・コラムの地・丸いアイコン・「〇〇をここにドラッグ＆ドロップ」と「ファイルを選択」。
    .is-over：受け付けるファイルを重ねている（ブランド色の枠と淡い地）、.is-invalid：種類が合わない・いまは受け付けない（注意の色）、
    .is-selected：1つ選択した後（実線の枠と淡い緑）、.compact：低い形。指で操作する端末では点線とアイコンをやめる */
 .file-drop-wrap { font-weight: normal; color: var(--color-text); }

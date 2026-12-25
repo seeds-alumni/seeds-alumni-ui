@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import type { AppSwitcherItem } from './AppSwitcher';
 /**
- * 管理画面のサービスの切り替え（<ConsoleShell apps>・<AppSwitcher>）に並べる、SEEDS同窓会のサービスの一覧（docs/catalog.md §3.11、1.13.0）。
- * 並べるサービス・名前・順番・行き先・表示する相手は、すべての管理画面でここの1か所にそろえる（それまでは各アプリに同じ内容を複製していた）。
+ * 管理画面のサービスの切り替え（<ConsoleShell apps>・<AppSwitcher>）に並べる、SEEDS同窓会のサービスの一覧（docs/catalog.md §3.11）。
+ * 並べるサービス・名前・順番・行き先・表示する相手は、すべての管理画面でここの1か所にそろえる（各アプリに一覧を複製しない）。
  * - 表示するのは利用の権限があるサービスだけ（SEEDS-ID の Member API の apps と seeds_id_admin で判定する）。いま開いているサービスは常に含める
  * - 表示するサービスが1つ（いまのサービスだけ）なら、切り替えそのものを表示しない（空の配列を返す）
  * - 行き先は本番のホスト名で開いていれば本番、それ以外（開発環境・ローカル）は開発環境の URL

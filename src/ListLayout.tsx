@@ -12,7 +12,7 @@ export type ListLayoutProps = {
   onSearch?: () => void;
   /** 件数などの補足（表の左上） */
   summary?: ReactNode;
-  /** 表の右上の小さい操作（「CSV で保存」など） */
+  /** 表の右上の小さい操作（「CSV をダウンロード」など） */
   tools?: ReactNode;
   /** エラーなど、表の上に表示するもの */
   notice?: ReactNode;

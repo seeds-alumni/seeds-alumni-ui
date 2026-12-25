@@ -1,8 +1,8 @@
 // 公開するサイト（Cloudflare Pages）を site/ に作成する。docs/deploy.md
 //   /            Storybook
-//   /demo/       デモ（index.html・site.html は素の HTML、react.html は React。Pages は .html を除いた URL（/demo/react）に転送する）
+//   /demo/       デモ（index.html・site.html・console.html は素の HTML、react.html は React。Pages は .html を除いた URL（/demo/react）に転送する）
 //   /404.html    見つからないページ（これが無いと、存在しないパスすべてに Storybook が返る）
-//   /v<大きい版>/ CDN として配る CSS と JS（seeds.css は1ファイルにまとめたもの、css/ は分けたもの、theme.js、nav.js）
+//   /v<大きい版>/ CDN として配る CSS と JS（seeds.css は1ファイルにまとめたもの、css/ は分けたもの、theme.js、nav.js、console.js、version.txt は版）
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 
@@ -32,12 +32,12 @@ cpSync(`${root}js/console.js`, `${out}/console.js`);
 writeFileSync(`${out}/version.txt`, `${pkg.version}\n`);
 
 // ヘッダー（Cloudflare Pages の _headers）
-//   - 検索エンジンには載せない（クローズドなコミュニティのため。2026-11-12 のユーザーの指定。解除するときはユーザーに確認する）。
+//   - 検索エンジンには載せない（クローズドなコミュニティのため。解除するときはユーザーに確認する）。
 //     robots.txt で Disallow にはしない（クロールされないと noindex が読まれず、載ったものが消えないため）
 // キャッシュ
 //   - CDN の CSS・JS は1時間（同じ大きい版の中で修正したときに、1時間で行き渡る）
 //   - ファイル名にハッシュが入るもの（/assets/・/demo/assets/）は中身が変わると名前も変わるので、1年・immutable。
-//     Pages の既定（max-age=0, must-revalidate）だと、開くたびに 20 個以上のファイルを再度問い合わせていた
+//     Pages の既定（max-age=0, must-revalidate）だと、開くたびに 20 個以上のファイルを再度問い合わせる
 writeFileSync(
   `${root}site/_headers`,
   [
@@ -55,7 +55,7 @@ writeFileSync(
 );
 
 // 404 ページ。これが無いと Pages は「1ページのアプリ」とみなし、存在しないパスすべてに Storybook のトップ（約 2MB）を返す。
-// 古いリンクや打ち間違いで Storybook が丸ごと読み込まれ、Storybook の中でさらに Storybook が開くこともあった（2026-11-10）
+// 古いリンクや打ち間違いで Storybook が丸ごと読み込まれ、Storybook の中でさらに Storybook が開くこともある
 writeFileSync(
   `${root}site/404.html`,
   `<!doctype html>
