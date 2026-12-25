@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
-import { AccountMenu, AppHeader, AppSwitcher, Badge, Card, CollectionLayout, Field, FileDrop, LoginPanel, PageHeader, Pager, Tabs, Tiles, serviceApps, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
+import { AccountMenu, AppHeader, AppSwitcher, Badge, Card, CollectionLayout, Field, FileDrop, LoginPanel, PageHeader, Pager, ShortcutKey, Tabs, Tiles, serviceApps, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
 import { DEMO_APPS } from '../demo/console';
 import { SITE_NAV } from './SitePage';
 
@@ -91,6 +91,17 @@ export const サービスの切り替え_アイコンなし: StoryObj<typeof App
   name: 'サービスの切り替え（アイコンなし）',
   render: (args) => <AppSwitcher {...args} />,
   args: { apps: DEMO_APPS.map(({ icon: _icon, ...a }) => a) },
+};
+
+/** 全体の検索の欄の右端のキーの案内。Mac では「⌘K」、それ以外では「Ctrl K」 */
+export const キーの案内: StoryObj<typeof ShortcutKey> = {
+  render: (args) => (
+    <span className="search-field">
+      <input type="search" aria-label="会員を検索" placeholder="会員番号・氏名" />
+      <ShortcutKey {...args} />
+    </span>
+  ),
+  args: { k: 'K' },
 };
 
 export const メニューつきのヘッダー: StoryObj<typeof AppHeader> = {

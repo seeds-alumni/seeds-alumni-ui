@@ -49,6 +49,10 @@
       window.addEventListener('resize', () => { if (isOpen() && !button.offsetParent) set(false, false); });
       window.addEventListener('pageshow', (e) => { if (e.persisted && isOpen()) set(false, false); });
     }
+    // ショートカットの案内（kbd.kbd[data-shortcut]）を OS に合わせる：Mac・iPhone・iPad は「⌘K」、それ以外は「Ctrl K」（React の shortcutLabel() と同じ）
+    const ua = navigator.userAgentData?.platform || navigator.platform || navigator.userAgent;
+    const apple = /Mac|iPhone|iPad|iPod/i.test(ua);
+    for (const k of document.querySelectorAll('kbd.kbd[data-shortcut]')) k.textContent = apple ? `⌘${k.dataset.shortcut}` : `Ctrl ${k.dataset.shortcut}`;
     document.addEventListener('keydown', (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         const input = document.querySelector('.console-search input');

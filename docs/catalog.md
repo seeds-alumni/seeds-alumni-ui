@@ -250,7 +250,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.has-caret` | 押すとメニューが開くボタンの右の山形（`details[open]` の中では上向き）。`<summary class="button ghost has-caret">` |
 | `.button svg` | ボタンの文字の左のアイコン（20px、小さいボタンは 16px）。アイコンは飾りなので `aria-hidden="true"`、意味は文字で伝える。アイコンの出どころと複製のしかたは §3.12 |
 | `.icon-button` | アイコンだけの丸いボタン（ヘルプ・お知らせ）。**必ず `aria-label`**（「ヘルプ」）。`.has-dot` は右上に未読の赤い点（`aria-label` にも「（未読あり）」と書く）。ライト・ダークの切り替え（`.theme-toggle`）と同じ大きさ |
-| `.kbd` | キーの案内（`<kbd class="kbd">Ctrl K</kbd>`）。`.search-field` の右端に置ける |
+| `.kbd` | キーの案内。`.search-field` の右端に置ける。**表示は OS に合わせる**（1.14.0。Mac・iPhone・iPad は「⌘K」、それ以外は「Ctrl K」）：React は `<ShortcutKey k="K" />`（文字だけは `shortcutLabel("K")`）、素の HTML は `<kbd class="kbd" data-shortcut="K">Ctrl K</kbd>`（`js/console.js` が書き換える）。「Ctrl K」「⌘K」を直書きしない |
 | `.choice` | 選択肢の大きなカード（右端に緑の →。マウスを載せると淡い緑の地になり、→ が少し右へ動く）。行き先を選択させるリンク（ログイン方法、旧ログインでの引き継ぎ）。`.stack` の中に縦に並べる。ログインの入口は `.choice` を並べず `<LoginPanel>`（§4.1） |
 
 ```tsx
@@ -503,7 +503,7 @@ React は `<ConsoleShell>`（§4・§4.6）を使い、クラスを直接は書�
 |---|---|
 | `.console` | 枠の一番外側（ヘッダー・左のメニュー・本文の格子）。`body` の直下に置く |
 | `.console-header` / `.console-header-inner` | 上に固定するヘッダー（白い地、下に区切り線）。中は左から `.nav-toggle`（980px 以下だけ出る）・`.app-switcher`・`.brand`・`.tag.brand`（「管理コンソール」）・`.env-badge`・`.console-search`・`.header-actions` |
-| `.console-search` | ヘッダーの中央の全体の検索（`div.console-search[role=search] > .search-field`）。⌘K / Ctrl+K で入力欄に移る（右端に `.kbd` で案内）。640px 以下では隠す |
+| `.console-search` | ヘッダーの中央の全体の検索（`div.console-search[role=search] > .search-field`）。⌘K / Ctrl+K で入力欄に移る（右端に `<ShortcutKey k="K" />` で案内。全体の検索を置く管理画面はすべて付ける）。640px 以下では隠す |
 | `.console-sidebar` / `.console-sidebar.open` | 左のメニュー（`nav.console-sidebar[aria-label="メニュー"]`。白い地、右に区切り線、本文と別にスクロール）。980px 以下では隠し、`.nav-toggle` で `.open` を付けて引き出す |
 | `.side-nav-group` / `.side-nav-label` | メニューのまとまり（`div.side-nav-group > p.side-nav-label + ul > li > a`）。項目は `a` の中に `svg`（20px のアイコン）と文字、右に件数の `.count`。いまの画面は `aria-current="page"` |
 | `.console-scrim` | 左のメニューを引き出したときの後ろの幕（押すと閉じる）。`hidden` で隠しておく |
@@ -592,6 +592,7 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 | `<AppShell title href wide? narrow? envLabel? actions? tabs?>` | ヘッダー＋`main`＋`<DialogHost>` | 画面の一番外側。会員向けは幅 1040px（`narrow` で 640px）、`wide` で管理画面の 1200px。`tabs` で上にタブ。`actions` には `<AccountMenu>` |
 | `<AccountMenu name memberNumber? role?>` | `details.dropdown.account` | ヘッダーの右のログイン中の人（§3.0）。上の段に「氏名（会員番号）」、下の段に `role`。中身（`children`）はメニューの項目（`a`・`button`・`hr`）。`<AppShell>`・`<ConsoleShell>` のどちらでも同じ形。`accountLabel(name, memberNumber)` で「氏名（会員番号）」の文字だけを作成できる |
 | `<ConsoleShell title href nav label? envLabel? mark? logoSrc? apps? search? actions? navFooter?>` | `.console`（ヘッダー＋左のメニュー＋`main.console-main`）＋`<DialogHost>`・`<ToastHost>` | 管理コンソールの一番外側（§3.11）。`apps` を渡すとロゴの左に `<AppSwitcher>` を置く。`nav` は `{ label?, items: { label, href, icon?, current?, count? }[] }[]`（まとまりの配列）。`search` はヘッダーの中央の `.search-field`、`actions` はヘッダーの右（`.icon-button`・ログイン中の人の `<AccountMenu>`） |
+| `<ShortcutKey k>` | `kbd.kbd` | キーの案内（§3.2 の `.kbd`、1.14.0）。表示は OS に合わせる（Mac は「⌘K」、それ以外は「Ctrl K」）。`shortcutLabel(key)` は文字だけ、`isApplePlatform()` は判定だけ |
 | `<AppSwitcher apps label?>` | `details.dropdown.app-switcher` | 管理画面のサービスの切り替え（§3.11、1.11.0）。`apps` は `{ label, href, icon?, mark?, current? }[]`。`<ConsoleShell apps>` が置くので、直接使うのは `<ConsoleShell>` を使わない管理画面だけ |
 | `serviceApps(current, access, icons, hostname?)` | （`<AppSwitcher>`・`<ConsoleShell apps>` に渡す配列） | サービスの切り替えに並べる一覧（§3.11、1.13.0）。並べるサービス・名前・順番・行き先・表示する相手は共通 UI の `SERVICE_APPS` の1か所。`access` は SEEDS-ID の Member API の `{ apps, seedsIdAdmin }`、`icons` は各アプリが Lucide から複製したアイコン（`Record<ServiceKey, ReactNode>`。サービスが増えると型の確認でアイコンの不足がわかる）。表示するサービスが1つなら空の配列 |
 | `<PageHeader breadcrumb? title count? description? actions?>` | `.headline` | 管理コンソールの各画面の一番上（パンくず → 題名＋件数・説明、右に画面全体の操作） |
@@ -709,7 +710,7 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
       { label: '申請審査', href: '#/applications', icon: <InboxIcon />, count: 3 },
     ] },
   ]}
-  search={<span className="search-field"><input type="search" aria-label="設定・会員を検索" placeholder="設定・会員を検索" /><kbd className="kbd">Ctrl K</kbd></span>}
+  search={<span className="search-field"><input type="search" aria-label="設定・会員を検索" placeholder="設定・会員を検索" /><ShortcutKey k="K" /></span>}
   actions={<AccountMenu name="管理 太郎" memberNumber={15100} role="管理者"><a href="/">マイポータル</a><hr /><button type="button" onClick={logout}>ログアウト</button></AccountMenu>}
 >
   <PageHeader breadcrumb={[{ label: '会員管理', href: '#/members' }, { label: '会員' }]} title="会員" count={total}

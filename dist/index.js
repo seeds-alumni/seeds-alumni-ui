@@ -3,6 +3,7 @@ export { AppShell } from './AppShell';
 export { AppHeader } from './AppHeader';
 export { AccountMenu, accountLabel } from './AccountMenu';
 export { AppSwitcher } from './AppSwitcher';
+export { ShortcutKey, shortcutLabel, isApplePlatform } from './shortcut';
 export { serviceApps, isProductionHost, SERVICE_APPS } from './serviceApps';
 export { ConsoleShell } from './ConsoleShell';
 export { PageHeader } from './PageHeader';

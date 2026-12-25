@@ -10,6 +10,7 @@ import {
   ConsoleShell,
   Field,
   PageHeader,
+  ShortcutKey,
   Tiles,
   confirmDialog,
   inputDialog,
@@ -88,7 +89,6 @@ export const DEMO_APPS: AppSwitcherItem[] = [
   { label: 'ホームページ', href: '#console', icon: icons.house },
 ];
 
-const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 
 /** 管理コンソールの枠。route は #console/ 以降 */
 export function ConsoleFrame({ route, envLabel, children }: { route: string; envLabel?: string | null; children: ReactNode }) {
@@ -103,7 +103,7 @@ export function ConsoleFrame({ route, envLabel, children }: { route: string; env
       search={
         <span className="search-field">
           <input type="search" aria-label="設定・会員を検索" placeholder="設定・会員を検索" />
-          <kbd className="kbd">{isMac ? '⌘K' : 'Ctrl K'}</kbd>
+          <ShortcutKey k="K" />
         </span>
       }
       actions={
