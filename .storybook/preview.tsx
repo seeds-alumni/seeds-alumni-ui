@@ -5,22 +5,22 @@ import { addons } from 'storybook/preview-api';
 import { DialogHost, ToastHost, useDropdownDismiss } from '../src';
 import { applyUiVersion } from '../stories/uiVersion';
 
-/** 版の切り替えは、見本のない文書のページ（トークンなど）にも反映するため、decorator ではなく通知で受け取る */
+/** バージョンの切り替えは、見本のない文書のページ（トークンなど）にも反映するため、decorator ではなく通知で受け取る */
 for (const event of [SET_GLOBALS, GLOBALS_UPDATED]) {
   addons.getChannel().on(event, ({ globals }: { globals: Record<string, unknown> }) => applyUiVersion(globals.ui));
 }
 
-/** ツールバーの「版」で共通 UI の v2・v1、「表示」でライト・ダーク（<html data-theme>）を切り替える */
+/** ツールバーの「バージョン」で共通 UI の v2・v1、「表示」でライト・ダーク（<html data-theme>）を切り替える */
 const preview: Preview = {
   globalTypes: {
     ui: {
-      description: '共通 UI の版',
+      description: '共通 UI のバージョン',
       toolbar: {
-        title: '版',
+        title: 'バージョン',
         icon: 'versions',
         items: [
-          { value: 'v2', title: 'v2（最新）' },
-          { value: 'v1', title: 'v1（1.14.0）' },
+          { value: 'v2', title: 'バージョン：v2（最新）' },
+          { value: 'v1', title: 'バージョン：v1（1.14.0）' },
         ],
         dynamicTitle: true,
       },

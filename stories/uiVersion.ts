@@ -2,7 +2,7 @@ import { useSyncExternalStore } from 'react';
 import v1Css from '../cdn/v1/css/index.css?inline';
 import v2Css from '../css/index.css?inline';
 
-/** 見本に当てる共通 UI の版。v1 は 1.14.0 の写し（cdn/v1/） */
+/** 見本に当てる共通 UI のバージョン。v1 は 1.14.0 の写し（cdn/v1/） */
 export type UiVersion = 'v1' | 'v2';
 
 /** v2 で <LoginPanel> に追加した「または」は v1 にないので、余白（以前の .mt-md）だけを残して隠す */
@@ -13,7 +13,7 @@ const style = document.head.appendChild(document.createElement('style'));
 let current: UiVersion = 'v2';
 style.textContent = CSS[current];
 
-/** 見本の CSS を差し替える。部品のマークアップは、どちらの版でも最新のもの（v1 からの部品の変更は追加だけ） */
+/** 見本の CSS を差し替える。部品のマークアップは、どちらのバージョンでも最新のもの（v1 からの部品の変更は追加だけ） */
 export function applyUiVersion(value: unknown) {
   const next: UiVersion = value === 'v1' ? 'v1' : 'v2';
   if (next === current) return;
