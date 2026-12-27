@@ -1,7 +1,7 @@
 /*
  * 管理コンソールの枠とドロップダウン（ヘッダーのログイン中の人 .account を含む）の動作（素の HTML 向け）。@seeds-alumni/ui。React では <ConsoleShell>・<AppShell> が同じことをする
  *
- * 使い方：<script src="https://ui.seeds-alumni.jp/v1/console.js" defer></script>（マークアップは demo/console.html）
+ * 使い方：<script src="https://ui.seeds-alumni.jp/v2/console.js" defer></script>（マークアップは demo/console.html）
  *   - 左のメニュー：.console-header の <button class="nav-toggle" aria-controls="（.console-sidebar の id）"> を押すと、
  *     狭い画面（980px 以下）で .console-sidebar に .open を付けて引き出す。Esc・幕（.console-scrim）・メニューの中のリンクで閉じる
  *   - 全体の検索：⌘K / Ctrl+K で .console-search の入力欄へ移る

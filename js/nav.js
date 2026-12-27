@@ -1,7 +1,7 @@
 /*
  * ハンバーガーメニューの開閉（素の HTML 向け）。@seeds-alumni/ui
  *
- * 使い方：<script src="https://ui.seeds-alumni.jp/v1/nav.js" defer></script>
+ * 使い方：<script src="https://ui.seeds-alumni.jp/v2/nav.js" defer></script>
  *   - <button class="nav-toggle" aria-controls="（.nav-screen の id）" aria-expanded="false"> を押すと、.nav-screen の hidden を解除する
  *   - <button class="nav-screen-expand" aria-controls="（下のページの ul の id）" aria-expanded="…"> を押すと、下のページを開閉する
  * 開いているあいだは：html に .nav-open（後ろのページをスクロールさせない）、ヘッダーとメニュー以外を inert にする。

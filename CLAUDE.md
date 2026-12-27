@@ -55,9 +55,9 @@ SEEDS同窓会の共通 UI（トークン・CSS・React の骨組みの部品・
 - 色の値は `css/tokens.css` にだけ書く。インライン style は書かない（Storybook の見本も同じ）。`npm run check` が確認する
 - クラス・トークン・部品を追加したら `docs/catalog.md` に記載し、`stories/` に見本を追加する
 - `dist/` は Git に入れる（Git の依存として、ビルドせずに使えるように）。`src/` を変更したら `npm run build` して一緒にコミットする。CI が食い違いを検出する
-- 版は `package.json` の `version` とタグ（`v1.2.3`）。クラスの削除・意味の変更は大きい版（v2）にして `/v2/` に置く（`docs/deploy.md`）
-- **CDN（`/v1/`）は、タグを待たず、main へのマージから最長1時間で SEEDS-TOTP・ホームページなどに反映される**。`css/`・`js/` の変更は、Storybook と素の HTML のデモ（`/demo/`）で確認してからマージする
-- 公開先は Cloudflare Pages（Storybook・デモ・`/v1/` の CDN）。`npm run build:site` で `site/` に作成する
+- 版は `package.json` の `version` とタグ（`v1.2.3`）。クラスの削除・意味の変更は大きい版を上げて `/v<大きい版>/` に置く。`/v1/` は `cdn/v1/`（1.14.0 の写し）で固定し、修正しない（`docs/deploy.md`）
+- **CDN（`/v2/`）は、タグを待たず、main へのマージから最長1時間で SEEDS-TOTP・ホームページなどに反映される**。`css/`・`js/` の変更は、Storybook と素の HTML のデモ（`/demo/`）で確認してからマージする
+- 公開先は Cloudflare Pages（Storybook・デモ・CDN）。`npm run build:site` で `site/` に作成する
 - 依存の更新（Dependabot）の対応は `docs/dependencies.md`。依存の更新だけなら版を上げない
 
 ## コマンド
@@ -75,7 +75,7 @@ npm run build       # src/ を変更したら dist/ を作り直して一緒に�
 | 取り込み方 | リポジトリ | 版を上げたとき |
 |---|---|---|
 | React（`github:seeds-alumni/seeds-alumni-ui#vX.Y.Z` のタグを指定） | seeds-alumni-idaas・seeds-alumni-event-manager・seeds-alumni-accounting・seeds-alumni-notes・seeds-alumni-mailer。新しいリポジトリのひな形の seeds-alumni-template | 各リポジトリの指定を変更する PR を出す |
-| 素の HTML（CDN の `https://ui.seeds-alumni.jp/v1/` を読み込む） | seeds-alumni-totp-site・seeds-alumni-homepage・seeds-alumni-status | 読み込みの変更は不要。CI の `seeds-ui-check` の版は、各リポジトリの指定を上げる |
+| 素の HTML（CDN の `https://ui.seeds-alumni.jp/v2/` を読み込む。`/v1/` のままのサイトは 1.14.0 の見た目で固定） | seeds-alumni-totp-site・seeds-alumni-homepage・seeds-alumni-status | 読み込みの変更は不要。CI の `seeds-ui-check` の版は、各リポジトリの指定を上げる |
 
 - seeds-alumni-desktop-app（SEEDS-DESK。dev のみで動かしている）は共通 UI を使わない。文言だけ `docs/writing.md` に従う
 - 素の HTML のサイトだけの見た目は、各リポジトリの CSS に置く：SEEDS-TOTP は `design/totp.css`、ホームページは `theme/site.css`、SEEDS-STATUS は `design/status.css`

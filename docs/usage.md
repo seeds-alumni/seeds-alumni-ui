@@ -13,9 +13,9 @@
 | 使う側 | 取り込み方 | 変更が反映される時期 |
 |---|---|---|
 | React のアプリ | GitHub の**タグ（版）を指定**して npm で取り込む | 使う側で版を上げたとき |
-| 素の HTML のサイト | CDN の `/v1/` を読み込む | 共通 UI の main へのマージから最長1時間 |
+| 素の HTML のサイト | CDN の `/v2/` を読み込む | 共通 UI の main へのマージから最長1時間 |
 
-以下の例の `vX.Y.Z` は、使う版のタグに置き換えます。最新の版は、このリポジトリの `package.json` の `version` か `https://ui.seeds-alumni.jp/v1/version.txt` で確認できます。
+以下の例の `vX.Y.Z` は、使う版のタグに置き換えます。最新の版は、このリポジトリの `package.json` の `version` か `https://ui.seeds-alumni.jp/v2/version.txt` で確認できます。
 
 ### React のアプリ（seeds-alumni-idaas など。Vite）
 
@@ -56,13 +56,13 @@
 
 ```html
 <meta name="color-scheme" content="light dark" />
-<script src="https://ui.seeds-alumni.jp/v1/theme.js"></script>
-<link rel="stylesheet" href="https://ui.seeds-alumni.jp/v1/seeds.css" />
+<script src="https://ui.seeds-alumni.jp/v2/theme.js"></script>
+<link rel="stylesheet" href="https://ui.seeds-alumni.jp/v2/seeds.css" />
 ```
 
-- `/v1/` は大きい版が 1 のあいだの最新です。同じ大きい版の中では、クラスの削除や意味の変更をしません。版を固定する場合は、`npm pack` などで取り出した `css/` をサイトに置いてもかまいません
+- `/v2/` は大きい版が 2 のあいだの最新です。`/v1/` は 1.14.0 の見た目のまま残してあり、更新しません。同じ大きい版の中では、クラスの削除や意味の変更をしません。版を固定する場合は、`npm pack` などで取り出した `css/` をサイトに置いてもかまいません
 - ヘッダーは次のマークアップをそのまま使います（React の `<AppHeader>` と同じ）。表示の切り替えは `theme.js` が `button.theme-toggle` に付けます
-- ログイン中の人（`details.dropdown.account`）は、React の `<AccountMenu>` と同じ形にします（`docs/catalog.md` §3.0）。メニューの外を押すか Esc で閉じる動作は `console.js` が付けます（`<script src="https://ui.seeds-alumni.jp/v1/console.js" defer></script>`）
+- ログイン中の人（`details.dropdown.account`）は、React の `<AccountMenu>` と同じ形にします（`docs/catalog.md` §3.0）。メニューの外を押すか Esc で閉じる動作は `console.js` が付けます（`<script src="https://ui.seeds-alumni.jp/v2/console.js" defer></script>`）
 - 1つのことだけをするページ（ログイン・申請のフォーム）は `<main class="narrow">`（640px）、会員向けのふつうのページは `<main>`（1040px）にします
 
 ```html
@@ -97,7 +97,7 @@
 広い画面ではヘッダーにメニューを横に並べ（`.header-nav`）、980px 以下では右端の3本線のボタンでヘッダーの下にメニューを画面いっぱいに開きます（クラスは `docs/catalog.md` §3.4）。React では `<AppHeader nav={…} navFooter={…}>` が同じものを作成します。`<head>` に `nav.js` を追加します（`defer` を付ける）。
 
 ```html
-<script src="https://ui.seeds-alumni.jp/v1/nav.js" defer></script>
+<script src="https://ui.seeds-alumni.jp/v2/nav.js" defer></script>
 ```
 
 ```html
@@ -220,7 +220,7 @@ React では `<ConsoleShell>` が枠を作成します（`docs/catalog.md` §3.1
 - ドロップダウンの外を押すか Esc で閉じる動作
 
 ```html
-<script src="https://ui.seeds-alumni.jp/v1/console.js" defer></script>
+<script src="https://ui.seeds-alumni.jp/v2/console.js" defer></script>
 ```
 
 ```html

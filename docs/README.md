@@ -38,7 +38,7 @@
 |---|---|
 | クラス・トークン・React の部品を追加・変更する | [catalog.md §7](catalog.md#7-変更の手順) |
 | 共通にするもの・しないものを判断する | [catalog.md §1](catalog.md#1-原則) |
-| クラスを削除する・意味を変更する | [deploy.md §3](deploy.md#3-大きい版v2の候補) |
+| クラスを削除する・意味を変更する | [deploy.md §3](deploy.md#3-v2-への移行と次の大きい版の候補) |
 | 用語を追加する | [writing.md §6](writing.md#6-用語の統一seeds同窓会) |
 
 ## 経緯

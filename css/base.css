@@ -3,7 +3,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--color-bg); color: var(--color-text);
-  font-family: var(--font-family); line-height: var(--line-height);
+  font-family: var(--font-family); font-weight: var(--font-weight-normal); line-height: var(--line-height);
   -webkit-font-smoothing: antialiased;
 }
 main { max-width: var(--layout-member); margin: 0 auto; padding: var(--space-2xl) var(--space-lg) var(--space-4xl); }
@@ -13,10 +13,10 @@ h2 { font-size: var(--font-size-lg); margin: 0 0 var(--space-md); }
 h3 { font-size: var(--font-size-base); margin: var(--space-xl) 0 var(--space-sm); }
 p { margin: 0 0 var(--space-md); }
 :is(h1, h2, h3):first-child { margin-top: 0; }
-/* カード（白い地を影で浮かせる） */
+/* カード（囲まずに、上の罫線と余白で区切る。値は tokens.css の --card-*） */
 section {
-  background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
-  padding: var(--space-2xl); margin-bottom: var(--space-lg);
+  background: var(--card-surface); border-top: var(--card-rule); border-radius: var(--card-radius); box-shadow: var(--card-shadow);
+  padding: var(--space-2xl) var(--card-pad-x); margin-bottom: var(--card-gap);
 }
 section > :last-child { margin-bottom: 0; }
 section > label, section > fieldset { margin-bottom: var(--space-md); }
@@ -24,6 +24,7 @@ a { color: var(--color-brand); text-underline-offset: 3px; }
 a:hover { color: var(--color-brand-hover); }
 /* フォーカス：白・ブランド色・白の二重の輪（どの地の上でも見える）。outline は Windows のハイコントラスト用に透明で残す */
 :focus-visible { outline: 2px solid transparent; outline-offset: 2px; box-shadow: var(--focus-ring); }
+strong, b { font-weight: var(--font-weight-bold); }
 strong { color: var(--color-text-strong); }
 
 dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-sm) var(--space-xl); margin: 0; }
@@ -36,9 +37,14 @@ dl + * { margin-top: var(--space-lg); }
 fieldset { border: var(--divider); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); margin: 0; display: grid; gap: var(--space-xs); }
 legend { font-weight: var(--font-weight-bold); padding: 0 var(--space-2xs); color: var(--color-text-strong); }
 input, select, textarea {
-  font: inherit; font-weight: normal; color: var(--color-text); background: var(--color-field);
+  font: inherit; font-weight: var(--font-weight-normal); color: var(--color-text); background: var(--color-field);
   border: var(--border); border-radius: var(--radius-md); padding: var(--space-sm) var(--space-md);
   min-height: var(--control-height); max-width: 100%; line-height: var(--line-height-tight); transition: border-color var(--transition), box-shadow var(--transition);
+}
+/* 選択欄：入力欄と高さをそろえ、矢印を枠から離す（公開サイトはブラウザの既定のまま） */
+html:not([data-look='site']) select:not([multiple], [size]) {
+  appearance: none; height: var(--control-height); padding-right: var(--space-3xl); text-overflow: ellipsis;
+  background-image: var(--icon-select); background-repeat: no-repeat; background-position: right var(--space-sm) center; background-size: var(--icon-size-sm);
 }
 input::placeholder, textarea::placeholder { color: var(--color-text-muted); opacity: 0.8; }
 input:hover, select:hover, textarea:hover { border-color: var(--color-brand); }
@@ -58,11 +64,11 @@ input:disabled, select:disabled, textarea:disabled { opacity: 0.5; cursor: not-a
 table { border-collapse: collapse; width: 100%; font-size: var(--font-size-sm); line-height: var(--line-height-tight); font-variant-numeric: tabular-nums; }
 th, td { text-align: left; padding: var(--space-md); border-bottom: var(--divider); vertical-align: top; }
 th { color: var(--color-text-muted); font-weight: var(--font-weight-bold); white-space: nowrap; font-size: var(--font-size-xs); padding-top: var(--space-sm); padding-bottom: var(--space-sm); vertical-align: middle; }
-thead th { background: var(--color-column); }
+html:not([data-look='site']) thead th { border-bottom-color: var(--color-border); }
 tbody tr:last-child td { border-bottom: none; }
 
 /* 狭い画面（スマートフォン。ブレークポイントは 640px。media query では var() を使えないので値を直接書く） */
 @media (max-width: 640px) {
   main { padding: var(--space-lg) var(--space-md) var(--space-3xl); }
-  section { padding: var(--space-2xl) var(--space-lg); }
+  section { padding: var(--space-2xl) min(var(--card-pad-x), var(--space-lg)); }
 }

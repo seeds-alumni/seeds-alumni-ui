@@ -1,15 +1,16 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { useEffect, useId, useRef, useState } from 'react';
+import { AppSwitcher } from './AppSwitcher';
 import { EnvBadge } from './EnvBadge';
 import { Brand, NavToggle } from './header';
 import { ThemeToggle } from './ThemeToggle';
 /** 画面上部に固定するヘッダー（.app-header）。素の HTML で同じものを作成するときは docs/usage.md のマークアップを使う */
-export function AppHeader({ title, href, wide, envLabel, mark = 'S', logoSrc, nav, navFooter, children }) {
+export function AppHeader({ title, href, label, apps, wide, envLabel, mark = 'S', logoSrc, nav, navFooter, children }) {
     const [open, setOpen] = useState(false);
     const screenId = useId();
     const toggleRef = useRef(null);
     const hasNav = !!nav?.length;
-    return (_jsxs(_Fragment, { children: [_jsx("header", { className: wide ? 'app-header wide' : 'app-header', children: _jsxs("div", { className: "app-header-inner", children: [_jsx(Brand, { title: title, href: href, mark: mark, logoSrc: logoSrc }), _jsx(EnvBadge, { label: envLabel }), hasNav && _jsx(HeaderNav, { items: nav }), _jsxs("div", { className: "header-actions", children: [children, _jsx(ThemeToggle, {}), hasNav && _jsx(NavToggle, { buttonRef: toggleRef, controls: screenId, open: open, onToggle: () => setOpen(!open) })] })] }) }), hasNav && _jsx(NavScreen, { id: screenId, items: nav, footer: navFooter, open: open, onClose: (focusBack) => {
+    return (_jsxs(_Fragment, { children: [_jsx("header", { className: wide ? 'app-header wide' : 'app-header', children: _jsxs("div", { className: "app-header-inner", children: [apps && apps.length > 0 && _jsx(AppSwitcher, { apps: apps }), _jsx(Brand, { title: title, href: href, mark: mark, logoSrc: logoSrc }), label != null && _jsx("span", { className: "tag brand", children: label }), _jsx(EnvBadge, { label: envLabel }), hasNav && _jsx(HeaderNav, { items: nav }), _jsxs("div", { className: "header-actions", children: [children, _jsx(ThemeToggle, {}), hasNav && _jsx(NavToggle, { buttonRef: toggleRef, controls: screenId, open: open, onToggle: () => setOpen(!open) })] })] }) }), hasNav && _jsx(NavScreen, { id: screenId, items: nav, footer: navFooter, open: open, onClose: (focusBack) => {
                     setOpen(false);
                     if (focusBack)
                         toggleRef.current?.focus();
