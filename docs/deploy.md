@@ -6,7 +6,7 @@ Storybook・デモ・CDN の CSS と JS を、Cloudflare Pages の1つのプロ�
 
 | パス | 中身 |
 |---|---|
-| `/` | Storybook（部品ごとの見本、カタログ） |
+| `/` | Storybook（部品ごとの見本、カタログ）。上部の「版」で v2 と v1（`cdn/v1/`）の見た目を切り替える。URL に `globals=ui:v1` を付けると、v1 で開く |
 | `/demo/` | 素の HTML のデモ。`/demo/site` は公開サイト（ホームページ、`data-look="site"`）の見本、`/demo/console` は管理コンソールの見本 |
 | `/demo/react` | 画面の型のデモ（React）。Pages は `.html` を除いた URL に転送する |
 | `/v2/seeds.css`・`/v2/theme.js`・`/v2/nav.js`・`/v2/console.js` | CDN として配布する CSS と JS（`/v2/css/*.css` はファイルごとに分けたもの、`/v2/version.txt` は版） |
@@ -57,7 +57,7 @@ Storybook の文書（MDX）からデモなど Storybook の外へリンクす�
 
 素の HTML のサイトのうち `/v2/` を読むものは、タグを待たず、main へのマージ（Pages の再デプロイ）から最長1時間で反映される。`css/`・`js/` の変更は、Storybook とデモ（`/demo/`）で確認してからマージする。
 
-大きい版を上げると、CDN のファイルは `/v<大きい版>/` に置かれる。前の大きい版は、最後の `css/` と `js/` を `cdn/v<大きい版>/` に複製しておくと、`npm run build:site` がそのまま残す（`cdn/v1/` は 1.14.0 の写し）。使うサイトがすべて移ったら、`cdn/v1/` を削除する。
+大きい版を上げると、CDN のファイルは `/v<大きい版>/` に置かれる。前の大きい版は、最後の `css/` と `js/` を `cdn/v<大きい版>/` に複製しておくと、`npm run build:site` がそのまま残す（`cdn/v1/` は 1.14.0 の写し）。使うサイトがすべて移ったら、`cdn/v1/` と Storybook の「版」の切り替え（`stories/uiVersion.ts`）を削除する。
 
 ## 3. v2 への移行と、次の大きい版の候補
 
