@@ -1,6 +1,6 @@
 {
   "name": "@seeds-alumni/ui",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "SEEDS同窓会の共通 UI（デザイントークン・CSS・React の骨組みの部品・素の HTML 用のスクリプト）",
   "type": "module",
   "license": "MIT",
@@ -17,9 +17,10 @@
   },
   "types": "./dist/index.d.ts",
   "bin": { "seeds-ui-check": "./bin/seeds-ui-check.mjs" },
-  "files": ["dist", "css", "js", "bin", "docs", "LICENSE"],
+  "files": ["dist", "css", "fonts", "js", "bin", "docs", "LICENSE"],
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:fonts": "node scripts/build-fonts.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "check": "node bin/seeds-ui-check.mjs --src src --src stories --src demo --css css --doc docs/catalog.md",
     "storybook": "storybook dev -p 6006",
@@ -31,6 +32,7 @@
     "react": ">=18"
   },
   "devDependencies": {
+    "@fontsource/ibm-plex-sans-jp": "6.0.0",
     "@storybook/addon-docs": "10.6.11",
     "@storybook/react-vite": "10.6.11",
     "@types/react": "19.3.4",

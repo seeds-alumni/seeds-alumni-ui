@@ -54,4 +54,5 @@ npm run build:site  # 公開するサイトを site/ に作成する
 [MIT License](LICENSE)（© 2026 大阪大学SEEDSプログラム同窓会）。
 
 - ロゴなど同窓会の商標・ブランドの素材は、このライセンスの対象外です（このリポジトリにも含めていません）
+- アプリの書体（`fonts/`）は [IBM Plex Sans JP](https://github.com/IBM/plex)（© 2017 IBM Corp.）で、ライセンスは SIL Open Font License 1.1 です。全文は `fonts/` の各フォルダの `LICENSE`
 - デモ（`demo/`）のアイコンは [Lucide](https://lucide.dev/) から複製したもので、ライセンスは ISC（一部は Feather 由来で MIT）です。全文は [demo/LICENSE-lucide.txt](demo/LICENSE-lucide.txt)。共通 UI の CSS・JS・React の部品はアイコンを含みません
