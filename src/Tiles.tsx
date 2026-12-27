@@ -3,11 +3,11 @@ import type { ReactNode } from 'react';
 export type TileItem = {
   label: ReactNode;
   value: ReactNode;
-  /** あれば一覧へのリンクになる（右上に →） */
+  /** あれば一覧へのリンクになる */
   href?: string;
 };
 
-/** ダッシュボードの数値のカード（.tiles / .tile）。幅に合わせて折り返す */
+/** ダッシュボードの数値の一覧（.tiles / .tile）。項目名を左、数値を右にそろえて縦に並べる */
 export function Tiles({ items }: { items: TileItem[] }) {
   return (
     <div className="tiles">

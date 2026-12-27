@@ -87,22 +87,23 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 
 **値の決め方**（ブランド色は深緑）：
 
-- **地と面**：ページの地は淡い深緑、その上に白いカードを影で浮かせる。カードの中で文を載せる淡い地（コラム）は温かみのある灰色
+- **表紙と紙**：綴じた会員名簿を手本にする。ヘッダーは深緑の表紙、本文は白い紙。まとまりは囲まずに、罫線と余白で区切る
+- **目立たせるのは1か所だけ**：深緑のヘッダーと、紙の面につながる見出し札（左のメニューのいまの画面）。ほかは白い地・黒い文字・細い線で静かに保つ
 - **色の段階と意味**：深緑を淡い（01）〜濃い（10）の段階で考え、役割ごとに使う段階を決める（§2.1）。リンク・ボタンは G07、現在地（選択中のタブ）・フォーカスは G05、マウスを載せたときの地は G02
 - **コントラスト**：文字は 4.5:1 以上、入力欄の枠など画面を読み取るのに必要な線は 3:1 以上
-- **影は3段階**：カード（`--shadow-card`）→ 浮かせる要素（`--shadow-float`）→ ダイアログ（`--shadow-popup`）
-- **角丸は役割で決める**：小さい部品 4px、ボタン・入力欄 8px、カード 12px、ダイアログ 24px
+- **影は紙の上に重なるものだけ**：メニュー・候補（`--shadow-float`）とダイアログ（`--shadow-popup`）。カードには付けない（`--shadow-card` は囲みの細い線）
+- **角丸は控えめに**：小さい部品 2px、ボタン・入力欄 4px、囲み 6px、ダイアログ 8px
 - **フォーカスは二重の輪**：内側から白・ブランド色・白（どの地の上でも見える）
-- **部品の見た目**：ボタンは太字、マウスを載せると淡いブランド色の地。タブは下線で現在地を示す。状態のバッジは枠つき。注意の箱は色の枠と淡い地
+- **部品の見た目**：ボタンは太字、マウスを載せると淡いブランド色の地。タブは文字と太い下線で現在地を示す。状態のバッジは枠つき。注意の箱は色の枠と淡い地
 
 **見た目は2つ**：
 
 | 見た目 | 使うところ | 決め方 |
 |---|---|---|
-| **アプリ**（既定） | マイポータル・会員管理システム・SEEDS-TOTP などのツール | 上の決め方。淡い深緑の地に白いカードを影で浮かせる |
+| **アプリ**（既定） | マイポータル・会員管理システム・SEEDS-TOTP などのツール | 上の決め方。深緑のヘッダーと白い地。罫線と余白で区切る |
 | **公開サイト**（`<html data-look="site">`） | 同窓会のホームページ | 白い地に黒い文字と深緑の色面。カードと影は使わず、淡い灰色の帯・罫線・丸い矢印で区切る。書体は Noto Sans JP（§3.10） |
 
-トークンの名前・ブランド色・ボタン・バッジ・フォーカスの輪・ライト／ダークは2つで共通。公開サイトは地の色・書体・ヘッダーの高さだけを上書きし、公開サイト向けの部品（§3.10）を追加する。**アプリの画面で公開サイトの部品（色面・大きな写真）を使わない**（操作する画面は静かに保つ）。
+トークンの名前・ブランド色・ボタン・バッジ・フォーカスの輪・ライト／ダークは2つで共通。公開サイトは地の色・ヘッダー・書体・角丸・カードの形（`--card-*`）などの値を上書きし、公開サイト向けの部品（§3.10）を追加する。**アプリの画面で公開サイトの部品（色面・大きな写真）を使わない**（操作する画面は静かに保つ）。
 
 **管理画面の枠は2つ**（どちらも「アプリ」の見た目で、色は同じ）：
 
@@ -115,7 +116,7 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 
 1. **読みやすさ・押しやすさ優先**：利用者は同窓生（スマートフォンが多い）と少人数の運営。装飾より、文字の大きさ・余白・押せる場所の分かりやすさを優先する。入力欄とボタンは同じ高さ（40px）にそろえる
 2. **深緑がブランド色**：リンク・主要なボタン・選択中のタブ・フォーカスは深緑（`--color-brand*`）。成功（`--color-success`）は少し明るい緑で区別する。それ以外の色は「注意・危険」などの意味だけに使う。色だけで状態を伝えず、必ず文字を添える
-3. **線より面と影で区切る**：カードは枠線ではなく白い面と影で地から浮かせる。線を使うのは、区切り線（`--color-divider`）、入力欄・ボタンの枠（`--color-border` / `--color-border-soft`）、状態を示す枠（`--color-*-line`）だけ
+3. **囲む前に、囲みがなくても伝わるかを確認する**：枠・影・地の色を付けなくても伝わるまとまりは、罫線と余白だけで区切る。囲むのは、押せるもの（`.choice`・リンクの `.tile`・ボタン）、入力欄、注意・状態を示すもの（`.warnbox`・`.message-box`・`.badge`）、フォームの中の小さなまとまり（`.box`）
 4. **ライト・ダークの両対応**：色はトークン経由でだけ使う。初めは OS の設定に従い、ヘッダーのボタンで切り替えられる（`localStorage` の `theme`。同じドメインのサービスで表示がそろう）
 5. **部品を増やす前に組み合わせる**：既存の部品と補助クラスで足りないときだけ部品を追加する（§7）。1つのアプリだけで使う見た目は、そのアプリの CSS に置く
 6. **依存を小さく**：UI ライブラリ・CSS-in-JS・Tailwind は使わない。外部ライブラリは、保守が止まると危険になり、画面を重くし、中のバグを修正できないためである。React の部品の実行時の依存は React だけ。Storybook などは開発のときだけ使う
@@ -134,12 +135,15 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 
 | トークン | ライト | ダーク | 使う場面 |
 |---|---|---|---|
-| `--color-bg` | #f1f6f3 | #121413 | ページの地（淡い深緑） |
-| `--color-surface` | #ffffff | #1d201e | カード（`section`、`.tile`）・ダイアログ・候補リスト。`--shadow-card` で浮かせる |
+| `--color-bg` | #ffffff | #151816 | ページの地（白い紙） |
+| `--color-surface` | #ffffff | #1d201e | 紙の上に重なる面（メニュー・ダイアログ・候補リスト）と、リンクの `.tile` |
+| `--color-side` | #eef1ed | #1b1f1c | 管理コンソールの左のメニューの地。いまの画面の札は `--color-bg` |
 | `--color-field` | #ffffff | #161817 | 入力欄・標準ボタン・`.choice`・カードの中の箱（`.box`） |
-| `--color-column` | #f7f5f5 | #252826 | カードの中で文を載せる淡い地。表の見出しの行、`.notice` |
+| `--color-column` | #f3f5f2 | #252826 | 文を載せる淡い地（引用・コード・ドロップ領域・`.tag`） |
 | `--color-hover` | #ecf4ef | #26302a | 表の行・タブ・タイルにマウスを載せたとき（ブランド色 6%） |
-| `--color-header` | 白 92% | カードの色 92% | 上部のヘッダー（半透明＋ぼかし） |
+| `--color-header` | #1d5c3f | #1a3c2b | 上部のヘッダー（深緑の表紙）。本番以外では `--color-env-header` になる |
+| `--color-header-text` / `--color-header-muted` | #ffffff / #d5e5dc | #ffffff / #c4dccf | ヘッダーの上の文字・アイコン／補足。公開サイト・本番以外では本文と同じ濃い色になる |
+| `--color-header-hover` | #163d2b | #28533d | ヘッダーの上のボタンにマウスを載せたとき |
 | `--color-backdrop` | 黒 50% | 黒 65% | ダイアログの後ろを暗くする（`.dialog::backdrop`） |
 | `--color-band` | #f4f4f4 | #1e211f | 公開サイトの淡い灰色の帯（`.band.soft`・題名の帯・フッター） |
 | `--color-ink` / `--color-ink-hover` | #3f4441 / #2b2f2d | #3a403d / #4a514d | 濃い灰色の面（`.quick-links` の大きなリンクボタン、`.arrow-dot.ink`）。上の文字は `--color-on-solid` |
@@ -150,7 +154,7 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 | `--color-text-muted` | #6e6b6b | #a3a7a4 | 補足・表の見出し・`dt`（`.muted`） |
 | `--color-divider` | #e9e7e7 | #2f3431 | 区切り線（表の行、ヘッダーの下、タブの下） |
 | `--color-border` | #8c8989 | #6b716d | 入力欄の枠（白に対して 3:1 以上） |
-| `--color-border-soft` | #dcdcdc | #3d433f | 標準ボタン・`.choice` の枠（文字が太字なので淡い線でよい） |
+| `--color-border-soft` | #b4b9b5 | #545b56 | 標準ボタンの枠・左のメニューの右の線（入力欄の枠より一段淡い。公開サイトは #dcdcdc / #3d433f） |
 | `--color-brand` / `--color-brand-hover` | #1d5c3f / #163d2b | #8cc7a8 / #b4dcc6 | リンク・選択中の文字（G07）／マウスを載せたとき（G09） |
 | `--color-brand-solid` / `--color-brand-solid-hover` | #1d5c3f / #163d2b | #2f6a4e / #3a7d5d | 主要ボタン（`.button.primary`）の地、ロゴ |
 | `--color-brand-current` | #2b7553 | #8cc7a8 | 現在地（選択中のタブの下線）・フォーカスの輪（G05） |
@@ -162,7 +166,7 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 | `--color-danger` / `--color-danger-line` / `--color-danger-soft` | #a51428 / #dc1e32 / #fad2d7 | #ff8a96 / #e0505e / #45202a | エラー・不一致・却下・停止 |
 | `--color-danger-solid` / `--color-danger-solid-hover` | #dc1e32 / #a51428 | #c13a44 / #d14b55 | 取り消せない操作のボタン（`.button.danger`）の地（RE5 → RE7） |
 | `--color-neutral-line` | #8c8989 | #6b716d | 既定のバッジ（`.badge.none` など）の枠 |
-| `--color-env` | #d9480f | （同じ） | 環境バッジ専用（本番以外であることを示す） |
+| `--color-env` | #c2410c | （同じ） | 環境バッジ専用（本番以外であることを示す） |
 | `--color-env-header` | #fff4c2 | #3a3214 | 本番以外の環境のヘッダーの地（淡い黄色。`html[data-env]`） |
 | `--color-env-header-line` | #e3b93a | #8a6d1c | 同じヘッダーの下の線 |
 
@@ -170,20 +174,21 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 
 | トークン | 値 | 使う場面 |
 |---|---|---|
-| `--font-family` | -apple-system、Helvetica Neue、ヒラギノ角ゴ、游ゴシック、メイリオ、Noto Sans JP ほか | すべて（Web フォントは読み込まない） |
+| `--font-family` | IBM Plex Sans JP、ヒラギノ角ゴ、BIZ UDPゴシック、游ゴシック、メイリオ | すべて（公開サイトを除く）。共通 UI は書体を配布しないため、使う側で読み込む（太さは 400・500）。読み込めないときは端末の書体になる |
 | `--font-size-xs` | 0.75rem | バッジ・表の見出し・環境バッジ |
 | `--font-size-sm` | 0.875rem | 補足（`.small`）、表、`dt`、タブ、小さいボタン |
 | `--font-size-base` | 1rem | 本文・h3（スマートフォンで読む会員が多いので大きめ） |
 | `--font-size-lg` | 1.125rem | カードの見出し（h2）、ヘッダーの名前 |
-| `--font-size-xl` | 1.5rem | ページの見出し（h1、`.page-title`） |
-| `--font-size-display` | 2rem | ダッシュボードの数値（`.tile-value`） |
+| `--font-size-xl` | 1.75rem | ページの見出し（h1、`.page-title`）。公開サイトは 1.5rem |
+| `--font-size-display` | 1.5rem | ダッシュボードの数値（`.tile-value`）。公開サイトは 2rem |
 | `--font-family-site` | Noto Sans JP、ヒラギノ角ゴ、游ゴシック、メイリオ | 公開サイト（`data-look="site"`）の書体。Noto Sans JP は使う側のページで Google Fonts から読み込む（§3.10） |
 | `--font-size-2xl` | 1.5〜2rem（画面の幅で伸び縮み） | 公開サイトの下層ページの題名（`.page-head h1`）・色面の見出し |
 | `--font-size-3xl` | 1.5〜3rem（同上） | 公開サイトのトップの大見出し |
 | `--font-size-en` | 2〜2.75rem（同上） | 公開サイトの欧文の大きい見出し（`.heading-en`） |
-| `--font-weight-medium` | 500 | 表の中のリンク |
-| `--font-weight-bold` | 700 | 見出し・ラベル・バッジ・ボタン・タブ |
-| `--font-weight-heavy` | 700 | 数値・ロゴ・環境バッジ |
+| `--font-weight-normal` | 400 | 本文 |
+| `--font-weight-medium` | 400 | 表の中のリンク・左のメニュー（公開サイトは 500） |
+| `--font-weight-bold` | 500 | 見出し・ラベル・バッジ・ボタン・タブ |
+| `--font-weight-heavy` | 500 | 数値・ロゴ・環境バッジ（公開サイトは `bold` とともに 700） |
 | `--line-height` | 1.7 | 本文（日本語の読みやすさのため広め） |
 | `--line-height-tight` | 1.4 | 見出し・ボタン・入力欄・表 |
 
@@ -211,23 +216,27 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 | `--dot-size` | 8px | 状態の点（`.status-dot`）・未読の点（`.icon-button.has-dot`） |
 | `--label-width` | 12em | 横並びのフォーム（`.form.aligned`）の項目名の列 |
 | `--file-drop-icon-size` / `--file-drop-min-height` | 3rem / 8.5rem | ファイルのドロップ領域（`.file-drop`）の丸いアイコン・高さの最小（ファイルを重ねても高さが変わらないように） |
-| `--icon-search` | 虫めがねの形（SVG） | `.search-field` の虫めがね。`mask` で形だけ使い、色はトークンで付ける。共通 UI が持つただ1つのアイコン（独自に描いたもの。§3.12） |
-| `--radius-sm` | 4px | バッジ・小さいボタン・候補 |
-| `--radius-md` | 8px | 入力欄・ボタン・タブ（上だけ）・`.box`・`fieldset`・ヘッダーのロゴ |
-| `--radius-lg` | 12px | カード（`section`、`.tile`、`.choice`） |
-| `--radius-xl` | 24px | ダイアログ（`.dialog`） |
+| `--icon-search` | 虫めがねの形（SVG） | `.search-field` の虫めがね。`mask` で形だけ使い、色はトークンで付ける。独自に描いたもの（§3.12） |
+| `--icon-select` | 下向きの矢印（SVG） | `select` の矢印。背景画像で使う。公開サイトでは使わず、ブラウザの既定のまま |
+| `--radius-sm` | 2px | バッジ・小さいボタン・候補 |
+| `--radius-md` | 4px | 入力欄・ボタン・`.box`・`fieldset`・ヘッダーのロゴ |
+| `--radius-lg` | 6px | 囲み（注意のカード、リンクの `.tile`、ドロップ領域） |
+| `--radius-xl` | 8px | ダイアログ（`.dialog`）。公開サイトの角丸は 4 / 8 / 12 / 24px |
 | `--radius-block` | 28px | 公開サイトの色面の、1つだけ大きく丸める角（`.photo-block`・`.color-band`） |
 | `--radius-full` | 999px | 丸いボタン（表示の切り替え） |
 | `--border-width` / `--border` | 1px / 1px solid border 色 | 入力欄・ボタンの枠（`border: var(--border)`） |
 | `--divider` | 1px solid divider 色 | 区切り線（`border-bottom: var(--divider)`） |
 | `--focus-ring` | 内側から 白 1px・`--color-brand-current` 2px・白 1px（`box-shadow`） | ボタン・リンクのキーボードフォーカス（`:focus-visible`）と入力欄のフォーカス。`outline` は Windows のハイコントラスト表示のために透明で残す |
-| `--shadow-card` | 広くぼかした薄い影＋近くの影 | カード（`section`、`.tile`）・ヘッダー |
-| `--shadow-float` | カードより一段強い影 | 画面に浮かせる要素（候補リスト） |
+| `--shadow-card` | 1px の細い線（`box-shadow`） | 囲みの線（リンクの `.tile`、アプリの側の囲み）。公開サイトではぼかした薄い影 |
+| `--card-surface` / `--card-rule` / `--card-radius` / `--card-shadow` | 透明 / 1px の濃い線 / 0 / なし | カード（`section`・`.card`・`.table-card`）の地・上の罫線・角丸・影。公開サイトは白い面と影 |
+| `--card-pad-x` / `--card-gap` | 0px / 32px | カードの左右の余白・下の余白。公開サイトは 24px / 16px |
+| `--tile-arrow` | なし | リンクの `.tile` の右上の印。公開サイトだけ「→」 |
+| `--shadow-float` | 近くに落ちる影 | 画面に浮かせる要素（候補リスト） |
 | `--shadow-popup` | いちばん強い影 | ダイアログ |
 | `--z-dropdown` / `--z-header` / `--z-drawer` / `--z-toast` | 90 / 100 / 110 / 200 | 重なりの順：ドロップダウン（`.dropdown-menu`）→ ヘッダー → 狭い画面で引き出す左のメニュー → 短い知らせ（`.toast-region`） |
 | `--transition` | 0.2s ease | マウスを載せたときの色の変化 |
 | `--layout-narrow` | 640px | 1つのことだけをするページの幅（`main.narrow`。ログイン・申請）・会員向けの画面のフォーム（`.form`）の幅 |
-| `--layout-member` | 1040px | 会員向け画面の本文とヘッダーの幅（`main`・`.app-header-inner`） |
+| `--layout-member` | 1040px | 会員向け画面の本文の幅（`main`）。ヘッダーは画面いっぱいに広げる |
 | `--layout-wide` | 1200px | 管理画面の幅（`main.wide`）・ホームページの帯の幅（`.container.wide`） |
 | `--layout-reading` | 820px | 長い文章（`.prose`）の1行の長さ（`.container.reading`。左右の余白は別） |
 | `--layout-console` | 1600px | 共通 UI では使わない（管理コンソールの本文 `main.console-main` は最大幅を設けない）。アプリが参照している場合のために残す。新しく使わない |
@@ -247,11 +256,11 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 
 クラスのない要素（`h1`〜`h3`、`section`、`dl`、`fieldset`、`input`、`table` など）は `base.css` で整えているので、そのまま使う。
 
-`section` は**カード**（白い地・角丸 12px・`--shadow-card`、枠線なし）になる。
+`section` は**カード**（1つの目的のまとまり。囲まずに、上の罫線と余白で区切る。値は `--card-*`）になる。
 
 - React では `<Card>` が `section` を出力する
 - `section` 以外の要素（`article`・`div`）をカードにするときは `.card` を付ける
-- カードにしない区切りには `section` を使わず `div` にする（`section` からカードの見た目をなくすのは v2 の候補。`docs/deploy.md` §3）
+- カードにしない区切りには `section` を使わず `div` にする（`section` からカードの見た目をなくすのは v3 の候補。`docs/deploy.md` §3）
 
 ### 3.0 アプリの枠（ヘッダー）
 
@@ -259,8 +268,8 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 
 | クラス | 使う場面 |
 |---|---|
-| `.app-header` / `.app-header.wide` | 上部に固定するヘッダー（半透明＋ぼかし、下に区切り線）。管理画面は `wide` |
-| `.app-header-inner` | ヘッダーの中身の幅をページ（`main`）とそろえる（会員向けは 1040px、`wide` は 1200px。`main.narrow` のページでもヘッダーの幅は変更しない） |
+| `.app-header` / `.app-header.wide` | 上部に固定するヘッダー（深緑の地）。`wide` は公開サイトで本文の幅（1200px）にそろえるときに付ける |
+| `.app-header-inner` | ヘッダーの中身。**会員向けと管理コンソールで同じ**：画面いっぱいの幅で、左から `.app-switcher`・`.brand`・`.tag.brand`（「マイポータル」など画面の名前）・`.env-badge`、右端に `.header-actions`。公開サイトだけ本文の幅にそろえる |
 | `.brand` / `.brand-mark` / `.brand-name` | 左上のロゴとサイト名（例：「SEEDS-ID マイポータル」。「SEEDS同窓会」の間に空白を入れない）。押すとトップへ。ロゴは深緑の四角に S。`<img class="brand-mark">` にすると、各アプリのロゴの画像を高さ 32px・白い地で表示する（幅は縦横比に任せる）。狭い画面ではサイト名を2行に折り返す |
 | `.header-actions` | 右側の操作（ログイン中の人と表示の切り替え。ほかの画面への入口・ログアウトはログイン中の人のメニューに入れる） |
 | `.account` / `.account-who` | ログイン中の人（`details.dropdown.account > summary.person`。React は `<AccountMenu>`）。**すべてのサービスで同じ形**にする（表の下） |
@@ -337,7 +346,8 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.button svg` | ボタンの文字の左のアイコン（20px、小さいボタンは 16px）。アイコンは飾りなので `aria-hidden="true"`、意味は文字で伝える。アイコンの出どころと複製のしかたは §3.12 |
 | `.icon-button` | アイコンだけの丸いボタン（ヘルプ・お知らせ）。**必ず `aria-label`**（「ヘルプ」）。`.has-dot` は右上に未読の赤い点（`aria-label` にも「（未読あり）」と書く）。ライト・ダークの切り替え（`.theme-toggle`）と同じ大きさ |
 | `.kbd` | キーの案内。`.search-field` の右端に置ける。Mac・iPhone・iPad は「⌘K」、それ以外は「Ctrl K」と、**OS に合わせて表示する**（1.14.0 以降。表の下） |
-| `.choice` | 選択肢の大きなカード（右端に緑の →。マウスを載せると淡い緑の地になり、→ が少し右へ動く）。行き先を選択させるリンク（ログイン方法、旧ログインでの引き継ぎ）。`.stack` の中に縦に並べる。ログインの入口は `.choice` を並べず `<LoginPanel>`（§4.1） |
+| `.choice` | 選択肢の大きなカード（黒い文字と枠。高さは標準のボタンと同じ。マウスを載せると淡い緑の地になる。中に `.muted` の説明を付けると、罫線で区切ったリンクの行になる）。行き先を選択させるリンク（ログイン方法、旧ログインでの引き継ぎ）。`.stack` の中に縦に並べる。ログインの入口は `.choice` を並べず `<LoginPanel>`（§4.1） |
+| `.login-panel` / `.login-or` | ログインの入口（`<LoginPanel>` の `section`）と、Google などのボタンとメールアドレスの間の「または」。**`main` に単独で置く**と、ページ全体が深緑（本番以外は淡い黄色）になり、中央に白い紙を1枚置いた画面になる |
 
 キーの案内の書き方（「⌘K」に固定して書かない）：
 
@@ -417,8 +427,8 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 
 | クラス | 使う場面 |
 |---|---|
-| `.tabs` | 管理画面の上のタブ（`nav.tabs` の中に `a`。選択中は `a.active` で緑の文字と太い下線、マウスを載せると淡い地と細い下線。狭い画面では横にスクロール） |
-| `.segmented` | 同じ一覧の表示の切り替え（「すべて 63・利用中 56・停止中 3」）。選択しているものは白い地と枠。URL が変わるなら `nav.segmented > a[aria-current="page"]`、画面の中で切り替えるなら `div.segmented[role=group] > button[aria-pressed]`。**画面そのものの切り替えは `.tabs`** |
+| `.tabs` | 画面の切り替え（`nav.tabs` の中に `a`、選択中は `a.active`。狭い画面では横にスクロール）。選択中は濃い文字と緑の太い下線。ヘッダーの帯には入れず、白い地の独立した段にする。**`main` の最初に置く**と、下の線が画面の左右いっぱいに伸びる |
+| `.segmented` | 同じ一覧の表示の切り替え（「すべて 63・利用中 56・停止中 3」）。選択しているものは濃い文字と緑の下線。URL が変わるなら `nav.segmented > a[aria-current="page"]`、画面の中で切り替えるなら `div.segmented[role=group] > button[aria-pressed]`。**画面そのものの切り替えは `.tabs`** |
 | `.pager` | ページ送りの行。React は `<Pager>`（`<ListLayout pager>`）が付けるので直接は書かない |
 | `.breadcrumb` | パンくず（`nav.breadcrumb[aria-label="現在地"] > ol > li`。項目の間に ›。いまのページは `<span aria-current="page">`）。`.page-head` の中など |
 | `.header-nav` / `.header-nav-item` / `.header-nav-sub` | ヘッダーのサイトのメニュー（`.brand` と `.header-actions` の間の `nav.header-nav > ul > li.header-nav-item`）。広い画面で横に並べ、**980px 以下では隠れてハンバーガーメニューに切り替わる**（表の下）。React は `<AppHeader nav>` |
@@ -429,7 +439,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.nav-screen-footer` / `.nav-screen-theme` | メニューの下の操作（表示の切り替えの行・ログインのボタンなど） |
 | `.nav-open` | 開いているあいだ `html` に付く（後ろのページをスクロールさせない）。`js/nav.js` が付けるので書かない |
 
-素の HTML では、ハンバーガーメニューの開閉を `js/nav.js`（CDN の `/v1/nav.js`）が処理する。React では `<AppHeader nav>` が同じものを作成する。
+素の HTML では、ハンバーガーメニューの開閉を `js/nav.js`（CDN の `/v2/nav.js`）が処理する。React では `<AppHeader nav>` が同じものを作成する。
 
 - 押すと `aria-expanded` と `hidden` を切り替える
 - Esc・メニューの中のリンク・画面が広くなったときに閉じる
@@ -459,19 +469,20 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 
 | クラス | 使う場面 |
 |---|---|
-| `.badge` | 状態の小さなラベル（角丸 4px、状態の色の枠と文字、淡い地）。React では `<Badge kind="…">` |
+| `.badge` | 状態の小さなラベル（角丸 2px、状態の色の枠と文字、淡い地）。React では `<Badge kind="…">` |
 | `.badge.ok` | 完了・一致・利用中（緑） |
 | `.badge.warn` | 要確認・審査中・仮の状態（黄） |
 | `.badge.ng` | エラー・不一致・却下・停止（赤） |
 | `.badge.none` | 該当なし・未登録・取り下げ（灰色の枠） |
-| `.tiles` / `.tile` / `.tile-value` | ダッシュボードの数値のカード（`a.tile` に `href` を付けると一覧へのリンクになり、右上に →。マウスを載せると淡い緑の地と緑の枠）。中身は上にそろう（説明の行数が違っても位置がずれない） |
+| `td .badge` | 表の中では枠と地が消え、`.status-dot` と同じ「点と文字」になる（指定は不要） |
+| `.tiles` / `.tile` / `.tile-value` | ダッシュボードの数値の一覧。項目名を左、数値を右の桁にそろえて縦に並べる（カードを横に並べない）。対応が必要な順に並べる。`a.tile` に `href` を付けると、項目名が一覧へのリンクになる |
 | `.tile-title` | 数値ではなく題名＋説明のリンクのカード（入口のページの「団体概要」「設立経緯」など）。`<a class="tile" href="…"><strong class="tile-title">団体概要</strong><span class="muted small">説明</span></a>` |
 | `.env-badge` | 環境バッジ（`<AppHeader envLabel>` がサイト名の右横に置く。本番では表示しない） |
 | `html[data-env]` | 本番以外の環境。本番と取り違えないよう、`.app-header`・`.console-header` の帯を淡い黄色にする。React は `<EnvBadge>` が付ける。素の HTML は、環境名を表示するときに `document.documentElement.dataset.env` を設定する |
 | `.status-dot` | 状態の点と文字（`<span class="status-dot ok">利用中</span>`）。点の色は `.badge` と同じ意味（`.ok` / `.warn` / `.ng` / `.none`）、文字は本文の色。**行の多い表の状態の列**は、目立ちすぎないようにこちらを使う。詳細の画面の見出しの横など、1つだけ目立たせるときは `.badge` |
-| `.tag` / `.tag.brand` | 分類の札（ロール・区分・タグなど、状態ではないもの）。灰色の丸い札。`.brand` は目立たせたい分類（役職・「管理コンソール」の表示）。**状態は `.tag` にしない**（`.badge` か `.status-dot`） |
+| `.tag` / `.tag.brand` | 分類の札（ロール・区分・タグなど、状態ではないもの）。灰色の四角い札。表の中では、行ごとにくり返すので文字だけになる。`.brand` は目立たせたい分類（役職・「管理コンソール」の表示）。**状態は `.tag` にしない**（`.badge` か `.status-dot`） |
 | `.count` | 件数（見出しの横・`.segmented`・左のメニューの中）。読み上げのために `<span class="count">63<span class="visually-hidden">件</span></span>` |
-| `.avatar` / `.avatar.sm` / `.avatar.lg` | 人の丸いアイコン（32px / 24px / 40px）。写真があれば `img.avatar`、なければ名字の1文字（`aria-hidden="true"`。名前は横に文字で書く） |
+| `.avatar` / `.avatar.sm` / `.avatar.lg` | 人の丸いアイコン（32px / 24px / 40px）。写真があれば `img.avatar`、なければ名字の1文字（`aria-hidden="true"`。名前は横に文字で書く）。名字の1文字は、表の中と、名前を表示している広い画面のヘッダーでは省く |
 | `.person` / `.person-text` / `.person-name` / `.person-sub` | 人：`.avatar` と、名前（太字）＋補足（メールアドレスなど）。表の氏名の列・ヘッダーのログイン中の人。`a.person` にすると詳細へのリンク（名前は黒、マウスを載せると緑の下線） |
 | `.empty-state` / `.empty-state-title` | 空の状態：一覧に1件もない・検索に当てはまるものがないとき、表の代わりに置く（題名・説明・次にできる操作の `.row`）。文言は §8.4 |
 | `.message-box` / `.message-title` | 画面の中に置く知らせ（淡い地と色の枠）。`.info`（説明。既定）・`.ok`（できた）・`.warn`（確認を求める）・`.ng`（できなかった・入力の誤りのまとめ。`role="alert"`）。1行目を太字にするときは `p.message-title` |
@@ -558,9 +569,9 @@ await api.patch(`/tags/${tag.id}`, v);
 
 | もの | アプリ | 公開サイト |
 |---|---|---|
-| ページの地（`--color-bg`） | 淡い深緑 | 白（ダークは #151716） |
-| 書体（`--font-family`） | システムフォント | `--font-family-site`（Noto Sans JP）、字間 0.02em |
-| ヘッダー（`.app-header`） | 高さ 56px・影あり | 高さ 72px・影なし（下の線だけ）。ロゴの画像は高さ 40px（狭い画面は 34px） |
+| ページの地（`--color-bg`） | 白（ダークは #151816） | 白（ダークは #151716） |
+| 書体（`--font-family`） | IBM Plex Sans JP（本文 400・見出し 500） | Noto Sans JP（本文 400・見出し 700）、字間 0.02em |
+| ヘッダー（`.app-header`） | 高さ 56px・深緑の地に白い文字 | 高さ 72px・白い地に黒い文字。ロゴの画像は高さ 40px（狭い画面は 34px） |
 | 題名の帯（`.page-head`） | 白い地・影 | 淡い灰色の地（`--color-band`）・影なし。題名は `--font-size-2xl` |
 | 文章（`.prose`） | カード（`.card.prose`）に入れる | **カードに入れず**白い地に直接置く。h2 は大きく黒い下線、h3 は左に深緑の線 |
 | フッター（`.app-footer`） | 白い地・上に線 | 淡い灰色の地。段組み（`.app-footer-nav`）と黒い帯（`.app-footer-bar`）を使う |
@@ -612,19 +623,19 @@ await api.patch(`/tags/${tag.id}`, v);
 画面が多い管理画面の枠。次の3つで組む。
 
 - **上のヘッダー**：サービスの切り替え・サイト名・「管理コンソール」の札・全体の検索・ヘルプ・お知らせ・ログイン中の人
-- **左のメニュー**：まとまりごとに小さい見出しを付け、いまの画面は淡いブランド色の地にする
-- **本文**：淡い深緑の地に白いカード。**PC では最大幅を設けず、左のメニューの右から画面の右端まで使う**
+- **左のメニュー**：まとまりごとに小さい見出しを付け、いまの画面は右端の線を切って本文の紙とつなげた見出し札にする
+- **本文**：白い地。**PC では最大幅を設けず、左のメニューの右から画面の右端まで使う**
 
-**色は「アプリ」の見た目のまま変更しない**（ヘッダーと左のメニューは白い面）。
+**色は「アプリ」の見た目のまま変更しない**（ヘッダーは深緑、左のメニューは `--color-side`）。
 
-React は `<ConsoleShell>`（§4・§4.6）を使い、クラスを直接は書かない。素の HTML は `demo/console.html` のマークアップと `js/console.js`（CDN の `/v1/console.js`）。
+React は `<ConsoleShell>`（§4・§4.6）を使い、クラスを直接は書かない。素の HTML は `demo/console.html` のマークアップと `js/console.js`（CDN の `/v2/console.js`）。
 
 | クラス | 使う場面 |
 |---|---|
 | `.console` | 枠の一番外側（ヘッダー・左のメニュー・本文の格子）。`body` の直下に置く |
-| `.console-header` / `.console-header-inner` | 上に固定するヘッダー（白い地、下に区切り線）。中は左から `.nav-toggle`（980px 以下だけ出る）・`.app-switcher`・`.brand`・`.tag.brand`（「管理コンソール」）・`.env-badge`・`.console-search`・`.header-actions` |
+| `.console-header` / `.console-header-inner` | 上に固定するヘッダー（深緑の地）。中は左から `.nav-toggle`（980px 以下だけ出る）・`.app-switcher`・`.brand`・`.tag.brand`（「管理コンソール」）・`.env-badge`・`.console-search`・`.header-actions` |
 | `.console-search` | ヘッダーの中央の全体の検索（`div.console-search[role=search] > .search-field`）。⌘K / Ctrl+K で入力欄に移る（右端に `<ShortcutKey k="K" />` で案内。全体の検索を置く管理画面はすべて付ける）。640px 以下では隠す |
-| `.console-sidebar` / `.console-sidebar.open` | 左のメニュー（`nav.console-sidebar[aria-label="メニュー"]`。白い地、右に区切り線、本文と別にスクロール）。980px 以下では隠し、`.nav-toggle` で `.open` を付けて引き出す |
+| `.console-sidebar` / `.console-sidebar.open` | 左のメニュー（`nav.console-sidebar[aria-label="メニュー"]`。淡い灰緑の地、右に区切り線、本文と別にスクロール）。980px 以下では隠し、`.nav-toggle` で `.open` を付けて引き出す |
 | `.side-nav-group` / `.side-nav-label` | メニューのまとまり（`div.side-nav-group > p.side-nav-label + ul > li > a`）。項目は `a` の中に `svg`（20px のアイコン）と文字、右に件数の `.count`。いまの画面は `aria-current="page"` |
 | `.console-scrim` | 左のメニューを引き出したときの後ろの幕（押すと閉じる）。`hidden` で隠しておく |
 | `.app-switcher` / `.app-switcher-button` / `.app-switcher-dots` | サービスの切り替え（React は `<ConsoleShell apps>`・`<AppSwitcher>`）。ヘッダーの左端、ロゴの左に置く9つの点のボタン（`details.dropdown.app-switcher > summary.app-switcher-button[aria-label="サービスの切り替え"] > span.app-switcher-dots`）。点は CSS で描く |
@@ -708,7 +719,7 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 
 - アイコンだけで意味を伝えない（左のメニュー・ボタンには文字を添える。`.icon-button` は `aria-label`）
 - 1つのボタンにアイコンは1つまで、文字の左に置く。主要な操作のボタン以外には付けすぎない
-- 検索欄の虫めがね（`--icon-search`）だけは共通 UI の CSS が持つ（マークアップにアイコンを書かずに済むように。Lucide から複製したものではなく、独自に描いたもの）
+- 検索欄の虫めがね（`--icon-search`）と選択欄の矢印（`--icon-select`）だけは共通 UI の CSS が持つ（マークアップにアイコンを書かずに済むように。Lucide から複製したものではなく、独自に描いたもの）
 - ライト・ダークの切り替え（`.theme-toggle`）・ハンバーガーメニュー（`.nav-toggle`）・公開サイトの丸い矢印（`.arrow-dot`）など、共通 UI が CSS や `theme.js` で描くものはそのまま使い、Lucide に置き換えない
 
 ## 4. React の部品と画面の型
@@ -729,7 +740,7 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 | `rowClick(open)` | — | 行全体を押して詳細へ（`<tr className="clickable" onClick={rowClick(() => …)}>`）。行の中のリンク・ボタン・チェックボックスを押したときと、文字を選択しているときは進まない |
 | `toast(message, { kind? })` / `<ToastHost>` | `.toast-region` | 短い知らせ（§8.5）。`<AppShell>`・`<ConsoleShell>` が `<ToastHost>` を置く |
 | `useDropdownDismiss()` | — | ドロップダウン（`details.dropdown`）を外を押す・Esc で閉じる。`<AppShell>`・`<ConsoleShell>` が呼ぶので、どちらも使わない画面の枠でだけ呼ぶ |
-| `<AppHeader title href wide? envLabel? mark? logoSrc? nav? navFooter?>` | `.app-header`（`nav` があれば `.header-nav` とハンバーガーメニュー） | `<AppShell>` を使えないときだけ直接使う。`nav`（`{ label, href, active?, current?, children? }` の配列）を渡すと、広い画面では横に並べ、980px 以下ではハンバーガーメニューにする。`navFooter` はメニューの下の操作（ログインのボタンなど）。`<AppShell>` にも同じ props を渡せる |
+| `<AppHeader title href label? apps? wide? envLabel? mark? logoSrc? nav? navFooter?>` | `.app-header`（`nav` があれば `.header-nav` とハンバーガーメニュー） | `<AppShell>` を使えないときだけ直接使う。`nav`（`{ label, href, active?, current?, children? }` の配列）を渡すと、広い画面では横に並べ、980px 以下ではハンバーガーメニューにする。`navFooter` はメニューの下の操作（ログインのボタンなど）。`<AppShell>` にも同じ props を渡せる |
 | `<Tabs items>` | `nav.tabs` | 画面の切り替え（`{ href, label, active }`） |
 | `<Card title? level? actions? tone?>` | `section` | 1つの目的ごとに1枚。見出しの右に `actions`（バッジ・リンク）。`tone="warn"` で注意のカード |
 | `<ListLayout title filters onSearch summary tools notice pager>` | カード＋`form.filters`＋`.table-wrap`＋`<Pager>` | 一覧の画面（検索 → 件数と操作 → 表 → ページ送り）。タブの枠（`<AppShell wide tabs>`）の管理画面で使う。管理コンソールでは `<CollectionLayout>` |
@@ -940,8 +951,8 @@ props の多い部品：
 - **クラスの追加**：`css/components.css`（公開サイトだけの部品は `css/site.css`）→ §3 に「クラス・使う場面・例」。似た部品が既にないか先に探す。1つのアプリだけで使うものは、そのアプリの CSS に置く
 - **React の部品の追加**：`src/` → `src/index.ts` で書き出す → §4 の表 → `stories/` に見本。骨組みの部品だけを追加し、細かい見た目の部品は作成しない
 - 最後に `npm run check`・`npm run typecheck`・`npm run build`（`dist/` も Git に入れる）。見た目は Storybook とデモで、ライト・ダーク・スマートフォンの幅を確認する
-- **版**：変更の PR で `package.json` の `version` を上げ、main へのマージの後に `v1.2.3` のタグを付ける（`docs/deploy.md` §2）。React のアプリはタグを指定して取り込むので、版を上げるまで変わらない。**CDN の `/v1/` を読み込むサイトは、マージから最長1時間で変わる**
-- 既存の表示が変わる変更（クラスの削除・トークンの意味の変更）は大きい版（v2）にする。版の注記（「1.14.0 以降」など）は、使う側がその版まで上げる必要のあるものにだけ付ける
+- **版**：変更の PR で `package.json` の `version` を上げ、main へのマージの後に `v1.2.3` のタグを付ける（`docs/deploy.md` §2）。React のアプリはタグを指定して取り込むので、版を上げるまで変わらない。**CDN の `/v2/` を読み込むサイトは、マージから最長1時間で変わる**
+- 既存の表示が変わる変更（クラスの削除・トークンの意味の変更）は大きい版を上げる。版の注記（「1.14.0 以降」など）は、使う側がその版まで上げる必要のあるものにだけ付ける
 
 ## 8. 画面の組み方の決めごと
 

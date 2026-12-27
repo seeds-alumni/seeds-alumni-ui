@@ -17,6 +17,7 @@ import {
   confirmDialog,
   inputDialog,
 } from '../src';
+import { DEMO_APPS } from './console';
 
 type Member = { id: number; number: number; name: string; kana: string; type: string; cohort: string; tags: string; status: 'ok' | 'warn' | 'ng' };
 
@@ -30,8 +31,11 @@ export const MEMBERS: Member[] = [
 ];
 const STATUS_LABEL = { ok: '利用中', warn: '審査中', ng: '停止中' } as const;
 
-const MEMBER_TITLE = 'SEEDS-ID マイポータル';
-const ADMIN_TITLE = 'SEEDS-ID 会員管理システム';
+const SITE_TITLE = 'SEEDS-ID';
+const MEMBER_LABEL = 'マイポータル';
+const ADMIN_LABEL = '会員管理システム';
+/** サービスの切り替え。管理コンソールの見本と同じ一覧（いまのサービスの印は付けない） */
+const APPS = DEMO_APPS.map((a) => ({ ...a, current: false }));
 
 const PORTAL_PAGES = [
   { key: '', label: 'ホーム' },
@@ -45,7 +49,9 @@ export function MemberPortalPage({ envLabel, page = '' }: { envLabel?: string | 
   const [saved, setSaved] = useState(false);
   return (
     <AppShell
-      title={MEMBER_TITLE}
+      title={SITE_TITLE}
+      label={MEMBER_LABEL}
+      apps={APPS}
       href="#member"
       envLabel={envLabel}
       actions={
@@ -148,7 +154,7 @@ export function MemberPortalPage({ envLabel, page = '' }: { envLabel?: string | 
 /** ログイン前のページ（すべてのサービスで同じ <LoginPanel>。§4.1） */
 export function LoginPage() {
   return (
-    <AppShell title={MEMBER_TITLE} href="#" narrow>
+    <AppShell title={SITE_TITLE} label={MEMBER_LABEL} href="#" narrow>
       <LoginPanel action="#" />
     </AppShell>
   );
@@ -159,7 +165,7 @@ export function ApplicationFormPage() {
   const [agreed, setAgreed] = useState(false);
   const [error, setError] = useState<string | null>(null);
   return (
-    <AppShell title={MEMBER_TITLE} href="#" narrow>
+    <AppShell title={SITE_TITLE} label={MEMBER_LABEL} href="#" narrow>
       <Card title="本登録の申請">
         <p className="muted">会員として利用するには本登録の申請が必要です。運営が名簿と照合した後に承認します。</p>
         <form className="form" onSubmit={(e) => { e.preventDefault(); setError(agreed ? null : 'プライバシーポリシーと会則に同意してください。'); }}>
@@ -198,7 +204,9 @@ export function AdminFrame({ route, envLabel, children }: { route: string; envLa
   const section = route.split('/')[0] ?? '';
   return (
     <AppShell
-      title={ADMIN_TITLE}
+      title={SITE_TITLE}
+      label={ADMIN_LABEL}
+      apps={APPS}
       href="#tabs"
       wide
       envLabel={envLabel}

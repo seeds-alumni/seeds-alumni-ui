@@ -8,7 +8,9 @@
 
 /* ── data-look="site" のときに変わるもの ── */
 [data-look='site'] { background: var(--color-bg); color: var(--color-text); font-family: var(--font-family); letter-spacing: 0.02em; }
-[data-look='site'] .app-header { box-shadow: none; }
+[data-look='site'] .app-header { border-bottom: var(--divider); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+[data-look='site'] .app-header-inner { max-width: var(--layout-member); margin: 0 auto; padding: 0 var(--space-lg); }
+[data-look='site'] .app-header.wide .app-header-inner { max-width: var(--layout-wide); }
 [data-look='site'] img.brand-mark { height: 40px; }
 [data-look='site'] .header-nav-item > a { color: var(--color-text-strong); font-weight: var(--font-weight-medium); }
 [data-look='site'] .header-nav-item.active > a { color: var(--color-brand); font-weight: var(--font-weight-bold); }
@@ -24,6 +26,7 @@
 /* フッター：淡い灰色の地（上の線なし） */
 [data-look='site'] .app-footer { background: var(--color-band); border-top: none; padding-top: var(--space-4xl); }
 @media (max-width: 640px) {
+  [data-look='site'] .app-header-inner { padding: 0 var(--space-md); }
   [data-look='site'] img.brand-mark { height: 34px; }
   [data-look='site'] .page-head { padding: var(--space-lg) 0 var(--space-2xl); margin-bottom: var(--space-3xl); }
 }

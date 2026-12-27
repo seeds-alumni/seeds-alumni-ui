@@ -1,4 +1,5 @@
 import { type ReactNode } from 'react';
+import { type AppSwitcherItem } from './AppSwitcher';
 export type NavItem = {
     label: ReactNode;
     href: string;
@@ -14,7 +15,11 @@ export type AppHeaderProps = {
     title: string;
     /** サイト名を押したときの行き先（トップ） */
     href: string;
-    /** 管理画面など、幅の広い画面（main.wide とそろえる） */
+    /** サイト名の右の画面の名前（例：「マイポータル」）。<ConsoleShell label> と同じ形で表示する。狭い画面では隠す */
+    label?: ReactNode;
+    /** ロゴの左のサービスの切り替え（<AppSwitcher>）。<ConsoleShell apps> と同じ。<AppShell> の中で使う */
+    apps?: AppSwitcherItem[];
+    /** 管理画面など、本文の幅の広い画面（main.wide）。ヘッダーは wide に関係なく画面いっぱいに広がる（公開サイトは本文とそろえる） */
     wide?: boolean;
     /** 環境名（本番以外だけ渡す）。サイト名の右に表示する */
     envLabel?: string | null;
@@ -36,4 +41,4 @@ export type AppHeaderProps = {
     children?: ReactNode;
 };
 /** 画面上部に固定するヘッダー（.app-header）。素の HTML で同じものを作成するときは docs/usage.md のマークアップを使う */
-export declare function AppHeader({ title, href, wide, envLabel, mark, logoSrc, nav, navFooter, children }: AppHeaderProps): import("react").JSX.Element;
+export declare function AppHeader({ title, href, label, apps, wide, envLabel, mark, logoSrc, nav, navFooter, children }: AppHeaderProps): import("react").JSX.Element;

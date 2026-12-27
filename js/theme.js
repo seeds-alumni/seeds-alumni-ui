@@ -2,7 +2,7 @@
  * ライト・ダークの切り替え（素の HTML 向け。React は <ThemeToggle> を使う）。@seeds-alumni/ui
  *
  * 使い方：<head> の中で、CSS より前に読み込む（defer を付けない）。
- *   <script src="https://ui.seeds-alumni.jp/v1/theme.js"></script>
+ *   <script src="https://ui.seeds-alumni.jp/v2/theme.js"></script>
  *   1. 読み込んだ時点で、選択した表示（localStorage の theme）を <html data-theme> に戻す（ちらつき防止）
  *   2. 画面の読み込みが終わったら、<button class="theme-toggle"></button> にアイコンと切り替えの動作を付ける
  * 決まりは React 版（src/theme.ts）と同じ。localStorage の名前も同じなので、同じドメインの React の画面と表示がそろう

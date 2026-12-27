@@ -3,7 +3,7 @@ import { icons } from '../demo/icons';
 
 /**
  * 管理画面の一覧・検索・知らせのクラス（docs/catalog.md §3.2〜§3.6・§8）。素の HTML でも同じクラスで組める。
- * 地の上（淡い深緑）に置くもの（.toolbar・.headline）と、カードの中に置くものがある
+ * 地の上に置くもの（.toolbar・.headline）と、カードの中に置くものがある
  */
 const meta: Meta = { title: 'クラス（管理画面）' };
 export default meta;

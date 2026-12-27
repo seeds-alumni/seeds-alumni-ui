@@ -1,0 +1,683 @@
+/*
+ * 部品（クラス）。docs/catalog.md の「部品カタログ」と1対1で対応させる。
+ * クラスを追加・削除するときはカタログも修正する（npm run check が食い違いを検出する）。
+ */
+
+/* ── アプリの枠：ヘッダー ── */
+.app-header {
+  position: sticky; top: 0; z-index: var(--z-header);
+  background: var(--color-header); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: var(--divider); box-shadow: var(--shadow-card);
+}
+.app-header-inner {
+  max-width: var(--layout-member); margin: 0 auto; padding: 0 var(--space-lg);
+  min-height: var(--header-height); display: flex; align-items: center; gap: var(--space-md);
+}
+.app-header.wide .app-header-inner { max-width: var(--layout-wide); }
+/* 本番以外の環境（<EnvBadge> が <html data-env> を付ける）：ヘッダーの帯を淡い黄色にして、本番と取り違えないようにする */
+html[data-env] :is(.app-header, .console-header) {
+  background: var(--color-env-header); border-bottom: 2px solid var(--color-env-header-line);
+}
+.brand {
+  display: flex; align-items: center; gap: var(--space-sm); margin: 0; min-width: 0;
+  font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); color: var(--color-text-strong);
+  text-decoration: none;
+}
+.brand-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: var(--line-height-tight); }
+.brand-mark {
+  display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: var(--radius-md);
+  background: var(--color-brand-solid); color: var(--color-on-solid); font-size: var(--font-size-sm); font-weight: var(--font-weight-heavy);
+}
+/* ロゴの画像（<img class="brand-mark">）。高さだけを決めて幅は縦横比に任せる（変形しない）。ロゴは白い地に置く決まりなので、ダークでも白い地 */
+img.brand-mark { width: auto; height: 32px; padding: 3px 4px; background: var(--color-logo-bg); }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: var(--space-sm); font-size: var(--font-size-sm); color: var(--color-text-muted); white-space: nowrap; }
+.theme-toggle {
+  display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; padding: 0;
+  border: none; border-radius: var(--radius-full); background: none; color: var(--color-text-muted); cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+.theme-toggle:hover { background: var(--color-brand-tint); color: var(--color-brand-hover); }
+.theme-toggle svg { width: 20px; height: 20px; }
+
+@media (max-width: 640px) {
+  .app-header-inner { padding: 0 var(--space-md); gap: var(--space-sm); }
+  .brand { font-size: var(--font-size-sm); }
+  .brand-name { white-space: normal; word-break: keep-all; }  /* 狭い画面では「SEEDS-ID」と「会員管理システム」の間で折り返す */
+  .header-user { display: none; }
+  .app-header .account .person-text { display: none; }  /* 狭い画面ではアイコンだけ（名前はメニューの一番上に表示する） */
+}
+
+/* ── ログイン中の人（ヘッダーの右。React は <AccountMenu>） ──
+ *   details.dropdown.account > summary.person（.avatar ＋ .person-text：上の段に「氏名（会員番号）」、下の段にロール名）
+ *     + div.dropdown-menu.end（.account-who（狭い画面だけ）・リンク・ボタン）
+ * 会員向けの画面（<AppShell>）と管理コンソール（<ConsoleShell>）・素の HTML で同じ形にする */
+.account > summary.person { padding: var(--space-2xs) var(--space-sm); border-radius: var(--radius-md); cursor: pointer; transition: background var(--transition); }
+.account > summary.person:hover { background: var(--color-hover); }
+.account .person-text { max-width: 16rem; }
+.account .person-name { font-size: var(--font-size-sm); }
+.account-who { display: none; }
+@media (max-width: 640px) {
+  .account-who { display: grid; gap: var(--space-2xs); padding: var(--space-xs) var(--space-md) var(--space-sm); border-bottom: var(--divider); margin-bottom: var(--space-2xs); white-space: normal; }
+  .account-who > strong { font-size: var(--font-size-sm); }
+  .account-who > span { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+}
+
+/* ── レイアウト ── */
+main.wide { max-width: var(--layout-wide); }
+/* 1つのことだけをするページ（ログイン・申請のフォーム）。広い画面でも 640px にとどめる（ヘッダーの幅は変更しない） */
+main.narrow { max-width: var(--layout-narrow); }
+/* 会員向けの画面（main）は広い画面で 1040px まで広がるので、フォームは読みやすい幅（640px）にとどめる。2列にするときは .grid2 */
+main:not(.wide):not(.full) .form:not(.aligned) { max-width: var(--layout-narrow); }
+/* 幅を決めない main（ホームページなど、ページの帯ごとに幅を変更するサイト）。幅は中の .container で決める */
+main.full { max-width: none; padding: 0 0 var(--space-4xl); }
+.container { width: 100%; max-width: var(--layout-narrow); margin: 0 auto; padding: 0 var(--space-lg); }
+.container.wide { max-width: var(--layout-wide); }
+.container.reading { max-width: calc(var(--layout-reading) + 2 * var(--space-lg)); }
+/* フッターがあるページは、短いページでもフッターを画面の下端に寄せる */
+body:has(> .app-footer) { display: flex; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+body:has(> .app-footer) > main { flex: 1 0 auto; width: 100%; }
+/* カード（section と同じ見た目）。section を使えない・使いたくないところ（article や div）に付ける */
+.card {
+  background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  padding: var(--space-2xl); margin-bottom: var(--space-lg);
+}
+.card > :last-child { margin-bottom: 0; }
+.page-title { font-size: var(--font-size-xl); margin: 0 0 var(--space-xl); }
+.back-link { display: inline-flex; align-items: center; gap: var(--space-2xs); margin: 0 0 var(--space-md); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); text-decoration: none; }
+.back-link::before { content: '←'; }
+.back-link:hover { text-decoration: underline; }
+.stack { display: grid; gap: var(--space-md); margin-top: var(--space-lg); }
+.row { display: flex; gap: var(--space-sm); align-items: center; flex-wrap: wrap; }
+.row.between { justify-content: space-between; }
+.row > h1, .row > h2, .row > h3 { margin: 0; }
+.row + p { margin-top: var(--space-md); }
+.row.between:has(> h2) { margin-bottom: var(--space-md); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--column-min)), 1fr)); gap: var(--space-lg); }
+/* カードを2列に並べるとき（会員向けの画面の PC 表示）：列の間は .grid2 の gap だけにし、次のカードとの間はカードの間と同じにする */
+.grid2 > :is(section, .card) { margin-bottom: 0; }
+main > .grid2 { margin-bottom: var(--space-lg); }
+.box { background: var(--color-field); border: var(--divider); border-radius: var(--radius-md); padding: var(--space-lg); display: grid; gap: var(--space-sm); }
+/* 注意の箱（notice）：注意の色の枠と淡い地 */
+.warnbox { background: var(--color-warning-soft); border: var(--border-width) solid var(--color-warning-line); }
+.warnbox ul { margin: 0; padding-left: 1.2em; }
+
+/*
+ * 画面の見出し（管理画面。React は <PageHeader>）：パンくず → 題名＋件数・説明（左）と画面全体の操作（右。新しく追加・書き出し）。カードの外、地の上に置く
+ */
+.headline { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md) var(--space-2xl); margin: 0 0 var(--space-2xl); }
+.headline > .breadcrumb { flex-basis: 100%; }
+.headline-main { flex: 1 1 20rem; min-width: 0; }
+.headline-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); margin: 0; font-size: var(--font-size-xl); }
+.headline-desc { margin: var(--space-xs) 0 0; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.headline-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+/* ページの上の帯（パンくず・題名・記事の日付）。ホームページなど。中に .container を置いて幅をそろえる */
+.page-head { background: var(--color-surface); box-shadow: var(--shadow-card); padding: var(--space-xl) 0 var(--space-2xl); margin-bottom: var(--space-2xl); }
+.page-head h1 { margin: var(--space-sm) 0 0; }
+.page-head h1:first-child { margin-top: 0; }
+.page-meta { display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center; margin: var(--space-sm) 0 0; color: var(--color-text-muted); font-size: var(--font-size-sm); font-variant-numeric: tabular-nums; }
+
+/* ── ボタン・リンク ── */
+.button {
+  display: flex; align-items: center; justify-content: center; gap: var(--space-sm);
+  min-height: var(--control-height); padding: var(--space-xs) var(--space-lg); border-radius: var(--radius-md);
+  border: var(--border-width) solid var(--color-border-soft); background: var(--color-field); color: var(--color-text-strong);
+  font: inherit; font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); text-align: center; text-decoration: none;
+  cursor: pointer; transition: border-color var(--transition), background var(--transition), color var(--transition), box-shadow var(--transition);
+}
+/* ボタン：マウスを載せると淡いブランド色の地に、枠と文字が濃いブランド色 */
+.button:hover { background: var(--color-brand-tint); border-color: var(--color-brand-hover); color: var(--color-brand-hover); }
+.button:disabled { opacity: 0.5; cursor: not-allowed; }
+.button:disabled:hover { background: var(--color-field); border-color: var(--color-border-soft); color: var(--color-text-strong); }
+.button.inline, .button.secondary, .button.small-btn { display: inline-flex; }
+.button.primary { background: var(--color-brand-solid); border-color: var(--color-brand-solid); color: var(--color-on-solid); }
+.button.primary:hover:not(:disabled) { background: var(--color-brand-solid-hover); border-color: var(--color-brand-solid-hover); color: var(--color-on-solid); }
+.button.danger { background: var(--color-danger-solid); border-color: var(--color-danger-solid); color: var(--color-on-solid); }
+.button.danger:hover:not(:disabled) { background: var(--color-danger-solid-hover); border-color: var(--color-danger-solid-hover); color: var(--color-on-solid); }
+.button.primary:disabled:hover { background: var(--color-brand-solid); border-color: var(--color-brand-solid); color: var(--color-on-solid); }
+.button.danger:disabled:hover { background: var(--color-danger-solid); border-color: var(--color-danger-solid); color: var(--color-on-solid); }
+.button.small-btn { min-height: var(--control-height-sm); padding: 0 var(--space-md); font-size: var(--font-size-sm); border-radius: var(--radius-sm); }
+/* 枠のないボタン（一覧の上の絞り込み「部署 ▾」・ヘッダーの中の操作）。.applied は条件を選択している状態 */
+.button.ghost { display: inline-flex; border-color: transparent; background: none; color: var(--color-text-strong); }
+.button.ghost:hover { border-color: transparent; }
+.button.ghost.applied { background: var(--color-brand-tint); color: var(--color-brand); }
+/* 押すとメニューが開くボタン（右に下向きの山形）。details[open] では上向き */
+.has-caret::after {
+  content: ''; width: 0.4em; height: 0.4em; margin: -0.2em 0 0 var(--space-2xs); flex: none;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+details[open] > .has-caret::after { margin-top: 0.2em; transform: rotate(-135deg); }
+/* ボタンの中のアイコン（文字の左に置く。アイコンだけのボタンは .icon-button） */
+.button svg { width: var(--icon-size); height: var(--icon-size); flex: none; }
+.button.small-btn svg { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+/* アイコンだけの丸いボタン（ヘルプ・お知らせ）。必ず aria-label を付ける。.has-dot は右上に未読の点 */
+.icon-button {
+  position: relative; display: inline-grid; place-items: center; flex: none; width: var(--control-height); height: var(--control-height); padding: 0;
+  border: none; border-radius: var(--radius-full); background: none; color: var(--color-text-muted); cursor: pointer; text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+.icon-button:hover { background: var(--color-brand-tint); color: var(--color-brand-hover); }
+.icon-button svg { width: var(--icon-size); height: var(--icon-size); }
+.icon-button.has-dot::after {
+  content: ''; position: absolute; top: var(--space-sm); right: var(--space-sm); width: var(--dot-size); height: var(--dot-size);
+  border-radius: var(--radius-full); background: var(--color-danger-line); box-shadow: 0 0 0 2px var(--color-surface);
+}
+.link { background: none; border: none; color: var(--color-brand); cursor: pointer; padding: 0; font: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--color-brand-hover); }
+.choice {
+  display: flex; align-items: center; gap: var(--space-md); padding: var(--space-lg) var(--space-xl);
+  background: var(--color-field); border: var(--border-width) solid var(--color-border-soft); border-radius: var(--radius-lg);
+  color: var(--color-text-strong); font-weight: var(--font-weight-bold); text-decoration: none;
+  transition: border-color var(--transition), background var(--transition);
+}
+.choice::after { content: '→'; margin-left: auto; color: var(--color-brand); font-size: var(--font-size-lg); transition: transform var(--transition); }
+.choice:hover { background: var(--color-brand-tint); border-color: var(--color-brand-hover); color: var(--color-brand-hover); }
+.choice:hover::after { transform: translateX(var(--space-2xs)); }
+
+/* ── フォーム ── */
+.form { display: grid; gap: var(--space-xl); margin-top: var(--space-lg); }
+.form label, section > label, .form-field { display: grid; gap: var(--space-xs); font-weight: var(--font-weight-bold); color: var(--color-text-strong); }
+/* ラベルの中の補足・誤りは太字にしない */
+:is(.form label, section > label, .form-field) > .small { font-weight: normal; }
+label.check, label.radio {
+  display: flex; gap: var(--space-sm); align-items: flex-start; font-weight: normal; color: var(--color-text); cursor: pointer;
+}
+label.check > input, label.radio > input { margin-top: calc((var(--line-height) * 1em - var(--check-size)) / 2); }
+/*
+ * 横並びのフォーム（項目名を左の列、入力欄を右の列。管理画面の設定など項目が多いフォーム）。640px 以下は縦に並ぶ
+ * 中の label・.form-field（<Field>）が対象。fieldset は legend を項目名の列に置く
+ */
+@media (min-width: 641px) {
+  .form.aligned > :is(label:not(.check):not(.radio), .form-field) { grid-template-columns: var(--label-width) minmax(0, 1fr); column-gap: var(--space-2xl); align-items: start; }
+  .form.aligned > :is(label:not(.check):not(.radio), .form-field) > :first-child { padding-top: var(--space-xs); }
+  .form.aligned > :is(label:not(.check):not(.radio), .form-field) > :not(:first-child) { grid-column: 2; }
+  .form.aligned > :is(label.check, label.radio, .form-actions, .message-box) { margin-left: calc(var(--label-width) + var(--space-2xl)); }
+}
+
+/* ファイルを選択するボタン（label.button の中に .visually-hidden の input type=file。キーボードで選択したときは枠を表示する） */
+.file-button { cursor: pointer; }
+.file-button:focus-within { box-shadow: var(--focus-ring); }
+.file-button:has(input:disabled) { cursor: not-allowed; opacity: 0.6; }
+
+/* ファイルのドロップ領域（React は <FileDrop>）：点線の枠・コラムの地・丸いアイコン・「〇〇をここにドラッグ＆ドロップ」と「ファイルを選択」。
+   .is-over：受け付けるファイルを重ねている（ブランド色の枠と淡い地）、.is-invalid：種類が合わない・いまは受け付けない（注意の色）、
+   .is-selected：1つ選択した後（実線の枠と淡い緑）、.compact：低い形。指で操作する端末では点線とアイコンをやめる */
+.file-drop-wrap { font-weight: normal; color: var(--color-text); }
+.file-drop {
+  display: flex; gap: var(--space-md); align-items: center; min-height: var(--file-drop-min-height);
+  padding: var(--space-lg); border: calc(var(--border-width) * 2) dashed var(--color-border); border-radius: var(--radius-lg);
+  background: var(--color-column); transition: border-color var(--transition), background var(--transition);
+}
+.file-drop.compact { min-height: 0; padding: var(--space-md); }
+.file-drop.is-selected { border-style: solid; border-color: var(--color-success-line); background: var(--color-success-soft); }
+.file-drop.is-over { border-color: var(--color-brand); background: var(--color-brand-tint); }
+.file-drop.is-invalid { border-color: var(--color-danger-line); background: var(--color-danger-soft); cursor: not-allowed; }
+.file-drop-icon {
+  flex: none; display: grid; place-items: center; width: var(--file-drop-icon-size); height: var(--file-drop-icon-size);
+  border-radius: var(--radius-full); background: var(--color-surface); color: var(--color-text-muted); transition: color var(--transition);
+}
+.file-drop-icon svg { width: var(--icon-size); height: var(--icon-size); }
+.file-drop.compact .file-drop-icon { width: calc(var(--file-drop-icon-size) * 0.75); height: calc(var(--file-drop-icon-size) * 0.75); }
+.file-drop.is-over .file-drop-icon { color: var(--color-brand); }
+.file-drop.is-selected .file-drop-icon { color: var(--color-success); }
+.file-drop.is-invalid .file-drop-icon { color: var(--color-danger); }
+.file-drop-body { display: grid; gap: var(--space-xs); min-width: 0; }
+.file-drop-body p { margin: 0; }
+.file-drop-title { font-weight: var(--font-weight-bold); color: var(--color-text-strong); overflow-wrap: anywhere; }
+.file-drop.is-invalid .file-drop-title { color: var(--color-danger); }
+/* ファイルを重ねているあいだは、ボタンを薄くしてドロップを枠で受ける */
+.file-drop.is-over .file-drop-actions, .file-drop.is-invalid .file-drop-actions { pointer-events: none; opacity: 0.4; }
+.file-drop-hint { margin: var(--space-xs) 0 0; }
+.file-drop-error { margin: var(--space-xs) 0 0; color: var(--color-danger); }
+@media (pointer: coarse) {
+  .file-drop { min-height: 0; padding: var(--space-md); border-width: var(--border-width); border-style: solid; }
+  .file-drop-icon { display: none; }
+}
+
+/* 送信ボタンの行（主要な操作を左に、キャンセルを続けて）。.sticky は長いフォームで画面の下に貼りつける */
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); padding-top: var(--space-lg); border-top: var(--divider); }
+.form-actions.sticky {
+  position: sticky; bottom: 0; z-index: 1; margin: 0 calc(-1 * var(--space-2xl)) calc(-1 * var(--space-2xl));
+  padding: var(--space-md) var(--space-2xl); background: var(--color-surface); border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+}
+.form.aligned > .form-actions.sticky { margin-left: calc(-1 * var(--space-2xl)); padding-left: calc(var(--label-width) + 2 * var(--space-2xl)); }
+@media (max-width: 640px) {
+  .form-actions.sticky { margin: 0 calc(-1 * var(--space-lg)) calc(-1 * var(--space-2xl)); padding: var(--space-md) var(--space-lg); }
+  .form.aligned > .form-actions.sticky { margin-left: calc(-1 * var(--space-lg)); padding-left: var(--space-lg); }
+}
+.filters { display: flex; gap: var(--space-sm); flex-wrap: wrap; align-items: center; margin: 0 0 var(--space-lg); }
+.filters input:not([type='checkbox']):not([type='radio']) { width: 11em; }
+.filters input:not([type='checkbox']):not([type='radio']):first-child { width: 18em; }
+.filters label.check { align-items: center; white-space: nowrap; padding: 0 var(--space-xs); }
+.filters label.check > input { margin-top: 0; }
+.suggest {
+  list-style: none; margin: 0; padding: var(--space-2xs); border: var(--divider); border-radius: var(--radius-md);
+  max-height: 280px; overflow-y: auto; background: var(--color-surface); box-shadow: var(--shadow-float);
+}
+.suggest button {
+  display: grid; width: 100%; text-align: left; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm);
+  background: none; border: none; color: var(--color-text); font: inherit; line-height: var(--line-height-tight); cursor: pointer;
+}
+.suggest button:hover, .suggest button:focus { background: var(--color-hover); }
+
+/* ── ナビゲーション ── */
+/* タブ：下線で現在地を示す（選択中は太い下線とブランド色の文字、マウスを載せると淡い地と細い下線） */
+.tabs {
+  display: flex; gap: var(--space-2xs); margin: 0 0 var(--space-2xl);
+  border-bottom: var(--divider); overflow-x: auto; scrollbar-width: none;
+}
+.tabs a {
+  position: relative; display: inline-flex; align-items: center; min-height: var(--tab-height); padding: 0 var(--space-lg);
+  border-radius: var(--radius-md) var(--radius-md) 0 0; white-space: nowrap;
+  color: var(--color-text-muted); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+.tabs a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: transparent; transition: background var(--transition);
+}
+.tabs a:hover { background: var(--color-hover); color: var(--color-text-strong); }
+.tabs a:hover::after { background: var(--color-border-soft); }
+.tabs a.active { color: var(--color-brand); }
+.tabs a.active::after { height: 3px; background: var(--color-brand-current); }
+.pager { margin-top: var(--space-lg); justify-content: center; font-size: var(--font-size-sm); }
+/* パンくず（nav.breadcrumb > ol > li。いまのページは aria-current="page" の span） */
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: var(--space-2xs); list-style: none; margin: 0; padding: 0; font-size: var(--font-size-sm); color: var(--color-text-muted); }
+.breadcrumb li + li::before { content: '›'; margin-right: var(--space-2xs); }
+.breadcrumb a { color: var(--color-text-muted); }
+.breadcrumb a:hover { color: var(--color-brand-hover); }
+
+/*
+ * ヘッダーのメニュー（ページがいくつもあるサイト。広い画面で横に並べる）。下にページがある項目は、マウスを載せるかフォーカスすると一覧が出る。
+ * 980px 以下では隠し、ハンバーガーメニュー（.nav-toggle・.nav-screen）に切り替える（下の @media）
+ */
+.header-nav { margin-left: auto; }
+.header-nav ~ .header-actions { margin-left: 0; }
+.header-nav > ul { display: flex; gap: var(--space-2xs); list-style: none; margin: 0; padding: 0; }
+.header-nav-item { position: relative; }
+.header-nav-item > a {
+  display: inline-flex; align-items: center; min-height: var(--control-height); padding: 0 var(--space-md); border-radius: var(--radius-md);
+  color: var(--color-text); font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); text-decoration: none; white-space: nowrap;
+  transition: background var(--transition), color var(--transition);
+}
+.header-nav-item > a:hover { background: var(--color-hover); color: var(--color-text-strong); }
+/* いまいるセクション：タブと同じ、ブランド色の文字と下線 */
+.header-nav-item.active > a { color: var(--color-brand); box-shadow: inset 0 -3px 0 var(--color-brand-current); border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.header-nav-item.has-children > a::after { content: '▾'; margin-left: var(--space-2xs); font-size: var(--font-size-xs); color: var(--color-text-muted); }
+.header-nav-sub {
+  display: none; position: absolute; top: 100%; left: 0; min-width: 12rem; z-index: var(--z-header);
+  list-style: none; margin: 0; padding: var(--space-2xs); background: var(--color-surface); border-radius: var(--radius-md); box-shadow: var(--shadow-float);
+}
+.header-nav-item:hover > .header-nav-sub, .header-nav-item:focus-within > .header-nav-sub { display: block; }
+.header-nav-sub a { display: block; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-sm); color: var(--color-text); font-size: var(--font-size-sm); text-decoration: none; }
+.header-nav-sub a:hover { background: var(--color-hover); color: var(--color-text-strong); }
+.header-nav a[aria-current='page'] { color: var(--color-brand); }
+
+/*
+ * ハンバーガーメニュー（狭い画面のサイトのメニュー）。ヘッダーの .nav-toggle を押すと、ヘッダーの下に .nav-screen が画面いっぱいに開く。
+ * 素の HTML は js/nav.js が開閉する（aria-expanded・hidden を切り替える）。.nav-toggle を表示する画面の幅は、使う側の CSS で決める
+ */
+.nav-toggle {
+  display: inline-grid; place-items: center; width: var(--control-height); height: var(--control-height); flex: none; padding: 0;
+  border: none; border-radius: var(--radius-full); background: none; color: var(--color-text-strong); cursor: pointer;
+  transition: background var(--transition);
+}
+@media (hover: hover) { .nav-toggle:hover { background: var(--color-hover); } } /* タッチの画面では、押したあとに地が残らないように */
+/* 3本線。開いているあいだは × */
+.nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after {
+  display: block; width: 20px; height: 2px; border-radius: var(--radius-full); background: currentColor;
+  transition: transform var(--transition), background var(--transition);
+}
+.nav-toggle-bars { position: relative; }
+.nav-toggle-bars::before, .nav-toggle-bars::after { content: ''; position: absolute; left: 0; }
+.nav-toggle-bars::before { transform: translateY(-6px); }
+.nav-toggle-bars::after { transform: translateY(6px); }
+.nav-toggle[aria-expanded='true'] .nav-toggle-bars { background: transparent; }
+.nav-toggle[aria-expanded='true'] .nav-toggle-bars::before { transform: rotate(45deg); }
+.nav-toggle[aria-expanded='true'] .nav-toggle-bars::after { transform: rotate(-45deg); }
+
+/* ヘッダーの下に重ねるメニューの画面（.app-header の外、直後に置く。ヘッダーのぼかしの中に置くと位置がずれる） */
+.nav-screen {
+  position: fixed; inset: calc(var(--header-height) + var(--border-width)) 0 0; z-index: var(--z-header);
+  overflow-y: auto; overscroll-behavior: contain; background: var(--color-surface);
+  animation: nav-screen-in var(--transition);
+}
+.nav-screen[hidden] { display: none; }
+@keyframes nav-screen-in { from { opacity: 0; transform: translateY(calc(-1 * var(--space-sm))); } }
+.nav-screen-inner { max-width: var(--layout-narrow); margin: 0 auto; padding: var(--space-lg) var(--space-2xl) var(--space-4xl); }
+.nav-screen-list, .nav-screen-list ul { list-style: none; margin: 0; padding: 0; }
+.nav-screen-list > li { border-bottom: var(--divider); }
+.nav-screen-row { display: flex; align-items: center; gap: var(--space-sm); }
+.nav-screen-list a {
+  display: flex; align-items: center; flex: 1; min-height: var(--control-height); padding: var(--space-sm) 0;
+  color: var(--color-text-strong); font-weight: var(--font-weight-bold); text-decoration: none;
+}
+.nav-screen-list ul { padding: 0 0 var(--space-md) var(--space-lg); }
+.nav-screen-list ul a { min-height: 0; padding: var(--space-sm) 0; color: var(--color-text); font-size: var(--font-size-sm); font-weight: var(--font-weight-medium); }
+.nav-screen-list a:hover { color: var(--color-brand-hover); }
+.nav-screen-list a[aria-current='page'] { color: var(--color-brand); font-weight: var(--font-weight-bold); }
+/* 下のページを開く ＋（開いているあいだは −） */
+.nav-screen-expand {
+  position: relative; width: var(--control-height); height: var(--control-height); flex: none; padding: 0;
+  border: none; border-radius: var(--radius-full); background: none; color: var(--color-text-muted); cursor: pointer;
+  transition: background var(--transition);
+}
+@media (hover: hover) { .nav-screen-expand:hover { background: var(--color-hover); color: var(--color-text-strong); } }
+.nav-screen-expand::before, .nav-screen-expand::after {
+  content: ''; position: absolute; top: 50%; left: 50%; width: 14px; height: 2px; margin: -1px 0 0 -7px;
+  border-radius: var(--radius-full); background: currentColor; transition: transform var(--transition);
+}
+.nav-screen-expand::after { transform: rotate(90deg); }
+.nav-screen-expand[aria-expanded='true']::after { transform: rotate(0deg); }
+/* メニューの下：表示の切り替え・ログインなど */
+.nav-screen-footer { display: grid; gap: var(--space-lg); margin-top: var(--space-2xl); }
+.nav-screen-theme {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-md);
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-lg); border-radius: var(--radius-md);
+  background: var(--color-column); color: var(--color-text-muted); font-size: var(--font-size-sm);
+}
+/* 開いているあいだは後ろのページをスクロールさせない（js/nav.js が html に付ける） */
+html.nav-open, html.nav-open body { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-screen { animation: none; }
+  .nav-toggle-bars, .nav-toggle-bars::before, .nav-toggle-bars::after, .nav-screen-expand::after { transition: none; }
+}
+/*
+ * ヘッダーのメニュー（.header-nav）があるときの切り替え（ブレークポイントは 980px）：
+ * 広い画面は横に並べ、ハンバーガーメニューは表示しない。980px 以下はハンバーガーメニューにし、表示の切り替えはメニューの中（.nav-screen-theme）に移す
+ */
+@media (min-width: 981px) {
+  .app-header:has(.header-nav) .nav-toggle, .app-header:has(.header-nav) + .nav-screen { display: none; }
+}
+@media (max-width: 980px) {
+  .header-nav { display: none; }
+  .app-header:has(.header-nav) .header-actions > .theme-toggle { display: none; }
+}
+
+/* ── 表 ── */
+/* position: relative：中の .visually-hidden（position: absolute）が表の外に出て、ページが横にはみ出さないように */
+.table-wrap { position: relative; overflow-x: auto; margin: 0 calc(var(--space-md) * -1); padding: 0 var(--space-md); }
+tr.clickable { cursor: pointer; transition: background var(--transition); }
+tr.clickable:hover { background: var(--color-hover); }
+tr.mismatch { background: var(--color-danger-soft); }
+tr.partial { background: var(--color-warning-soft); }
+td a { text-decoration: none; font-weight: var(--font-weight-medium); }
+td a:hover { text-decoration: underline; }
+table.compare td:first-child { color: var(--color-text-muted); white-space: nowrap; }
+
+/*
+ * 表をカードに入れる（管理画面の一覧。docs/catalog.md §3.5・§8.1）。表を端から端まで広げ、上に件数・操作の帯、下にページ送りの帯
+ *   div.table-card > div.table-card-bar（選択中は .bulk） + div.table-wrap > table + div.table-card-foot
+ */
+.table-card {
+  background: var(--color-surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  margin-bottom: var(--space-lg); overflow: hidden;
+}
+.table-card > .table-wrap { margin: 0; padding: 0; }
+.table-card :is(th, td):first-child { padding-left: var(--space-xl); }
+.table-card :is(th, td):last-child { padding-right: var(--space-xl); }
+.table-card td { vertical-align: middle; }
+.table-card-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-md);
+  min-height: calc(var(--control-height) + 2 * var(--space-sm)); padding: var(--space-sm) var(--space-xl);
+  border-bottom: var(--divider); font-size: var(--font-size-sm); color: var(--color-text-muted);
+}
+/* 行を選択しているあいだの一括操作の帯（淡いブランド色。左に「n 件を選択中」、続けて操作） */
+.table-card-bar.bulk { justify-content: flex-start; background: var(--color-brand-tint); color: var(--color-text-strong); font-weight: var(--font-weight-bold); }
+.table-card-foot { display: flex; justify-content: center; padding: var(--space-sm) var(--space-xl); border-top: var(--divider); }
+.table-card-foot .pager { margin: 0; }
+/* チェックボックスの列（一括操作。見出しの行は「表示中の行をすべて選択」） */
+:is(th, td).check-cell { width: 1%; padding-right: 0; }
+:is(th, td).check-cell > input { display: block; }
+/* 数値の列（金額・件数）は右にそろえる。行の操作の列は右に寄せて折り返さない */
+:is(th, td).num { text-align: right; }
+:is(th, td).actions-cell { width: 1%; text-align: right; white-space: nowrap; }
+tr.selected, tr.selected:hover { background: var(--color-brand-tint); }
+/* 並べ替えられる列：th[aria-sort] の中に button.sort。並べ替えている列は濃い文字と向きの矢印、ほかの列は淡い矢印 */
+button.sort {
+  display: inline-flex; align-items: center; gap: var(--space-xs); margin: 0 calc(-1 * var(--space-xs)); padding: var(--space-2xs) var(--space-xs);
+  border: none; border-radius: var(--radius-sm); background: none; color: inherit; font: inherit; font-weight: inherit; white-space: nowrap; cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+button.sort:hover { background: var(--color-hover); color: var(--color-text-strong); }
+button.sort::after {
+  content: ''; width: 0.4em; height: 0.4em; margin-top: -0.2em; flex: none;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); opacity: 0.4;
+}
+th[aria-sort='ascending'], th[aria-sort='descending'] { color: var(--color-text-strong); }
+th[aria-sort='ascending'] button.sort::after { margin: 0.2em 0 0; transform: rotate(-135deg); opacity: 1; color: var(--color-brand); }
+th[aria-sort='descending'] button.sort::after { opacity: 1; color: var(--color-brand); }
+
+/* ── 検索・絞り込み（一覧の上。docs/catalog.md §3.3・§8.2） ── */
+/* 一覧の上の帯：左に表示の切り替え（.segmented）、右に絞り込みと検索。狭い画面では折り返す */
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); margin: 0 0 var(--space-lg); }
+/* 絞り込みと検索のまとまり：右に寄せて1行に並べる。表示の切り替えと同じ行に入らなければ、まとまりごと次の行へ（640px 以下はまとまりの中でも折り返す） */
+.toolbar-group { display: flex; flex: 1 1 auto; flex-wrap: nowrap; align-items: center; justify-content: flex-end; gap: var(--space-sm); margin: 0; }
+.toolbar-group > :not(.search-field) { flex: none; }
+.toolbar .search-field { flex: 0 1 20rem; min-width: 12rem; }
+@media (max-width: 640px) {
+  .toolbar-group { flex-wrap: wrap; justify-content: flex-start; }
+  .toolbar .search-field { flex: 1 1 100%; }
+}
+/* 虫めがねつきの検索欄（span.search-field > input[type=search]）。キーの案内（.kbd）を右端に置ける */
+.search-field { position: relative; display: flex; align-items: center; min-width: 0; }
+.search-field::before {
+  content: ''; position: absolute; left: var(--space-md); width: var(--icon-size-sm); height: var(--icon-size-sm); pointer-events: none;
+  background: var(--color-text-muted); -webkit-mask: var(--icon-search) center / contain no-repeat; mask: var(--icon-search) center / contain no-repeat;
+}
+.search-field > input { width: 100%; padding-left: calc(var(--space-md) + var(--icon-size-sm) + var(--space-sm)); }
+.search-field > input:has(+ .kbd) { padding-right: calc(var(--space-md) + 3em); }
+.search-field > .kbd { position: absolute; right: var(--space-sm); pointer-events: none; }
+.kbd {
+  display: inline-flex; align-items: center; padding: 0 var(--space-xs); border: var(--border-width) solid var(--color-border-soft); border-radius: var(--radius-sm);
+  background: var(--color-field); color: var(--color-text-muted); font: inherit; font-size: var(--font-size-xs); line-height: var(--line-height-tight); white-space: nowrap;
+}
+/* 表示の切り替え（同じ一覧を状態で分ける：すべて・利用中・停止中）。選択しているものは白い地と枠。画面の切り替えは .tabs */
+.segmented { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: 0; padding: 0; }
+.segmented > :is(a, button) {
+  display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--control-height); padding: 0 var(--space-lg);
+  border: var(--border-width) solid transparent; border-radius: var(--radius-md); background: none; color: var(--color-text-muted);
+  font: inherit; font-size: var(--font-size-sm); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); text-decoration: none; white-space: nowrap;
+  cursor: pointer; transition: background var(--transition), color var(--transition);
+}
+.segmented > :is(a, button):hover { background: var(--color-hover); color: var(--color-text-strong); }
+.segmented > :is([aria-current='page'], [aria-pressed='true']) {
+  background: var(--color-surface); border-color: var(--color-border-soft); color: var(--color-text-strong); box-shadow: var(--shadow-card);
+}
+.segmented .count { font-weight: normal; }
+/* ドロップダウン（details.dropdown > summary + div.dropdown-menu）。外を押す・Esc・項目を押すと閉じる（React は <AppShell>・<ConsoleShell>、素の HTML は js/console.js） */
+.dropdown { position: relative; display: inline-block; }
+.dropdown > summary { list-style: none; }
+.dropdown > summary::-webkit-details-marker { display: none; }
+.dropdown-menu {
+  position: absolute; top: calc(100% + var(--space-2xs)); left: 0; z-index: var(--z-dropdown);
+  display: grid; min-width: 12rem; max-height: 20rem; overflow-y: auto; padding: var(--space-2xs);
+  background: var(--color-surface); border: var(--divider); border-radius: var(--radius-md); box-shadow: var(--shadow-float);
+  color: var(--color-text); font-size: var(--font-size-sm); font-weight: normal; line-height: var(--line-height-tight); white-space: nowrap;
+}
+.dropdown-menu.end { left: auto; right: 0; }
+.dropdown-menu > :is(a, button), .dropdown-menu > label.check {
+  display: flex; align-items: center; gap: var(--space-sm); width: 100%; padding: var(--space-sm) var(--space-md);
+  border: none; border-radius: var(--radius-sm); background: none; color: var(--color-text); font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+}
+.dropdown-menu > :is(a, button, label.check):hover { background: var(--color-hover); color: var(--color-text-strong); }
+.dropdown-menu > label.check > input { margin-top: 0; }
+.dropdown-menu > button.danger { color: var(--color-danger); }
+.dropdown-menu > hr { width: 100%; margin: var(--space-2xs) 0; border: none; border-top: var(--divider); }
+.dropdown-label { padding: var(--space-xs) var(--space-md) var(--space-2xs); color: var(--color-text-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); }
+/* 適用中の絞り込みの条件（押すとその条件を解除する ×）。条件が1つ以上あるときだけ表示し、最後に「すべて解除」 */
+.filter-tags { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); margin: calc(-1 * var(--space-sm)) 0 var(--space-lg); font-size: var(--font-size-sm); }
+.filter-tag {
+  display: inline-flex; align-items: center; gap: var(--space-xs); min-height: var(--control-height-sm); padding: 0 var(--space-sm) 0 var(--space-md);
+  border: var(--border-width) solid var(--color-border-soft); border-radius: var(--radius-full); background: var(--color-field); color: var(--color-text-strong);
+  font: inherit; text-decoration: none; cursor: pointer; transition: background var(--transition), border-color var(--transition);
+}
+.filter-tag::after { content: '×'; color: var(--color-text-muted); font-size: var(--font-size-base); line-height: 1; }
+.filter-tag:hover { background: var(--color-brand-tint); border-color: var(--color-brand-hover); }
+
+/* ── 状態の表示 ── */
+.badge {
+  display: inline-flex; align-items: center; justify-content: center; padding: 0 var(--space-sm); margin: 0 var(--space-2xs) 0 0;
+  min-width: 3.5em; min-height: 22px; border-radius: var(--radius-sm); vertical-align: middle;
+  border: var(--border-width) solid var(--color-neutral-line);
+  font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); white-space: nowrap;
+  background: var(--color-surface); color: var(--color-text-muted);
+}
+/* 状態のバッジ：枠と文字を状態の色に、地は淡い色（色だけでなく文字でも伝える） */
+.badge.ok { color: var(--color-success); border-color: var(--color-success-line); background: var(--color-success-soft); }
+.badge.warn { color: var(--color-warning); border-color: var(--color-warning-line); background: var(--color-warning-soft); }
+.badge.ng { color: var(--color-danger); border-color: var(--color-danger-line); background: var(--color-danger-soft); }
+.badge.none { color: var(--color-text-muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--tile-min)), 1fr)); gap: var(--space-md); }
+.tile {
+  position: relative; display: grid; align-content: start; gap: var(--space-2xs); padding: var(--space-xl) var(--space-2xl);
+  background: var(--color-surface); border: var(--border-width) solid transparent; border-radius: var(--radius-lg); box-shadow: var(--shadow-card);
+  color: var(--color-text); text-decoration: none; transition: border-color var(--transition), background var(--transition);
+}
+a.tile[href]:hover { background: var(--color-hover); border-color: var(--color-brand-hover); color: var(--color-text); }
+a.tile[href]::after { content: '→'; position: absolute; right: var(--space-xl); top: var(--space-xl); color: var(--color-brand); font-size: var(--font-size-lg); }
+.tile-title { color: var(--color-text-strong); font-size: var(--font-size-base); font-weight: var(--font-weight-bold); line-height: var(--line-height-tight); padding-right: var(--space-xl); }
+.tile-value { font-size: var(--font-size-display); font-weight: var(--font-weight-heavy); color: var(--color-text-strong); line-height: var(--line-height-tight); font-variant-numeric: tabular-nums; }
+.env-badge {
+  flex: none; padding: 2px var(--space-sm); border-radius: var(--radius-full); background: var(--color-env); color: var(--color-on-solid);
+  font-size: var(--font-size-xs); font-weight: var(--font-weight-heavy); line-height: var(--line-height-tight); letter-spacing: 0.04em; white-space: nowrap;
+}
+/* 状態の点と文字（行の多い表で、.badge より静かに状態を見せる）。点の色は .badge と同じ意味、文字は本文の色 */
+.status-dot { display: inline-flex; align-items: center; gap: var(--space-xs); white-space: nowrap; color: var(--color-text); }
+.status-dot::before { content: ''; flex: none; width: var(--dot-size); height: var(--dot-size); border-radius: var(--radius-full); background: var(--color-neutral-line); }
+.status-dot:is(.ok, .warn, .ng, .none) { color: var(--color-text); }
+.status-dot.ok::before { background: var(--color-success-line); }
+.status-dot.warn::before { background: var(--color-warning-line); }
+.status-dot.ng::before { background: var(--color-danger-line); }
+.status-dot.none { color: var(--color-text-muted); }
+/* 分類の札（ロール・区分・タグ。状態ではないもの）。灰色の丸い札。.tag.brand は目立たせたい分類（管理者・「管理コンソール」の表示） */
+.tag {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 0 var(--space-sm); border-radius: var(--radius-full);
+  background: var(--color-column); color: var(--color-text); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight); white-space: nowrap; vertical-align: middle;
+}
+.tag.brand { background: var(--color-brand-tint); color: var(--color-brand); }
+/* 件数（見出しの横・表示の切り替えの中）。<span class="count">60<span class="visually-hidden">件</span></span> */
+.count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 1.75em; padding: 0 var(--space-xs); border-radius: var(--radius-full);
+  background: var(--color-column); color: var(--color-text-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold);
+  line-height: 1.6; font-variant-numeric: tabular-nums;
+}
+/* 人の丸いアイコン（写真があれば img.avatar、なければ名字の1文字）と、名前＋補足（メールアドレス）の組 */
+.avatar {
+  display: inline-grid; place-items: center; flex: none; width: var(--avatar-size); height: var(--avatar-size); border-radius: var(--radius-full);
+  background: var(--color-brand-tint); color: var(--color-brand); font-size: var(--font-size-xs); font-weight: var(--font-weight-bold); line-height: 1;
+  overflow: hidden; object-fit: cover;
+}
+.avatar.sm { width: var(--avatar-size-sm); height: var(--avatar-size-sm); }
+.avatar.lg { width: var(--avatar-size-lg); height: var(--avatar-size-lg); font-size: var(--font-size-sm); }
+.person { display: inline-flex; align-items: center; gap: var(--space-md); min-width: 0; max-width: 100%; text-align: left; vertical-align: middle; }
+.person-text { display: grid; min-width: 0; line-height: var(--line-height-tight); }
+.person-name, .person-sub { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.person-name { color: var(--color-text-strong); font-weight: var(--font-weight-bold); }
+a.person { color: var(--color-text-strong); text-decoration: none; }
+a.person:hover .person-name { color: var(--color-brand-hover); text-decoration: underline; }
+/* 表の中では名前を省略せず、列の幅を名前に合わせる（表は横にスクロールする） */
+td .person-text { min-width: auto; }
+td :is(.person-name, .person-sub) { overflow: visible; }
+tr.selected .avatar { background: var(--color-surface); }
+.person-sub { color: var(--color-text-muted); font-size: var(--font-size-xs); }
+
+/* ── 知らせ（docs/catalog.md §8.5） ── */
+/* 画面の中に置く知らせ（説明・成功・注意・エラー）。淡い地と状態の色の枠。中の .message-title は太字の1行目 */
+.message-box {
+  display: grid; gap: var(--space-2xs); margin: 0 0 var(--space-lg); padding: var(--space-md) var(--space-lg);
+  border: var(--border-width) solid var(--color-brand-current); border-radius: var(--radius-md); background: var(--color-brand-tint);
+  color: var(--color-text); font-size: var(--font-size-sm);
+}
+.message-box:is(.info, .ok, .warn, .ng) { color: var(--color-text); }
+.message-box > * { margin: 0; }
+.form > .message-box { margin-bottom: 0; }
+.message-box ul { padding-left: 1.2em; }
+.message-box.ok { border-color: var(--color-success-line); background: var(--color-success-soft); }
+.message-box.warn { border-color: var(--color-warning-line); background: var(--color-warning-soft); }
+.message-box.ng { border-color: var(--color-danger-line); background: var(--color-danger-soft); }
+.message-title { color: var(--color-text-strong); font-weight: var(--font-weight-bold); }
+/* 画面の下に一時的に表示する短い知らせ（保存しました・失敗しました）。React は toast()（<AppShell>・<ConsoleShell> が置く .toast-region） */
+.toast-region {
+  position: fixed; z-index: var(--z-toast); left: 50%; bottom: var(--space-2xl); transform: translateX(-50%);
+  display: grid; gap: var(--space-sm); width: min(var(--layout-toast), calc(100vw - 2 * var(--space-lg))); pointer-events: none;
+}
+.toast-list { display: grid; gap: var(--space-sm); }
+.toast-list:empty { display: none; }
+.toast {
+  display: flex; align-items: flex-start; gap: var(--space-md); padding: var(--space-md) var(--space-md) var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md); background: var(--color-ink); color: var(--color-on-solid); box-shadow: var(--shadow-float);
+  font-size: var(--font-size-sm); line-height: var(--line-height-tight); pointer-events: auto; animation: toast-in var(--transition);
+}
+.toast.ng { background: var(--color-danger-solid); }
+.toast-text { flex: 1; padding: var(--space-2xs) 0; }
+.toast-close {
+  flex: none; width: var(--control-height-sm); height: var(--control-height-sm); margin: calc(-1 * var(--space-2xs)) 0; padding: 0;
+  border: none; border-radius: var(--radius-full); background: none; color: inherit; font: inherit; font-size: var(--font-size-lg); line-height: 1; cursor: pointer;
+}
+.toast-close:hover { background: var(--color-ink-hover); }
+.toast.ng .toast-close:hover { background: var(--color-danger-solid-hover); }
+@keyframes toast-in { from { opacity: 0; transform: translateY(var(--space-sm)); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+
+/* 空の状態（一覧に1件もない・検索に当てはまるものがない）。表の代わりに置く。何をすればよいかの操作を添える */
+.empty-state { display: grid; justify-items: center; gap: var(--space-sm); padding: var(--space-4xl) var(--space-2xl); text-align: center; }
+.empty-state > * { margin: 0; }
+.empty-state-title { color: var(--color-text-strong); font-size: var(--font-size-base); font-weight: var(--font-weight-bold); }
+.empty-state > p:not(.empty-state-title) { max-width: 32rem; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+.empty-state > .row { justify-content: center; margin-top: var(--space-sm); }
+
+/* ── 文書（規約などへのリンク・お知らせの本文） ── */
+.doc-links { margin: var(--space-2xs) 0; padding-left: 1.2em; }
+.notice { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--color-column); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); }
+
+/* 長い文章（Markdown を変換した本文・規約・お知らせ）。見出し・段落・箇条書き・引用・コード・表・画像の余白。カードにするときは .card と組み合わせる */
+.prose { overflow-wrap: anywhere; }
+.prose > :first-child { margin-top: 0; }
+.prose > :last-child { margin-bottom: 0; }
+.prose h2 { font-size: var(--font-size-lg); margin: var(--space-3xl) 0 var(--space-md); padding-bottom: var(--space-sm); border-bottom: var(--divider); scroll-margin-top: calc(var(--header-height) + var(--space-lg)); }
+.prose h3 { font-size: var(--font-size-base); margin: var(--space-2xl) 0 var(--space-sm); scroll-margin-top: calc(var(--header-height) + var(--space-lg)); }
+.prose h4 { font-size: var(--font-size-base); margin: var(--space-xl) 0 var(--space-xs); color: var(--color-text-strong); }
+.prose :where(p, ul, ol, blockquote, pre, .table-wrap) { margin: 0 0 var(--space-lg); } /* :where で詳細度を .prose だけに（下の li の中の箇条書きの余白が勝つように） */
+.prose :is(ul, ol) { padding-left: 1.5em; }
+.prose li + li, .prose li > :is(ul, ol) { margin-top: var(--space-2xs); }
+.prose li > :is(ul, ol) { margin-bottom: 0; }
+.prose blockquote { padding: var(--space-md) var(--space-lg); border-left: 3px solid var(--color-brand-current); background: var(--color-column); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose code { padding: 0 var(--space-2xs); border-radius: var(--radius-sm); background: var(--color-column); font-size: var(--font-size-sm); }
+.prose pre { padding: var(--space-md) var(--space-lg); border-radius: var(--radius-md); background: var(--color-column); overflow-x: auto; }
+.prose pre code { padding: 0; background: none; }
+.prose hr { border: none; border-top: var(--divider); margin: var(--space-2xl) 0; }
+.prose img { max-width: 100%; height: auto; }
+.prose :is(th, td) { white-space: normal; }
+.prose :is(th, td):first-child { white-space: nowrap; } /* 1列目（項目名）は折り返さない。表は .table-wrap で横にスクロールできる */
+
+/* ── フッター（公開サイト。団体名・所在地・メニュー・著作権）。幅はヘッダーとそろえる（.app-footer.wide） ── */
+.app-footer { background: var(--color-surface); border-top: var(--divider); padding: var(--space-3xl) 0 var(--space-2xl); }
+.app-footer-inner {
+  max-width: var(--layout-narrow); margin: 0 auto; padding: 0 var(--space-lg);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2xl);
+}
+.app-footer.wide .app-footer-inner { max-width: var(--layout-wide); }
+.app-footer-inner p { margin: 0 0 var(--space-2xs); }
+.app-footer-name { font-weight: var(--font-weight-bold); color: var(--color-text-strong); }
+.app-footer ul { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); list-style: none; margin: 0; padding: 0; font-size: var(--font-size-sm); }
+.app-footer-copy { margin: var(--space-2xl) 0 0; padding: 0 var(--space-lg); text-align: center; color: var(--color-text-muted); font-size: var(--font-size-sm); }
+/* 狭い画面（640px）：ヘッダーと同じく左右の余白を詰める */
+@media (max-width: 640px) {
+  .container, .app-footer-inner, .app-footer-copy { padding: 0 var(--space-md); }
+  .card { padding: var(--space-2xl) var(--space-lg); }
+}
+
+/* ── ダイアログ（React は <DialogHost>。ブラウザの confirm / prompt の代わり） ── */
+.dialog {
+  width: min(var(--layout-dialog), calc(100vw - 2 * var(--space-lg))); max-height: calc(100vh - 2 * var(--space-lg));
+  padding: var(--space-2xl); border: none; border-radius: var(--radius-xl);
+  background: var(--color-surface); color: var(--color-text); box-shadow: var(--shadow-popup);
+}
+.dialog::backdrop { background: var(--color-backdrop); }
+.dialog h2 { margin: 0; font-size: var(--font-size-lg); }
+.dialog p { margin: 0; }
+.dialog-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: var(--space-sm); }
+

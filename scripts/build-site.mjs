@@ -2,6 +2,7 @@
 //   /            Storybook
 //   /demo/       デモ（index.html・site.html・console.html は素の HTML、react.html は React。Pages は .html を除いた URL（/demo/react）に転送する）
 //   /404.html    見つからないページ（これが無いと、存在しないパスすべてに Storybook が返る）
+//   /v1/         v1 の最後の版（1.14.0）の写し（cdn/v1/。まだ /v1/ を読むサイトのために残す）
 //   /v<大きい版>/ CDN として配る CSS と JS（seeds.css は1ファイルにまとめたもの、css/ は分けたもの、theme.js、nav.js、console.js、version.txt は版）
 import { execFileSync } from 'node:child_process';
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -19,17 +20,18 @@ cpSync(`${root}demo/site.html`, `${root}site/demo/site.html`);
 cpSync(`${root}demo/console.html`, `${root}site/demo/console.html`);
 
 // CDN の CSS と JS
-const out = `${root}site/${major}`;
-mkdirSync(`${out}/css`, { recursive: true });
 const parts = ['tokens', 'base', 'components', 'console', 'site', 'utilities'];
-const banner = `/* @seeds-alumni/ui ${pkg.version} — https://github.com/seeds-alumni/seeds-alumni-ui */\n`;
-for (const p of parts) cpSync(`${root}css/${p}.css`, `${out}/css/${p}.css`);
-cpSync(`${root}css/index.css`, `${out}/css/index.css`);
-writeFileSync(`${out}/seeds.css`, banner + parts.map((p) => readFileSync(`${root}css/${p}.css`, 'utf8')).join('\n'));
-cpSync(`${root}js/theme.js`, `${out}/theme.js`);
-cpSync(`${root}js/nav.js`, `${out}/nav.js`);
-cpSync(`${root}js/console.js`, `${out}/console.js`);
-writeFileSync(`${out}/version.txt`, `${pkg.version}\n`);
+const writeCdn = (dir, version, cssDir, jsDir) => {
+  const out = `${root}site/${dir}`;
+  mkdirSync(`${out}/css`, { recursive: true });
+  for (const p of [...parts, 'index']) cpSync(`${cssDir}/${p}.css`, `${out}/css/${p}.css`);
+  for (const f of ['theme', 'nav', 'console']) cpSync(`${jsDir}/${f}.js`, `${out}/${f}.js`);
+  const banner = `/* @seeds-alumni/ui ${version} — https://github.com/seeds-alumni/seeds-alumni-ui */\n`;
+  writeFileSync(`${out}/seeds.css`, banner + parts.map((p) => readFileSync(`${cssDir}/${p}.css`, 'utf8')).join('\n'));
+  writeFileSync(`${out}/version.txt`, `${version}\n`);
+};
+writeCdn(major, pkg.version, `${root}css`, `${root}js`);
+writeCdn('v1', '1.14.0', `${root}cdn/v1/css`, `${root}cdn/v1`);
 
 // ヘッダー（Cloudflare Pages の _headers）
 //   - 検索エンジンには載せない（クローズドなコミュニティのため。解除するときはユーザーに確認する）。
@@ -43,9 +45,7 @@ writeFileSync(
   [
     '/*',
     '  X-Robots-Tag: noindex',
-    `/${major}/*`,
-    '  Cache-Control: public, max-age=3600',
-    '  Access-Control-Allow-Origin: *',
+    ...['v1', major].flatMap((v) => [`/${v}/*`, '  Cache-Control: public, max-age=3600', '  Access-Control-Allow-Origin: *']),
     '/assets/*',
     '  Cache-Control: public, max-age=31536000, immutable',
     '/demo/assets/*',

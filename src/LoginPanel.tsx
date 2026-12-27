@@ -40,7 +40,7 @@ export function LoginPanel({ title = 'ログインしてください', methods =
   };
   const links = methods.filter((m) => m !== 'email');
   return (
-    <Card title={title}>
+    <Card title={title} className="login-panel">
       {error && <p className="error" role="alert">{error}</p>}
       {children}
       <p className="muted">パスワードは不要です。</p>
@@ -51,8 +51,9 @@ export function LoginPanel({ title = 'ログインしてください', methods =
           ))}
         </div>
       )}
+      {links.length > 0 && methods.includes('email') && <p className="login-or">または</p>}
       {methods.includes('email') && (
-        <form className={`form${links.length > 0 ? ' mt-md' : ''}`} method="get" action={action}>
+        <form className={links.length > 0 ? 'form' : 'form mt-md'} method="get" action={action}>
           <input type="hidden" name="method" value="email" />
           {returnTo && <input type="hidden" name="return_to" value={returnTo} />}
           <Field label="メールアドレス" hint="確認コードをメールで送信します。">
