@@ -174,7 +174,7 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 
 | トークン | 値 | 使う場面 |
 |---|---|---|
-| `--font-family` | IBM Plex Sans JP、ヒラギノ角ゴ、BIZ UDPゴシック、游ゴシック、メイリオ | すべて（公開サイトを除く）。共通 UI は書体を配布しないため、使う側で読み込む（太さは 400・500）。読み込めないときは端末の書体になる |
+| `--font-family` | IBM Plex Sans JP、ヒラギノ角ゴ、BIZ UDPゴシック、游ゴシック、メイリオ | すべて（公開サイトを除く）。`css/fonts.css` が読み込む（太さは 400・500）。`@seeds-alumni/ui/css` と CDN の `seeds.css` に含まれるので、使う側での読み込みは不要。**Google Fonts から読み込まない・別の書体で上書きしない** |
 | `--font-size-xs` | 0.75rem | バッジ・表の見出し・環境バッジ |
 | `--font-size-sm` | 0.875rem | 補足（`.small`）、表、`dt`、タブ、小さいボタン |
 | `--font-size-base` | 1rem | 本文・h3（スマートフォンで読む会員が多いので大きめ） |
@@ -557,7 +557,7 @@ await api.patch(`/tags/${tag.id}`, v);
 
 同窓会のホームページのような**公開サイトだけ**で使う見た目。マイポータル・管理画面・ツールでは使わない。
 
-**使い方**：`<html lang="ja" data-look="site">` にし、`<head>` で Noto Sans JP を読み込む（共通 UI は Web フォントを配布しない）。
+**使い方**：`<html lang="ja" data-look="site">` にし、`<head>` で Noto Sans JP を読み込む（共通 UI が配布するのはアプリの書体だけ）。
 
 ```html
 <link rel="preconnect" href="https://fonts.googleapis.com">

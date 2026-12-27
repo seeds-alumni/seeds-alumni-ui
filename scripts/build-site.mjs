@@ -20,17 +20,20 @@ cpSync(`${root}demo/site.html`, `${root}site/demo/site.html`);
 cpSync(`${root}demo/console.html`, `${root}site/demo/console.html`);
 
 // CDN の CSS と JS
+//   - 書体は版の入った /fonts/ に置く（名前が変わらない限り中身も変わらないので、長くキャッシュできる）
 const parts = ['tokens', 'base', 'components', 'console', 'site', 'utilities'];
-const writeCdn = (dir, version, cssDir, jsDir) => {
+const cdnCss = (file) => readFileSync(file, 'utf8').replaceAll("url('../fonts/", "url('/fonts/").replaceAll('?no-inline', '');
+const writeCdn = (dir, version, cssDir, jsDir, names = parts) => {
   const out = `${root}site/${dir}`;
   mkdirSync(`${out}/css`, { recursive: true });
-  for (const p of [...parts, 'index']) cpSync(`${cssDir}/${p}.css`, `${out}/css/${p}.css`);
+  for (const p of [...names, 'index']) writeFileSync(`${out}/css/${p}.css`, cdnCss(`${cssDir}/${p}.css`));
   for (const f of ['theme', 'nav', 'console']) cpSync(`${jsDir}/${f}.js`, `${out}/${f}.js`);
   const banner = `/* @seeds-alumni/ui ${version} — https://github.com/seeds-alumni/seeds-alumni-ui */\n`;
-  writeFileSync(`${out}/seeds.css`, banner + parts.map((p) => readFileSync(`${cssDir}/${p}.css`, 'utf8')).join('\n'));
+  writeFileSync(`${out}/seeds.css`, banner + names.map((p) => cdnCss(`${cssDir}/${p}.css`)).join('\n'));
   writeFileSync(`${out}/version.txt`, `${version}\n`);
 };
-writeCdn(major, pkg.version, `${root}css`, `${root}js`);
+writeCdn(major, pkg.version, `${root}css`, `${root}js`, ['fonts', ...parts]);
+cpSync(`${root}fonts`, `${root}site/fonts`, { recursive: true });
 writeCdn('v1', '1.14.0', `${root}cdn/v1/css`, `${root}cdn/v1`);
 
 // ヘッダー（Cloudflare Pages の _headers）
@@ -46,6 +49,9 @@ writeFileSync(
     '/*',
     '  X-Robots-Tag: noindex',
     ...['v1', major].flatMap((v) => [`/${v}/*`, '  Cache-Control: public, max-age=3600', '  Access-Control-Allow-Origin: *']),
+    '/fonts/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '  Access-Control-Allow-Origin: *',
     '/assets/*',
     '  Cache-Control: public, max-age=31536000, immutable',
     '/demo/assets/*',

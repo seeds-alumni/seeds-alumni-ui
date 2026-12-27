@@ -29,8 +29,9 @@ SEEDS同窓会の共通 UI（トークン・CSS・React の骨組みの部品・
 - **作り込みすぎない**：共通にするのはトークンと CSS、画面の骨組みの React の部品、小さな共通処理だけ。細かい見た目の React の部品は作成せず、クラスで組む。1つのアプリだけで使う見た目は、そのアプリの側に置く
 - **依存を小さく**：実行時の依存は React（peerDependencies）だけ。UI ライブラリ・CSS-in-JS・Tailwind は入れない。Storybook などは devDependencies
 - ロゴはこのリポジトリに入れない（提供元の決まり。各アプリに置く）
+- アプリの書体（IBM Plex Sans JP）は配布する。`fonts/` と `css/fonts.css` は `npm run build:fonts` が作成するので、直接編集しない
 - アイコンは配布しない。各アプリが Lucide の SVG を複製する（`docs/catalog.md` §3.12）
-- ライセンスは MIT（© 大阪大学SEEDSプログラム同窓会）。ほかのプロジェクトのコードを取り込むときは、そのライセンスと両立するか確認する
+- ライセンスは MIT（© 大阪大学SEEDSプログラム同窓会）。`fonts/` の書体は SIL OFL 1.1（同じフォルダの `LICENSE`）。ほかのプロジェクトのコードを取り込むときは、そのライセンスと両立するか確認する
 
 **見た目**（決めごとは `docs/catalog.md`。理由は `docs/history.md`）
 
