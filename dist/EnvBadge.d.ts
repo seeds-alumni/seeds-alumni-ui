@@ -7,5 +7,8 @@
 export declare function EnvBadge({ label }: {
     label?: string | null;
 }): import("react").JSX.Element | null;
-/** タブのタイトルの先頭に [環境名] を付け（画面が title を変更しても再度付ける）、<html data-env> を設定する */
+/**
+ * タブのタイトルの先頭に [環境名] を付け（画面が title を変更しても再度付ける）、<html data-env> を設定する。
+ * data-env-href のある <link> は、本番以外のアイコンに差し替える
+ */
 export declare function useEnvTitle(label?: string | null): void;

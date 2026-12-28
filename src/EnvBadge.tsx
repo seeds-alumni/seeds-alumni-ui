@@ -16,12 +16,26 @@ export function EnvBadge({ label }: { label?: string | null }) {
   );
 }
 
-/** タブのタイトルの先頭に [環境名] を付け（画面が title を変更しても再度付ける）、<html data-env> を設定する */
+/**
+ * アイコンの <link>（rel="icon"・"apple-touch-icon"）を data-env-href の画像に差し替え、元に戻す関数を返す。
+ * 画像はロゴを含むため、このリポジトリではなくアプリに置く
+ */
+function swapEnvIcons() {
+  const links = [...document.querySelectorAll<HTMLLinkElement>('link[data-env-href]')].map((el) => ({ el, href: el.getAttribute('href') ?? '' }));
+  for (const { el } of links) el.setAttribute('href', el.dataset.envHref ?? '');
+  return () => links.forEach(({ el, href }) => el.setAttribute('href', href));
+}
+
+/**
+ * タブのタイトルの先頭に [環境名] を付け（画面が title を変更しても再度付ける）、<html data-env> を設定する。
+ * data-env-href のある <link> は、本番以外のアイコンに差し替える
+ */
 export function useEnvTitle(label?: string | null) {
   useEffect(() => {
     if (!label) return;
     const root = document.documentElement;
     root.dataset.env = label;
+    const restoreIcons = swapEnvIcons();
     const prefix = `[${label}] `;
     const apply = () => {
       if (!document.title.startsWith(prefix)) document.title = prefix + document.title;
@@ -33,6 +47,7 @@ export function useEnvTitle(label?: string | null) {
     return () => {
       observer?.disconnect();
       delete root.dataset.env;
+      restoreIcons();
     };
   }, [label]);
 }
