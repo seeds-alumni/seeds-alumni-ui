@@ -466,12 +466,12 @@ html.nav-open, html.nav-open body { overflow: hidden; }
 /* ── 表 ── */
 /* position: relative：中の .visually-hidden（position: absolute）が表の外に出て、ページが横にはみ出さないように */
 .table-wrap { position: relative; overflow-x: auto; margin: 0 calc(var(--space-md) * -1); padding: 0 var(--space-md); }
+td .button { white-space: nowrap; } /* 列が狭いとき「編／集」のように折り返さない */
 /* 狭い画面：列を中身の幅まで広げて（最大 --table-cell-max）、入らない分は横にスクロールする。
    画面の幅に収めようとすると、折り返せる列（学校名・ボタンなど）だけが2〜4文字の幅まで縮むため */
 @media (max-width: 640px) {
   .table-wrap > table { width: max-content; min-width: 100%; }
   .table-wrap > table > * > tr > td:not(.nowrap, .num, .actions-cell, :has(.nowrap)) { max-width: var(--table-cell-max); overflow-wrap: anywhere; }
-  td .button { white-space: nowrap; }
 }
 tr.clickable { cursor: pointer; transition: background var(--transition); }
 tr.clickable:hover { background: var(--color-hover); }
@@ -510,8 +510,8 @@ html:not([data-look='site']) :is(section, .card, .table-card) :is(th, td):last-c
 :is(th, td).num { text-align: right; }
 :is(th, td).actions-cell { width: 1%; text-align: right; white-space: nowrap; }
 tr.selected, tr.selected:hover { background: var(--color-brand-tint); }
-/* 淡い緑の地では補足の色（--color-text-muted）のコントラストが 4.5:1 に届かないので、本文の色にする */
-tr.selected .muted { color: var(--color-text); }
+/* 色のついた地（選択中・不一致・部分一致）では補足の色（--color-text-muted）のコントラストが 4.5:1 に届かないので、本文の色にする */
+tr:is(.selected, .mismatch, .partial) .muted, table.compare tr:is(.mismatch, .partial) td:first-child { color: var(--color-text); }
 /* 並べ替えられる列：th[aria-sort] の中に button.sort。並べ替えている列は濃い文字と向きの矢印、ほかの列は淡い矢印 */
 button.sort {
   display: inline-flex; align-items: center; gap: var(--space-xs); margin: 0 calc(-1 * var(--space-xs)); padding: var(--space-2xs) var(--space-xs);
