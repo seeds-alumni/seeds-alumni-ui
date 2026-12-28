@@ -33,6 +33,11 @@ dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 dl + * { margin-top: var(--space-lg); }
 /* 長い項目名（環境変数の名前など）でページが横にはみ出さないように、狭い画面では項目名を幅の4割までにして折り返す */
 @media (max-width: 640px) { dl { grid-template-columns: fit-content(40%) minmax(0, 1fr); } dt { overflow-wrap: anywhere; } }
+/* 狭い画面：項目名を値の上に置く（「連絡用メールアド／レス」のように、項目名も値も途中で折り返して読みにくくなるため） */
+@media (max-width: 640px) {
+  html:not([data-look='site']) dl { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  html:not([data-look='site']) dl > dd:not(:last-child) { margin-bottom: var(--space-md); }
+}
 
 fieldset { border: var(--divider); border-radius: var(--radius-md); padding: var(--space-md) var(--space-lg); margin: 0; display: grid; gap: var(--space-xs); }
 legend { font-weight: var(--font-weight-bold); padding: 0 var(--space-2xs); color: var(--color-text-strong); }

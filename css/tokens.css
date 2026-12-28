@@ -165,6 +165,7 @@
   --layout-toast: 28rem;
   --tile-min: 200px;
   --column-min: 300px;
+  --table-cell-max: 16em;       /* 狭い画面での表の列の最大幅 */
 }
 
 /*
