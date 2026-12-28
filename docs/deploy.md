@@ -37,6 +37,7 @@ Storybook・デモ・CDN の CSS と JS を、Cloudflare Pages の1つのプロ�
 | `/fonts/*` | `Cache-Control: public, max-age=31536000, immutable`・`Access-Control-Allow-Origin: *` | パスに書体の版が入るので、1年キャッシュしてよい。ほかのサイトから読み込むので CORS が必要 |
 | `/assets/*`・`/demo/assets/*` | `Cache-Control: public, max-age=31536000, immutable` | ファイル名にハッシュが入るので、1年キャッシュしてよい |
 
+- `Cache-Control` は、Cloudflare のゾーンの設定（Browser Cache TTL。4時間）に上書きされる。`ui.seeds-alumni.jp` だけ、キャッシュのルール（Caching → Cache Rules。Browser TTL を「配信元の指定に従う」）で上の値のまま返す（2026-12-28）。ルールを消すと4時間に戻る
 - `robots.txt` で Disallow にしない。クロールされないと noindex が読まれないため
 - `404.html` を必ず作成する。無いと、Pages は存在しないパスすべてに Storybook のトップを返す
 

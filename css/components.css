@@ -209,6 +209,7 @@ html:not([data-look='site']) .choice:not(:has(> .muted)) { min-height: var(--con
  * main に単独で置いた画面では、ページ全体をヘッダーと同じ深緑の表紙（本番以外は淡い黄色）にし、中央に白い紙を1枚置く。
  * ほかのカードと並べたときは、ふつうのカードのまま
  */
+.login-panel > h1 { margin-bottom: var(--space-md); font-size: var(--font-size-lg); }
 html:not([data-look='site']) .login-panel .stack { margin-top: var(--space-xl); }
 html:not([data-look='site']) .login-panel .form { max-width: none; margin-top: 0; }
 html:not([data-look='site']) .login-panel .form .button { width: 100%; }
@@ -219,7 +220,7 @@ html:not([data-look='site']) main > section.login-panel:only-child {
   width: 100%; max-width: 26rem; margin: clamp(var(--space-sm), 8vh, 6rem) auto 0; padding: var(--space-3xl);
   background: var(--color-surface); border: none; border-radius: var(--radius-xl);
 }
-html:not([data-look='site']) main > .login-panel:only-child > h2 { font-size: var(--font-size-display); }
+html:not([data-look='site']) main > .login-panel:only-child > :is(h1, h2) { font-size: var(--font-size-display); }
 @media (max-width: 640px) { html:not([data-look='site']) main > section.login-panel:only-child { padding: var(--space-2xl) var(--space-xl); } }
 
 /* ── フォーム ── */
@@ -291,7 +292,7 @@ label.check > input, label.radio > input { margin-top: calc((var(--line-height) 
   position: sticky; bottom: 0; z-index: 1; margin: 0 calc(-1 * var(--card-pad-x)) calc(-1 * var(--space-2xl));
   padding: var(--space-md) var(--card-pad-x); background: var(--color-bg);
 }
-.form.aligned > .form-actions.sticky { margin-left: calc(-1 * var(--card-pad-x)); padding-left: calc(var(--label-width) + var(--space-2xl) + var(--card-pad-x)); }
+.form.aligned > .form-actions.sticky { max-width: none; margin-left: calc(-1 * var(--card-pad-x)); padding-left: calc(var(--label-width) + var(--space-2xl) + var(--card-pad-x)); }
 @media (max-width: 640px) {
   .form-actions.sticky { margin: 0 calc(-1 * min(var(--card-pad-x), var(--space-lg))) calc(-1 * var(--space-2xl)); padding: var(--space-md) min(var(--card-pad-x), var(--space-lg)); }
   .form.aligned > .form-actions.sticky { margin-left: calc(-1 * min(var(--card-pad-x), var(--space-lg))); padding-left: min(var(--card-pad-x), var(--space-lg)); }
@@ -509,6 +510,8 @@ html:not([data-look='site']) :is(section, .card, .table-card) :is(th, td):last-c
 :is(th, td).num { text-align: right; }
 :is(th, td).actions-cell { width: 1%; text-align: right; white-space: nowrap; }
 tr.selected, tr.selected:hover { background: var(--color-brand-tint); }
+/* 淡い緑の地では補足の色（--color-text-muted）のコントラストが 4.5:1 に届かないので、本文の色にする */
+tr.selected .muted { color: var(--color-text); }
 /* 並べ替えられる列：th[aria-sort] の中に button.sort。並べ替えている列は濃い文字と向きの矢印、ほかの列は淡い矢印 */
 button.sort {
   display: inline-flex; align-items: center; gap: var(--space-xs); margin: 0 calc(-1 * var(--space-xs)); padding: var(--space-2xs) var(--space-xs);

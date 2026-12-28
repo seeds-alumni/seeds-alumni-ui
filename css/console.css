@@ -93,7 +93,9 @@ main.console-main { grid-area: main; width: 100%; max-width: none; margin: 0; pa
 }
 @media (max-width: 640px) {
   /* 狭い画面のヘッダー：サイト名・札・検索・ログイン中の人の名前を隠し、ロゴと操作だけにする（いまの画面は本文の題名で分かる） */
-  .console-search, .console-header :is(.brand-name, .person-text, .tag) { display: none; }
+  .console-search, .console-header :is(.person-text, .tag) { display: none; }
+  /* サイト名は、ロゴのリンクの読み上げの名前として残す（.visually-hidden と同じ隠し方） */
+  .console-header .brand-name { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   main.console-main { padding: var(--space-lg) var(--space-md) var(--space-3xl); }
 }
 @media (prefers-reduced-motion: reduce) { .console-sidebar { transition: none; } }

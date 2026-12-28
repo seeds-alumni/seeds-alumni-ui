@@ -4,6 +4,8 @@ export type LoginMethod = 'google' | 'email' | (string & {});
 export type LoginPanelProps = {
     /** カードの見出し（既定は「ログインしてください」。docs/writing.md の定型文） */
     title?: ReactNode;
+    /** 見出しの段（既定は 1＝画面の題名）。ほかに画面の題名がある画面に置くときは 2 */
+    level?: 1 | 2;
     /** 表示するログイン方法（既定は Google とメールアドレス）。並べた順に表示し、`email` はいつも最後のフォーム */
     methods?: readonly LoginMethod[];
     /** ログインを始める URL（既定は `/auth/login`）。`method`・`return_to`・`login_hint` を付けて開く */
@@ -22,4 +24,4 @@ export type LoginPanelProps = {
  * Google などは `.choice`、メールアドレスはこの画面で入力し、`login_hint` で IdP の入力欄に渡す（IdP の画面で再入力させない）。
  * 1つのことだけをするページなので、`<AppShell narrow>` の中に置く
  */
-export declare function LoginPanel({ title, methods, action, returnTo, labels, error, children }: LoginPanelProps): import("react").JSX.Element;
+export declare function LoginPanel({ title, level, methods, action, returnTo, labels, error, children }: LoginPanelProps): import("react").JSX.Element;
