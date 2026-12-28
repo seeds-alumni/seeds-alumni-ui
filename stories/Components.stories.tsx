@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
-import { AccountMenu, AppHeader, AppSwitcher, Badge, Card, CollectionLayout, Field, FileDrop, LoginPanel, PageHeader, Pager, ShortcutKey, Tabs, Tiles, serviceApps, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
+import { AccountMenu, AddPanel, AppHeader, AppSwitcher, Badge, Card, CollectionLayout, Field, FileDrop, LoginPanel, NoAccessBadge, PageHeader, Pager, ShortcutKey, Tabs, Tiles, serviceApps, confirmDialog, formDialog, inputDialog, toast, useSelection } from '../src';
 import { DEMO_APPS } from '../demo/console';
 import { SITE_NAV } from './SitePage';
 
@@ -34,6 +34,44 @@ export const バッジ: StoryObj<typeof Badge> = {
       <Badge kind="ng">停止中</Badge>
       <Badge kind="none">未登録</Badge>
     </div>
+  ),
+};
+
+/** 追加の欄の開閉。ふだんはボタンだけを置き、押すとその場所に欄を出す */
+export const 追加の欄: StoryObj<typeof AddPanel> = {
+  render: () => (
+    <Card title="所属・役割">
+      <p>SA（1期）</p>
+      <AddPanel label="所属・役割を追加">
+        {(close) => (
+          <form className="form box" onSubmit={(e) => { e.preventDefault(); toast('所属・役割を追加しました。'); close(); }}>
+            <Field label="種類"><select><option>SA</option><option>事務局スタッフ</option></select></Field>
+            <Field label="役割の名前" optional><input /></Field>
+            <div className="form-actions">
+              <button type="submit" className="button primary inline">追加</button>
+              <button type="button" className="button secondary" onClick={close}>キャンセル</button>
+            </div>
+          </form>
+        )}
+      </AddPanel>
+    </Card>
+  ),
+};
+
+/** 追加した会員にアプリの利用権がないことの印。実際の画面では useAppMembers() の lacks() で出し分ける */
+export const 利用権なしの印: StoryObj<typeof NoAccessBadge> = {
+  render: () => (
+    <Card title="担当">
+      <div className="table-wrap">
+        <table>
+          <thead><tr><th>会員番号</th><th>氏名</th></tr></thead>
+          <tbody>
+            <tr><td>15001</td><td>山田 太郎</td></tr>
+            <tr><td>16010</td><td>鈴木 花子<NoAccessBadge /></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </Card>
   ),
 };
 

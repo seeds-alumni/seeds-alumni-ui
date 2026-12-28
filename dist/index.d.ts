@@ -16,6 +16,8 @@ export { Tiles, type TileItem } from './Tiles';
 export { Field, type FieldProps } from './Field';
 export { LoginPanel, type LoginPanelProps, type LoginMethod } from './LoginPanel';
 export { Badge } from './Badge';
+export { AddPanel, type AddPanelProps } from './AddPanel';
+export { NoAccessBadge, useAppMembers, type AppMembersOptions, type AppMembersState } from './access';
 export { Pager, type PagerProps } from './Pager';
 export { DialogHost, confirmDialog, inputDialog, formDialog } from './Dialog';
 export type { DialogField, FormDialogOptions } from './Dialog';
