@@ -120,6 +120,8 @@ html:not([data-look='site']) :is(section, .card) > dl > dt { padding-right: var(
   html:not([data-look='site']) :is(section, .card) > dl > dt { padding-right: 0; padding-bottom: 0; border-bottom: none; }
   html:not([data-look='site']) :is(section, .card) > dl > dd { margin-bottom: 0; padding-top: 0; }
 }
+/* 追加の欄の開閉（<AddPanel>）。閉じているときはボタン、開いているときは .form.box が入る */
+.add-panel { margin-top: var(--space-md); }
 .box { background: var(--color-field); border: var(--divider); border-radius: var(--radius-md); padding: var(--space-lg); display: grid; gap: var(--space-sm); }
 /* 注意の箱（notice）：注意の色の枠と淡い地 */
 .warnbox { background: var(--color-warning-soft); border: var(--border-width) solid var(--color-warning-line); }

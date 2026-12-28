@@ -26,6 +26,8 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 | 詳細を作成する | `<DetailLayout>` | [§4.3](#43-管理画面の詳細) |
 | 数値を並べる | `<Tiles>` | [§4.4](#44-ダッシュボード) |
 | フォームを作成する | `<Field>`・`.form` | [§4.5](#45-フォーム)・[§8.3](#83-フォーム)・[§3.3](#33-フォーム) |
+| 一覧に追加する欄を作成する | `<AddPanel>`・`formDialog()` | [§8.3](#83-フォーム) |
+| 利用権のない会員を知らせる | `useAppMembers()`・`<NoAccessBadge>` | [§8.8](#88-利用権のない会員の表示) |
 | 確認・短い入力を求める | `confirmDialog()`・`inputDialog()`・`formDialog()` | [§3.9](#39-ダイアログ) |
 | 結果・誤りを知らせる | `toast()`・`.message-box` | [§8.5](#85-知らせの使い分け) |
 | 状態・分類を表示する | `<Badge>`・`.status-dot`・`.tag` | [§3.6](#36-状態の表示) |
@@ -76,6 +78,7 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
   - [8.5 知らせの使い分け](#85-知らせの使い分け)
   - [8.6 文言](#86-文言)
   - [8.7 ファイルのアップロード・取り込み](#87-ファイルのアップロード取り込み)
+  - [8.8 利用権のない会員の表示](#88-利用権のない会員の表示)
 
 ## 1. 原則
 
@@ -486,6 +489,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.avatar` / `.avatar.sm` / `.avatar.lg` | 人の丸いアイコン（32px / 24px / 40px）。写真があれば `img.avatar`、なければ名字の1文字（`aria-hidden="true"`。名前は横に文字で書く）。名字の1文字は、表の中と、名前を表示している広い画面のヘッダーでは省く |
 | `.person` / `.person-text` / `.person-name` / `.person-sub` | 人：`.avatar` と、名前（太字）＋補足（メールアドレスなど）。表の氏名の列・ヘッダーのログイン中の人。`a.person` にすると詳細へのリンク（名前は黒、マウスを載せると緑の下線） |
 | `.empty-state` / `.empty-state-title` | 空の状態：一覧に1件もない・検索に当てはまるものがないとき、表の代わりに置く（題名・説明・次にできる操作の `.row`）。文言は §8.4 |
+| `.add-panel` | 追加の欄の開閉（`<AddPanel>`）。閉じているときはボタン、開いているときは `.form.box` を入れる |
 | `.message-box` / `.message-title` | 画面の中に置く知らせ（淡い地と色の枠）。`.info`（説明。既定）・`.ok`（できた）・`.warn`（確認を求める）・`.ng`（できなかった・入力の誤りのまとめ。`role="alert"`）。1行目を太字にするときは `p.message-title` |
 | `.toast-region` / `.toast-list` / `.toast` / `.toast-text` / `.toast-close` | 画面の下に一時的に表示する短い知らせ（保存・送信の結果）。React は `toast()`（§8.5）。`.toast.ng` は失敗（赤い地。閉じるまで残る） |
 
@@ -753,6 +757,8 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 | `useFileDrop({ accept, onFiles, disabled? })` | — | 表の行など、ほかの要素でドロップを受けるとき。`{ over, invalid, props }` を返し、`props` を要素に付ける（`over` で行の色を変更する） |
 | `usePreventFileNavigation()` | — | ドロップを受け付ける画面で1回呼ぶ。領域の外にファイルを落としたとき、ブラウザがファイルを開いて入力中の内容が消えないようにする |
 | `<Badge kind>` | `.badge` | 状態（`ok` / `warn` / `ng` / `none`）。必ず文字を入れる |
+| `<AddPanel label icon? disabled?>` | `.add-panel` | 追加の欄の開閉（§8.3。2.2.0 以降）。中身は関数で渡す：`{(close) => <form className="form box">…</form>}`。「キャンセル」と、追加できたときに `close()` を呼ぶ |
+| `useAppMembers(url, { enabled?, roles? })` / `<NoAccessBadge>` | `.badge.warn` | 追加した会員にアプリの利用権がないことの表示（§8.8。2.2.0 以降）。`lacks(user_id)` が true の行の氏名の後に `<NoAccessBadge>` を置く。`reload()` で読み直す |
 | `<Pager total page pageSize onPage>` | `.pager` | ページ送り（`<ListLayout pager>` が置く） |
 | `confirmDialog()` / `inputDialog()` / `formDialog()` / `<DialogHost>` | `.dialog` | 確認・1項目の入力・複数の項目の入力（§3.9） |
 | `<ThemeToggle>` / `<EnvBadge label>` | `.theme-toggle` / `.env-badge` | `<AppHeader>` が置く |
@@ -1006,6 +1012,11 @@ props の多い部品：
 - 入力の確認結果は**送信したとき（または欄を離れたとき）**に表示する。打っている途中に赤くしない
 - 確認はサーバーでも必ず行う。画面での確認は入力の手助けと考える
 - 送信ボタンを「誤りがあるあいだ押せない」にはしない（何が足りないか分からなくなる）。するなら、ボタンの近くに理由を書く
+- **一覧に追加する欄は、いつも開いておかない**。見に来た人の目に入り、一覧より目立つため
+  - 項目が3つまでで、文字の入力だけ：見出しの右のボタン → `formDialog()`
+  - 選択肢・チェックボックスがある、項目が多い：`<AddPanel>`（ボタンを押すと、その場所に欄を出す）
+  - 1項目だけの1行（会員番号と「指名」など）：開いたままでよい
+- **一覧の行の編集**は、一覧の場所を編集の欄に置き換えるか、`formDialog()` にする。表の下に出すと、押した行から離れて気づきにくい
 - 長いフォームは `.form-actions.sticky` で送信ボタンを画面の下に貼りつける
 
 ### 8.4 空の状態
@@ -1052,3 +1063,19 @@ props の多い部品：
 - 受け付ける種類・大きさは `hint` に書く（「JPEG・PNG・WebP の画像か PDF（1つ 10MB まで）」）
 - ドロップを受け付ける画面では `usePreventFileNavigation()` を呼ぶ（領域の外に落としたファイルをブラウザが開き、入力中の内容が消えるのを防ぐ）
 - 文言：「〇〇をここにドラッグ＆ドロップ」「ドロップして〇〇」（アップロード・読み込む・追加）「このファイルの種類は受け付けられません」
+
+### 8.8 利用権のない会員の表示
+
+アプリの中で会員を担当・共有の相手などに追加しても、SEEDS-ID の「利用するアプリ」で利用権が付与されていなければ、その会員はアプリを使えない。**追加は止めず、次の2か所で知らせる**。
+
+- 追加したとき：結果の `toast()` に理由を続け、閉じるまで残す（`{ duration: 0 }`）
+- 一覧：氏名の後に `<NoAccessBadge>`（「利用権なし」）
+
+```tsx
+const access = useAppMembers('/api/app-members', { enabled: isAdmin, roles: ['admin', 'events'] });
+<td>{m.name}{access.lacks(m.user_id) && <NoAccessBadge />}</td>
+```
+
+- `url` は、SEEDS-ID の `GET /v1/apps/<アプリ>/members` を中継するアプリの API。応答は `{ members: [{ user_id, roles }] }`。一覧を取得できるのはアプリの管理者だけなので、ほかの人は `enabled: false` にする
+- 読み込み中・取得できないときは表示しない（利用権があるのに「利用権なし」と表示しないため）
+- 利用権が要らない役割（イベントの担当・受付）には使わない
