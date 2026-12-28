@@ -53,7 +53,7 @@
   --color-brand-current: light-dark(#2b7553, #8cc7a8); /* 現在地（選択中のタブの下線）・フォーカスの輪（G05） */
   --color-brand-tint: light-dark(#dcebe2, #24382c);  /* 標準ボタン・選択肢にマウスを載せたときの地（G02） */
   --color-on-solid: #ffffff;                         /* brand-solid・danger-solid・env の上の文字 */
-  --color-on-solid-muted: light-dark(#d5e5dc, #c4dccf); /* brand-solid の色面の上の補足の文字・線 */
+  --color-on-solid-muted: light-dark(#d5e5dc, #d0e5da); /* brand-solid の色面の上の補足の文字・線 */
   --color-logo-bg: #ffffff;                          /* ロゴの地（ロゴは白い地に置く決まり。テーマに関係なく白） */
 
   /* ── 色：状態（文字は濃い段階、線は中間、地は淡い段階） ── */

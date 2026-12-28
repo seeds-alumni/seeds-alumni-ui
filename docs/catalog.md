@@ -148,7 +148,7 @@ SEEDS同窓会のサービス（マイポータル・会員管理システム・
 | `--color-band` | #f4f4f4 | #1e211f | 公開サイトの淡い灰色の帯（`.band.soft`・題名の帯・フッター） |
 | `--color-ink` / `--color-ink-hover` | #3f4441 / #2b2f2d | #3a403d / #4a514d | 濃い灰色の面（`.quick-links` の大きなリンクボタン、`.arrow-dot.ink`）。上の文字は `--color-on-solid` |
 | `--color-bar` | #111111 | #0a0b0a | 公開サイトのフッターのいちばん下の黒い帯（`.app-footer-bar`） |
-| `--color-on-solid-muted` | #d5e5dc | #c4dccf | 深緑の色面（`.color-band`）の上の補足の文字と線 |
+| `--color-on-solid-muted` | #d5e5dc | #d0e5da | 深緑の色面（`.color-band`）の上の補足の文字と線 |
 | `--color-text` | #323232 | #e3e5e3 | 本文 |
 | `--color-text-strong` | #1e1e1e | #f5f6f5 | 見出し・ラベル・数値 |
 | `--color-text-muted` | #6e6b6b | #a3a7a4 | 補足・表の見出し・`dt`（`.muted`） |
@@ -748,7 +748,7 @@ React（JSX）では属性を `strokeWidth={2}` のように書き換える。�
 | `<DetailLayout back title status summary>` | `.back-link`＋基本情報のカード＋続くカード | 詳細の画面。続く操作は `<Card level={3}>` を並べ、取り消せない操作は最後 |
 | `<Tiles items>` | `.tiles` / `.tile` | ダッシュボードの数値（`href` があれば一覧へのリンク） |
 | `<Field label optional? hint? error? as?>` | `.form-field` | フォームの1項目（`.form` の中に並べる） |
-| `<LoginPanel title? methods? action? returnTo? labels? error?>` | `section`（`.choice` の `.stack`＋メールアドレスの `form.form`） | ログインの入口（§4.1。1.12.0 以降）。**すべてのサービスで同じ形**にする。props は表の下 |
+| `<LoginPanel title? level? methods? action? returnTo? labels? error?>` | `section`（`.choice` の `.stack`＋メールアドレスの `form.form`） | ログインの入口（§4.1。1.12.0 以降）。**すべてのサービスで同じ形**にする。props は表の下 |
 | `<FileDrop label dropLabel accept inputAccept multiple? camera? disabled? disabledMessage? busy? selected? hint? rejectHint compact? icons? onFiles>` | `.file-drop-wrap`（`.file-drop`） | ファイルのドロップ領域（§8.7）。ドラッグ＆ドロップか「ファイルを選択」でファイルを受け取る。props は表の下 |
 | `useFileDrop({ accept, onFiles, disabled? })` | — | 表の行など、ほかの要素でドロップを受けるとき。`{ over, invalid, props }` を返し、`props` を要素に付ける（`over` で行の色を変更する） |
 | `usePreventFileNavigation()` | — | ドロップを受け付ける画面で1回呼ぶ。領域の外にファイルを落としたとき、ブラウザがファイルを開いて入力中の内容が消えないようにする |
@@ -773,6 +773,7 @@ props の多い部品：
   - 表示するもの：「パスワードは不要です。」、Google などの `.choice`、メールアドレスの入力欄と「メールアドレスでログイン」
   - `action`（既定 `/auth/login`）：ログインを始める URL。`method`・`return_to`・`login_hint` を付けて開く。入力したメールアドレスは `login_hint` で IdP に渡す
   - `children`：方法の上の短い説明
+  - `level`（既定 1。2.1.2 以降）：見出しの段。ログインだけの画面では画面の題名（h1）になる。ほかに h1 がある画面に置くときは 2
 - **`<FileDrop>`**
   - `onFiles`：受け付けるファイルだけを渡す。受け付けないものは、枠の下に理由を表示する
   - `selected`：ファイル名を渡すと「選択した後」の形になる

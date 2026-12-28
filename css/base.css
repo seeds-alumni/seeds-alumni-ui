@@ -4,6 +4,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--color-bg); color: var(--color-text);
   font-family: var(--font-family); font-weight: var(--font-weight-normal); line-height: var(--line-height);
+  line-break: strict; /* 「ー」や小さい「っ」を行の頭に置かない */
   -webkit-font-smoothing: antialiased;
 }
 main { max-width: var(--layout-member); margin: 0 auto; padding: var(--space-2xl) var(--space-lg) var(--space-4xl); }
