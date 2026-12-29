@@ -12,10 +12,10 @@
 
 | 使う側 | 取り込み方 | 変更が反映される時期 |
 |---|---|---|
-| React のアプリ | GitHub の**タグ（版）を指定**して npm で取り込む | 使う側で版を上げたとき |
+| React のアプリ | GitHub の**タグ（バージョン）を指定**して npm で取り込む | 使う側でバージョンを上げたとき |
 | 素の HTML のサイト | CDN の `/v2/` を読み込む | 共通 UI の main へのマージから最長1時間 |
 
-以下の例の `vX.Y.Z` は、使う版のタグに置き換えます。最新の版は、このリポジトリの `package.json` の `version` か `https://ui.seeds-alumni.jp/v2/version.txt` で確認できます。
+以下の例の `vX.Y.Z` は、使うバージョンのタグに置き換えます。最新のバージョンは、このリポジトリの `package.json` の `version` か `https://ui.seeds-alumni.jp/v2/version.txt` で確認できます。
 
 ### React のアプリ（seeds-alumni-idaas など。Vite）
 
@@ -25,7 +25,7 @@
    npm install "@seeds-alumni/ui@github:seeds-alumni/seeds-alumni-ui#vX.Y.Z"
    ```
 
-   版を上げるときも同じコマンドを使う。`package.json` を書き換えて `npm install` するだけでは、`package-lock.json` と `node_modules` が古い版のまま残る
+   バージョンを上げるときも同じコマンドを使う。`package.json` を書き換えて `npm install` するだけでは、`package-lock.json` と `node_modules` が古いバージョンのまま残る
 
 2. 入口で CSS を読み込み、部品を使う
 
@@ -60,7 +60,7 @@
 <link rel="stylesheet" href="https://ui.seeds-alumni.jp/v2/seeds.css" />
 ```
 
-- `/v2/` は大きい版が 2 のあいだの最新です。`/v1/` は 1.14.0 の見た目のまま残してあり、更新しません。同じ大きい版の中では、クラスの削除や意味の変更をしません。版を固定する場合は、`npm pack` などで取り出した `css/` をサイトに置いてもかまいません
+- `/v2/` はメジャーバージョンが 2 のあいだの最新です。`/v1/` は 1.14.0 の見た目のまま残してあり、更新しません。同じメジャーバージョンの中では、クラスの削除や意味の変更をしません。バージョンを固定する場合は、`npm pack` などで取り出した `css/` をサイトに置いてもかまいません
 - ヘッダーは次のマークアップをそのまま使います（React の `<AppHeader>` と同じ）。表示の切り替えは `theme.js` が `button.theme-toggle` に付けます
 - ログイン中の人（`details.dropdown.account`）は、React の `<AccountMenu>` と同じ形にします（`docs/catalog.md` §3.0）。メニューの外を押すか Esc で閉じる動作は `console.js` が付けます（`<script src="https://ui.seeds-alumni.jp/v2/console.js" defer></script>`）
 - 1つのことだけをするページ（ログイン・申請のフォーム）は `<main class="narrow">`（640px）、会員向けのふつうのページは `<main>`（1040px）にします

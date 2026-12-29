@@ -15,7 +15,7 @@ SEEDS同窓会のサービスで共通に使う UI です。マイポータル�
 |---|---|
 | Storybook（部品の見本） | https://ui.seeds-alumni.jp/ |
 | デモ（画面の型） | https://ui.seeds-alumni.jp/demo/ （素の HTML）・https://ui.seeds-alumni.jp/demo/react （React） |
-| CDN の CSS と JS | `https://ui.seeds-alumni.jp/v2/`（版は `/v2/version.txt`。`/v1/` は 1.14.0 で固定） |
+| CDN の CSS と JS | `https://ui.seeds-alumni.jp/v2/`（バージョンは `/v2/version.txt`。`/v1/` は 1.14.0 で固定） |
 
 公開しているのは main だけで、開発環境はありません。PR ごとに Cloudflare Pages のプレビューが作成されます。
 
@@ -31,8 +31,8 @@ SEEDS同窓会のサービスで共通に使う UI です。マイポータル�
 
 ## 現在の状態
 
-- 公開中。大きい版は 1 で、いまの版は `package.json` の `version`
-- 同じ大きい版のあいだは、クラスの削除や意味の変更をせず、追加だけにします。次の大きい版でまとめて変更する候補は [docs/deploy.md](docs/deploy.md) の 3 章
+- 公開中。メジャーバージョンは 1 で、いまのバージョンは `package.json` の `version`
+- 同じメジャーバージョンのあいだは、クラスの削除や意味の変更をせず、追加だけにします。次のメジャーバージョンでまとめて変更する候補は [docs/deploy.md](docs/deploy.md) の 3 章
 - 使っているリポジトリは [CLAUDE.md](CLAUDE.md) の「使っているところ」
 
 ## 開発

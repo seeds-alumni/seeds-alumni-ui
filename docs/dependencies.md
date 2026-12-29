@@ -17,7 +17,7 @@ npm のメジャーアップデートは届かない。必要になったら手�
 
 1. **CI が成功していれば、マージする**（マージするのはユーザー。Claude に「Dependabot の PR を見て」と頼むと、確認と下の 3・4 を行う）
    - 見た目に関わるもの（Vite・React・Storybook）は、Cloudflare Pages のプレビュー（PR に表示される URL）で Storybook を一度開き、表示が崩れていないか確認する
-   - GitHub Actions のメジャーは、リリースノートで「動作する Node の版が変わる」程度か確認する
+   - GitHub Actions のメジャーは、リリースノートで「動作する Node のバージョンが変わる」程度か確認する
 2. **脆弱性の修正は、1週間以内にマージする**
 3. **CI が失敗したら**、Dependabot の PR に手でコミットしない（Dependabot が PR を再作成できなくなる）
    - 一緒に上げるべきものが別の PR に分かれた（`ERESOLVE`・`peer` のエラー）→ `dependabot.yml` のグループを修正する PR を出し、マージ後に古い PR を閉じる。GitHub → **Insights** → **Dependency graph** → **Dependabot** → 対象の行の **Last checked** → **Check for updates** で PR を再作成させる
@@ -31,6 +31,6 @@ npm のメジャーアップデートは届かない。必要になったら手�
 
 ## 4. このリポジトリでは
 
-- 依存はすべて開発用（devDependencies）で、使う側（idaas など）には入らない。**依存の更新だけなら版を上げず、タグも付けない**。`dist/` が変わったとき（TypeScript の更新で出力が変わったなど）と、`peerDependencies`（React）を変えたときだけ版を上げる
+- 依存はすべて開発用（devDependencies）で、使う側（idaas など）には入らない。**依存の更新だけならバージョンを上げず、タグも付けない**。`dist/` が変わったとき（TypeScript の更新で出力が変わったなど）と、`peerDependencies`（React）を変えたときだけバージョンを上げる
 - CI は「ルール・型・`dist/` が古くないか」を見る。Storybook とデモのビルドは Cloudflare Pages が PR ごとに行うので、Pages のチェックも成功していることを確認する
-- `package.json` の `overrides` で、Storybook が使う `@joshwooding/vite-plugin-react-docgen-typescript` の `glob` を 14 に上げている。glob 13・minimatch 10 に脆弱性（GHSA-qxr8-q827-836c・GHSA-g3hv-75wg-m249 など）があり、`npm audit fix` では上がらないためである。Storybook がこのプラグインの新しい版を使うようになったら削除する
+- `package.json` の `overrides` で、Storybook が使う `@joshwooding/vite-plugin-react-docgen-typescript` の `glob` を 14 に上げている。glob 13・minimatch 10 に脆弱性（GHSA-qxr8-q827-836c・GHSA-g3hv-75wg-m249 など）があり、`npm audit fix` では上がらないためである。Storybook がこのプラグインの新しいバージョンを使うようになったら削除する
