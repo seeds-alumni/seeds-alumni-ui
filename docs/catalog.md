@@ -483,6 +483,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.tile-title` | 数値ではなく題名＋説明のリンクのカード（入口のページの「団体概要」「設立経緯」など）。`<a class="tile" href="…"><strong class="tile-title">団体概要</strong><span class="muted small">説明</span></a>` |
 | `.env-badge` | 環境バッジ（`<AppHeader envLabel>` がサイト名の右横に置く。本番では表示しない） |
 | `html[data-env]` | 本番以外の環境。本番と取り違えないよう、`.app-header`・`.console-header` の帯を淡い黄色にする。React は `<EnvBadge>` が付ける。素の HTML は、環境名を表示するときに `document.documentElement.dataset.env` を設定する |
+| `link[data-env-href]` | 本番以外の環境のアイコン（2.3.0 以降）。`<link rel="icon" href="/favicon.ico" data-env-href="/favicon-dev.ico" sizes="any">` と書くと、`<EnvBadge>` が環境名を表示しているあいだ、`data-env-href` の画像に差し替える。`apple-touch-icon` も同じ。画像（ロゴの下にオレンジの帯）はロゴを含むため、各アプリに置く。素の HTML は、アプリのスクリプトで `href` を差し替える |
 | `.status-dot` | 状態の点と文字（`<span class="status-dot ok">利用中</span>`）。点の色は `.badge` と同じ意味（`.ok` / `.warn` / `.ng` / `.none`）、文字は本文の色。**行の多い表の状態の列**は、目立ちすぎないようにこちらを使う。詳細の画面の見出しの横など、1つだけ目立たせるときは `.badge` |
 | `.tag` / `.tag.brand` | 分類の札（ロール・区分・タグなど、状態ではないもの）。灰色の四角い札。表の中では、行ごとにくり返すので文字だけになる。`.brand` は目立たせたい分類（役職・「管理コンソール」の表示）。**状態は `.tag` にしない**（`.badge` か `.status-dot`） |
 | `.count` | 件数（見出しの横・`.segmented`・左のメニューの中）。読み上げのために `<span class="count">63<span class="visually-hidden">件</span></span>` |
