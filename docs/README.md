@@ -8,7 +8,7 @@
 
 | やりたいこと | 読む文書 |
 |---|---|
-| 初めて取り込む・版を上げる | [usage.md（React のアプリ）](usage.md#react-のアプリseeds-alumni-idaas-などvite)・[usage.md（素の HTML のサイト）](usage.md#素の-html-のサイトseeds-totp同窓会のホームページなど) |
+| 初めて取り込む・バージョンを上げる | [usage.md（React のアプリ）](usage.md#react-のアプリseeds-alumni-idaas-などvite)・[usage.md（素の HTML のサイト）](usage.md#素の-html-のサイトseeds-totp同窓会のホームページなど) |
 | 作成する画面に合う部品を探す | [catalog.md の早見表](catalog.md#早見表) |
 | 一覧・検索・フォーム・知らせの組み方を確認する | [catalog.md §8](catalog.md#8-画面の組み方の決めごと) |
 | 色・余白・文字の値を確認する | [catalog.md §2](catalog.md#2-デザイントークン) |
@@ -27,7 +27,7 @@
 
 | やりたいこと | 読む文書 |
 |---|---|
-| 共通 UI の新しい版を出す | [deploy.md §2](deploy.md#2-版の出し方) |
+| 共通 UI の新しいバージョンを出す | [deploy.md §2](deploy.md#2-版の出し方) |
 | 公開先（Storybook・デモ・CDN）の設定を確認する | [deploy.md §1](deploy.md#1-公開先cloudflare-pages) |
 | Dependabot の PR に対応する | [dependencies.md §2](dependencies.md#2-対応のしかた) |
 | ライブラリのメジャーアップデートをする | [dependencies.md §3](dependencies.md#3-メジャーアップデート手作業) |
