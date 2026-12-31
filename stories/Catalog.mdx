@@ -1,5 +1,20 @@
 import { Meta, Markdown } from '@storybook/addon-docs/blocks';
-import catalog from '../docs/catalog.md?raw';
+import index from '../docs/catalog.md?raw';
+import principles from '../docs/catalog/principles.md?raw';
+import tokens from '../docs/catalog/tokens.md?raw';
+import classes from '../docs/catalog/classes.md?raw';
+import site from '../docs/catalog/site.md?raw';
+import consoleFrame from '../docs/catalog/console.md?raw';
+import icons from '../docs/catalog/icons.md?raw';
+import components from '../docs/catalog/components.md?raw';
+import rules from '../docs/catalog/rules.md?raw';
+import patterns from '../docs/catalog/patterns.md?raw';
+
+{/* docs/catalog.md（目次）と docs/catalog/ の本文を、1ページにつなげて表示する。
+    文書をまたぐリンクはページの中の見出しへのリンクに変え、本文の文書の題名と案内（最初の ## より前）は除く */}
+
+export const chapters = [principles, tokens, classes, site, consoleFrame, icons, components, rules, patterns];
+export const catalog = [index.replace(/\]\(catalog\/[\w-]+\.md#/g, '](#'), ...chapters.map((text) => text.slice(text.indexOf('\n## ')))].join('\n');
 
 <Meta title="カタログ" />
 
