@@ -567,7 +567,8 @@ th[aria-sort='descending'] button.sort::after { opacity: 1; color: var(--color-b
 }
 .segmented > :is(a, button):focus-visible { box-shadow: var(--focus-ring); }
 .segmented .count { font-weight: var(--font-weight-normal); }
-/* ドロップダウン（details.dropdown > summary + div.dropdown-menu）。外を押す・Esc・項目を押すと閉じる（React は <AppShell>・<ConsoleShell>、素の HTML は js/console.js） */
+/* ドロップダウン（details.dropdown > summary + div.dropdown-menu）。外を押す・Esc・項目を押すと閉じる（React は <AppShell>・<ConsoleShell>、素の HTML は js/console.js）。
+   画面の左右からはみ出すときは、同じスクリプトが translate（横にずらす幅）と data-wrap（画面より長い選択肢を折り返す）を付ける */
 .dropdown { position: relative; display: inline-block; }
 .dropdown > summary { list-style: none; }
 .dropdown > summary::-webkit-details-marker { display: none; }
@@ -576,7 +577,9 @@ th[aria-sort='descending'] button.sort::after { opacity: 1; color: var(--color-b
   display: grid; min-width: 12rem; max-height: 20rem; overflow-y: auto; padding: var(--space-2xs);
   background: var(--color-surface); border: var(--divider); border-radius: var(--radius-md); box-shadow: var(--shadow-float);
   color: var(--color-text); font-size: var(--font-size-sm); font-weight: var(--font-weight-normal); line-height: var(--line-height-tight); white-space: nowrap;
+  max-width: calc(100vw - 2 * var(--space-md));
 }
+.dropdown-menu[data-wrap] { width: calc(100vw - 2 * var(--space-md)); white-space: normal; overflow-wrap: anywhere; }
 .dropdown-menu.end { left: auto; right: 0; }
 .dropdown-menu > :is(a, button), .dropdown-menu > label.check {
   display: flex; align-items: center; gap: var(--space-sm); width: 100%; padding: var(--space-sm) var(--space-md);

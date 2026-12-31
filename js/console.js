@@ -5,10 +5,31 @@
  *   - 左のメニュー：.console-header の <button class="nav-toggle" aria-controls="（.console-sidebar の id）"> を押すと、
  *     狭い画面（980px 以下）で .console-sidebar に .open を付けて引き出す。Esc・幕（.console-scrim）・メニューの中のリンクで閉じる
  *   - 全体の検索：⌘K / Ctrl+K で .console-search の入力欄へ移る
- *   - ドロップダウン（details.dropdown）：外側を押す・Esc・メニューの中のリンクやボタンを押すと閉じる。1つ開くと、他は閉じる
+ *   - ドロップダウン（details.dropdown）：外側を押す・Esc・メニューの中のリンクやボタンを押すと閉じる。1つ開くと、他は閉じる。
+ *     開いたメニューは画面の左右に収める
  */
 (() => {
+  /** 画面の端とメニューの間に残す幅（px） */
+  const EDGE = 8;
+  /** 開いたメニューを画面の左右に収める。はみ出す分だけ横にずらし、画面より長い選択肢は折り返す（src/dropdown.ts の fit と同じ） */
+  const fit = (d) => {
+    const menu = d.querySelector(':scope > .dropdown-menu');
+    if (!menu || !d.open) return;
+    menu.style.translate = '';
+    menu.removeAttribute('data-wrap');
+    if (menu.scrollWidth > menu.clientWidth) menu.setAttribute('data-wrap', '');
+    const { left, right } = menu.getBoundingClientRect();
+    const over = right - (document.documentElement.clientWidth - EDGE);
+    const shift = over > 0 ? -Math.min(over, left - EDGE) : Math.max(0, EDGE - left);
+    if (shift) menu.style.translate = `${shift}px`;
+  };
+
   const setupDropdowns = () => {
+    const fitAll = () => document.querySelectorAll('details.dropdown[open]').forEach(fit);
+    fitAll();
+    // toggle は伝わらない（bubble しない）ので、capture で受け取る
+    document.addEventListener('toggle', (e) => { if (e.target.matches?.('details.dropdown')) fit(e.target); }, true);
+    window.addEventListener('resize', fitAll);
     document.addEventListener('click', (e) => {
       for (const d of document.querySelectorAll('details.dropdown[open]')) {
         const inside = d.contains(e.target);
