@@ -6,7 +6,8 @@
 //   --src <dir>     画面のコード（.tsx / .ts / .jsx / .js / .html）を探すフォルダ。複数指定できる
 //   --css <dir>     アプリ固有の CSS を置くフォルダ（CSS はここにだけ置ける）。省略するとアプリ固有の CSS なし
 //   --tokens <file> アプリ固有のトークンのファイル（色の値を書けるのは、ライブラリの tokens.css とこのファイルだけ）
-//   --doc <file>    アプリ固有のクラス・トークンの一覧（カタログ）。アプリの CSS のクラスとトークンはすべてここに載せる
+//   --doc <file>    アプリ固有のクラス・トークンの一覧（カタログ）。アプリの CSS のクラスとトークンはすべてここに載せる。
+//                   フォルダを指定すると、その中の .md をすべて読む
 //   --writing-src <dir>  文言（8.）を確認するフォルダ。複数指定できる。省略すると --src と同じ
 //
 // 確認すること
@@ -214,7 +215,9 @@ if (!isSelf) {
   for (const c of libClasses) appClasses.delete(c);
 }
 if (args.doc) {
-  const doc = readFileSync(resolve(args.doc), 'utf8');
+  const docPath = resolve(args.doc);
+  const docFiles = statSync(docPath).isDirectory() ? walk(docPath).filter((f) => f.endsWith('.md')) : [docPath];
+  const doc = docFiles.map((f) => readFileSync(f, 'utf8')).join('\n');
   for (const c of appClasses) if (!doc.includes(`.${c}`)) errors.push(`${args.doc}：クラス .${c} がカタログに載っていません`);
   for (const t of appTokens) if (!doc.includes(t)) errors.push(`${args.doc}：トークン ${t} が一覧に載っていません`);
 } else if (appClasses.size || appTokens.size) {

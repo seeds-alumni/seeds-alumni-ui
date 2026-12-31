@@ -22,7 +22,7 @@
     "build": "node scripts/build.mjs",
     "build:fonts": "node scripts/build-fonts.mjs",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "check": "node bin/seeds-ui-check.mjs --src src --src stories --src demo --css css --doc docs/catalog.md",
+    "check": "node bin/seeds-ui-check.mjs --src src --src stories --src demo --css css --doc docs/catalog",
     "storybook": "storybook dev -p 6006",
     "build:storybook": "storybook build -o site --quiet",
     "dev:demo": "vite --config demo/vite.config.ts",

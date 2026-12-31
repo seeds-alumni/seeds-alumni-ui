@@ -27,11 +27,11 @@ SEEDS同窓会のサービスで共通に使う UI です。マイポータル�
 |---|---|
 | 画面を作成する | [docs/usage.md](docs/usage.md)（取り込み方）→ [docs/catalog.md](docs/catalog.md)（部品と組み方） |
 | 文言を書く | [docs/writing.md](docs/writing.md)（SEEDS同窓会のすべてのリポジトリの正） |
-| 共通 UI を変更・公開する | [docs/catalog.md](docs/catalog.md) の §1・§7 → [docs/deploy.md](docs/deploy.md) |
+| 共通 UI を変更・公開する | [原則](docs/catalog/principles.md) → [ルールと変更の手順](docs/catalog/rules.md) → [docs/deploy.md](docs/deploy.md) |
 
 ## 現在の状態
 
-- 公開中。メジャーバージョンは 1 で、いまのバージョンは `package.json` の `version`
+- 公開中。メジャーバージョンは 2 で、いまのバージョンは `package.json` の `version`
 - 同じメジャーバージョンのあいだは、クラスの削除や意味の変更をせず、追加だけにします。次のメジャーバージョンでまとめて変更する候補は [docs/deploy.md](docs/deploy.md) の 3 章
 - 使っているリポジトリは [CLAUDE.md](CLAUDE.md) の「使っているところ」
 

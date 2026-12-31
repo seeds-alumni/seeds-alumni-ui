@@ -1,6 +1,6 @@
 # CLAUDE.md — seeds-alumni-ui
 
-SEEDS同窓会の共通 UI（トークン・CSS・React の骨組みの部品・素の HTML 向けのスクリプト）。**画面を作成・修正するときは `docs/catalog.md` が正**。
+SEEDS同窓会の共通 UI（トークン・CSS・React の骨組みの部品・素の HTML 向けのスクリプト）。**画面を作成・修正するときは `docs/catalog.md` が正**（目次。本文は `docs/catalog/` に話題別に分けている。「§N」はカタログの章番号）。
 
 <!-- seeds-alumni-common:start（seeds-alumni/.github の claude/common.md の写し。ここを直接編集しない。更新は scripts/claude-common.mjs sync） -->
 ## SEEDS同窓会の全リポジトリの共通の決まり
@@ -54,9 +54,9 @@ SEEDS同窓会の共通 UI（トークン・CSS・React の骨組みの部品・
 
 - 既定のブランチ（PR の向き先）は main
 - 色の値は `css/tokens.css` にだけ書く。インライン style は書かない（Storybook の見本も同じ）。`npm run check` が確認する
-- クラス・トークン・部品を追加したら `docs/catalog.md` に記載し、`stories/` に見本を追加する
+- クラス・トークン・部品を追加したら `docs/catalog/` の該当する文書に記載し（§7）、`stories/` に見本を追加する
 - `dist/` は Git に入れる（Git の依存として、ビルドせずに使えるように）。`src/` を変更したら `npm run build` して一緒にコミットする。CI が食い違いを検出する
-- バージョンは `package.json` の `version` とタグ（`v1.2.3`）。クラスの削除・意味の変更はメジャーバージョンを上げて `/v<大きい版>/` に置く。`/v1/` は `cdn/v1/`（1.14.0 の写し）で固定し、修正しない（`docs/deploy.md`）
+- バージョンは `package.json` の `version` とタグ（`v1.2.3`）。クラスの削除・意味の変更はメジャーバージョンを上げて `/v<メジャーバージョン>/` に置く。`/v1/` は `cdn/v1/`（1.14.0 の写し）で固定し、修正しない（`docs/deploy.md`）
 - **CDN（`/v2/`）は、タグを待たず、main へのマージから最長1時間で SEEDS-TOTP・ホームページなどに反映される**。`css/`・`js/` の変更は、Storybook と素の HTML のデモ（`/demo/`）で確認してからマージする
 - 公開先は Cloudflare Pages（Storybook・デモ・CDN）。`npm run build:site` で `site/` に作成する
 - 依存の更新（Dependabot）の対応は `docs/dependencies.md`。依存の更新だけならバージョンを上げない
