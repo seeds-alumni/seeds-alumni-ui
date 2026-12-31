@@ -131,7 +131,7 @@ React では `<AppShell>`（ヘッダー＋本文＋ダイアログ）か `<AppH
 | `.form-actions` / `.form-actions.sticky` | 送信ボタンの行（上に区切り線。主要な操作を左に、続けて「キャンセル」「元に戻す」）。`.sticky` は長いフォームで画面の下に貼りつける（カードの中で使う） |
 | `[aria-invalid="true"]` | 誤りのある入力欄（枠が赤）。誤りの文は欄の直後の `.error.small`（`<Field error>`） |
 | `.search-field` | 虫めがねつきの検索欄（`span.search-field > input[type=search]`）。入力欄に `aria-label`（「会員を検索」）。一覧の上は `.toolbar` の中、全体の検索は `.console-search` の中 |
-| `.dropdown` / `.dropdown-menu` / `.dropdown-label` | 押すと開くメニュー（`details.dropdown > summary + div.dropdown-menu`）。`.dropdown-label` は小さい見出し、`.dropdown-menu.end` は右端にそろえる形（ヘッダーの右など）。詳細は表の下 |
+| `.dropdown` / `.dropdown-menu` / `.dropdown-label` | 押すと開くメニュー（`details.dropdown > summary + div.dropdown-menu`）。`.dropdown-label` は小さい見出し、`.dropdown-menu.end` は右端にそろえる形（ヘッダーの右など）。開いたメニューが画面の左右からはみ出すときは、自動で内側にずらし、画面より長い選択肢は折り返す（2.3.1 以降）。詳細は表の下 |
 | `.filter-tags` / `.filter-tag` | 適用中の絞り込みの条件（`.toolbar` の下）。1つの条件ごとに `button.filter-tag`（「期：1期 ×」。押すとその条件を解除。`aria-label` は「期：1期 の条件を解除」）、最後に「すべて解除」（`.link`）。条件がないときは表示しない |
 | `.file-button` | ファイルを選択するボタン（`label.button.secondary.file-button` の中に `.visually-hidden` の `input type=file`。キーボードで選択したときは枠を表示し、`input` が `disabled` なら薄くする） |
 | `.file-drop-wrap` / `.file-drop` / `.file-drop-icon` / `.file-drop-body` / `.file-drop-title` / `.file-drop-actions` / `.file-drop-hint` / `.file-drop-error` | ファイルのドロップ領域（React は `<FileDrop>`。§4・§8.7）。点線の枠・コラムの地・丸いアイコン・「〇〇をここにドラッグ＆ドロップ」と「または」「ファイルを選択」。`.compact` はフォームの中の低い形。指で操作する端末では点線とアイコンを表示しない。状態のクラスは表の下 |

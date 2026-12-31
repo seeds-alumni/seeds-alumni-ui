@@ -72,7 +72,7 @@ export const メニュー: Story = {
   render: () => (
     <section>
       <h2>ドロップダウン（details.dropdown）</h2>
-      <p className="muted small">外側のクリック・Esc・項目の選択で閉じます。右端に置くときは .dropdown-menu.end。</p>
+      <p className="muted small">外側のクリック・Esc・項目の選択で閉じます。右端に置くときは .dropdown-menu.end。画面の左右からはみ出すときは、自動で内側にずらします。</p>
       <div className="row">
         <details className="dropdown" open>
           <summary className="button secondary has-caret">操作</summary>
